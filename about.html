@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Angger Bagos Fiermansyah — About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       FONT LOKAL — Acorn Semi Bold (sama dengan Homepage)
+       ============================================================ */
+    @font-face {
+      font-family: 'Acorn';
+      src: url('./fonts/Accorn Semi Bold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            /* ===== PALETTE (dari Homepage) ===== */
+            graphite: {
+              DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
+              500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
+            },
+            stormy_teal: {
+              DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
+              500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
+            },
+            alabaster_grey: {
+              DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
+              500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
+            },
+            yale_blue: {
+              DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
+              500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
+            },
+
+            /* ===== ALIAS (dipakai class Tailwind di About) ===== */
+            cream: '#f7f7f7',
+            lime: '#a7ced1',
+            forest: '#284b63',
+            ink: '#353535',
+            muted: '#5e5e5e',
+            lilac: '#7bb6b9',
+            mint: '#a7ced1',
+            peach: '#95bbd4',
+            sky: '#cadde9',
+            purple: '#3c6e71',
+            lavender: '#d3e7e8',
+            line: '#e8e8e8',
+            night: '#151515',
+            night2: '#202020',
+            teal: '#3c6e71',
+            darkbg: '#0c1617',
+            darktext: '#d3e7e8',
+            darkmuted: '#7bb6b9',
+            darkborder: '#182c2d',
+            darkcard: '#101e27',
+
+            'theme-knob-light': '#284b63',
+            'theme-tick-active-light': '#284b63',
+            'theme-tick-faded-light': '#adadad',
+            'theme-icon-light': '#f7f7f7',
+            'theme-knob-dark': '#7bb6b9',
+            'theme-tick-active-dark': '#7bb6b9',
+            'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)',
+            'theme-icon-dark': '#0c1617',
+          },
+          fontFamily: {
+            display: ['"Acorn"', '"Bricolage Grotesque"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+            acorn: ['"Acorn"', '"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 30px 60px -20px rgba(40,75,99,.25)',
+            darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ===== Base / Smooth Scroll Base ===== */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    html.smooth-scroll-active {
+      scroll-behavior: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      background-color: #f7f7f7;
+      color: #0b0b0b;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    .dark body {
+      background-color: #0b0b0b;
+      color: #f7f7f7;
+    }
+
+    main section {
+      contain: layout style;
+    }
+
+    /* ===== Floating Nav ===== */
+    .floating-nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #e8e8e8;
+      transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                  padding 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                  border 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                  top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav {
+        gap: 4px;
+        padding: 6px 8px;
+        font-size: 15px;
+      }
+    }
+
+    .dark .floating-nav {
+      color: #f7f7f7;
+      background: rgba(11, 11, 11, 0.65);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+    }
+
+    .floating-nav .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      transition: background 0.25s ease, color 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item {
+        gap: 8px;
+        padding: 7px 18px;
+      }
+    }
+
+    .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: #3c6e71;
+    }
+
+    .dark .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #7bb6b9;
+    }
+
+    .floating-nav .nav-item.active {
+      background: #ffffff;
+      color: #0b0b0b;
+      box-shadow: 0 2px 8px rgba(40, 75, 99, 0.06);
+    }
+
+    .dark .floating-nav .nav-item.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #f7f7f7;
+    }
+
+    .floating-nav .nav-item .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.5);
+      margin-left: 1px;
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item .badge {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+        margin-left: 2px;
+      }
+    }
+
+    .dark .floating-nav .nav-item .badge {
+      border-color: rgba(232, 232, 232, 0.2);
+      color: #f7f7f7;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .floating-nav.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 8px 32px rgba(40, 75, 99, 0.08);
+      padding: 6px 8px;
+      top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav.scrolled {
+        padding: 8px 10px;
+      }
+    }
+
+    .dark .floating-nav.scrolled {
+      background: rgba(11, 11, 11, 0.95);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .floating-nav.scrolled .nav-item {
+      padding: 7px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav.scrolled .nav-item {
+        padding: 9px 24px;
+      }
+    }
+
+    .floating-nav.scrolled .nav-item.active {
+      background: #f7f7f7;
+      color: #353535;
+    }
+
+    .dark .floating-nav.scrolled .nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #a7ced1;
+    }
+
+    .nav-spacer {
+      height: 72px;
+    }
+
+    /* ===== Theme Ruler ===== */
+    .tick {
+      width: 2px;
+      border-radius: 2px;
+      position: absolute;
+      bottom: 0;
+      transform: translateX(-50%);
+      transition: height 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
+      will-change: height;
+    }
+
+    .theme-knob {
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.15);
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin-left: -25px;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
+    }
+
+    .dark .theme-knob {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dragging {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grabbing !important;
+    }
+
+    body.dragging .theme-knob {
+      transition: background-color 0.3s ease !important;
+    }
+
+    a, button, .nav-item, .theme-knob, .tick {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== Reveal on scroll animation ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ============================================================
+       WELCOMING ENTRANCE ANIMATION (Hanya berjalan 1x saat buka website)
+       Ultra-smooth, luxurious cubic-bezier(0.16, 1, 0.3, 1)
+       Diterapkan ke seluruh section di About.
+       ============================================================ */
+    .welcome-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #f7f7f7;
+      pointer-events: none;
+      animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+    }
+    .dark .welcome-curtain {
+      background-color: #0b0b0b;
+    }
+
+    @keyframes welcomeCurtainFade {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes welcomeNav {
+      0% {
+        opacity: 0;
+        transform: translate3d(-50%, -24px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes welcomeFadeUp {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes welcomeTitleLine {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 48px, 0);
+        filter: blur(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0px);
+      }
+    }
+
+    .floating-nav {
+      animation: welcomeNav 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+
+    .welcome-line {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .welcome-title {
+      animation: welcomeTitleLine 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    }
+
+    /* Section-level entrance: fade-up bertingkat, delay makin lama tiap section */
+    .welcome-section {
+      will-change: transform, opacity;
+      animation: welcomeFadeUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Stagger delay per section — urut dari atas ke bawah */
+    .welcome-section:nth-of-type(1) { animation-delay: 0.32s; }
+    .welcome-section:nth-of-type(2) { animation-delay: 0.46s; }
+    .welcome-section:nth-of-type(3) { animation-delay: 0.60s; }
+    .welcome-section:nth-of-type(4) { animation-delay: 0.74s; }
+    .welcome-section:nth-of-type(5) { animation-delay: 0.88s; }
+    .welcome-section:nth-of-type(6) { animation-delay: 1.02s; }
+    .welcome-section:nth-of-type(7) { animation-delay: 1.16s; }
+
+    /* Section pertama (header "I'm Angger.") pakai title style biar lebih dramatis */
+    .welcome-section.welcome-header {
+      animation: welcomeTitleLine 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-curtain {
+        display: none !important;
+      }
+      .floating-nav,
+      .welcome-title,
+      .welcome-section,
+      .welcome-header {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- Welcome curtain (hanya berjalan 1x saat buka website) -->
+  <div class="welcome-curtain" aria-hidden="true"></div>
+
+  <nav class="floating-nav" id="floatingNav">
+    <a href="index.html" class="nav-item">Work <span class="badge hidden sm:inline-flex">/</span></a>
+    <a href="#" class="nav-item active">About</a>
+    <a href="#" class="nav-item">Play</a>
+    <a href="#" class="nav-item">Notes</a>
+    <a href="#" class="nav-item">Contact</a>
+  </nav>
+
+  <div class="nav-spacer"></div>
+
+  <main class="mx-auto max-w-7xl px-5 sm:px-10 pt-12">
+
+    <!-- Header Section -->
+    <section class="welcome-section welcome-header text-center mb-16 reveal">
+      <h1
+        class="font-acorn font-extrabold text-forest dark:text-lime tracking-[-0.04em] leading-none text-[56px] sm:text-[80px] lg:text-[96px] transition-colors duration-500">
+        <span class="welcome-line">I'm Angger.</span></h1>
+    </section>
+
+    <!-- Profile & Intro Section -->
+    <section class="welcome-section grid md:grid-cols-[1fr_1.5fr] gap-12 lg:gap-20 items-start mb-24 reveal">
+      <div class="w-full max-w-sm mx-auto md:mx-0">
+        <div class="relative w-full aspect-[4/5] rounded-t-full overflow-hidden bg-[#a7ced1] dark:bg-[#1a3437]">
+          <div class="absolute inset-0 flex items-end justify-center">
+            <svg class="w-2/3 h-auto text-[#284b63]/20 dark:text-[#a7ced1]/20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4">
+        <h2
+          class="font-acorn font-bold text-forest dark:text-lime text-[36px] sm:text-[48px] leading-[1.1] tracking-tight mb-8 transition-colors duration-500">
+          I'm a Graphic Designer specializing in product catalogs and visual communication, based in Indonesia.
+        </h2>
+        <div
+          class="text-lg font-medium text-muted dark:text-darkmuted space-y-6 leading-relaxed transition-colors duration-500">
+          <p>Since 2021, I've been exploring different areas of design, from branding and illustration to marketing visuals and product-focused design.
+            My experience has allowed me to work across various industries and creative projects, developing visuals that balance aesthetics, functionality, and clear communication.</p>
+          <p>These days, I focus on product catalog design and visual communication, particularly in the automotive industry. My work includes designing product catalogs, technical specifications, modification illustrations, product manuals, marketing materials, and marketplace visuals.
+            I enjoy turning complex product information into clear, engaging, and well-structured visual experiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Timeline Section -->
+    <section class="welcome-section mb-32 flex flex-col items-start w-full max-w-4xl space-y-1.5 reveal">
+
+      <div
+        class="bg-forest dark:bg-[#3e7397] rounded-full py-3.5 pl-7 pr-6 flex justify-between items-center text-white w-full max-w-[360px] transition-colors duration-500">
+        <div>
+          <p class="font-bold text-[15px] tracking-wide">GiveDirectly</p>
+          <p class="text-[13px] opacity-90 font-medium">Senior Product Designer</p>
+        </div>
+        <span class="font-acorn font-bold text-[17px]">22~</span>
+      </div>
+
+      <div
+        class="bg-forest dark:bg-[#3e7397] rounded-full py-3.5 pl-7 pr-6 flex justify-between items-center text-white w-full max-w-[480px] transition-colors duration-500">
+        <div>
+          <p class="font-bold text-[15px] tracking-wide">Help Scout</p>
+          <p class="text-[13px] opacity-90 font-medium">Senior Product Designer</p>
+        </div>
+        <span class="font-acorn font-bold text-[17px]">15–23</span>
+      </div>
+
+      <div
+        class="bg-forest dark:bg-[#3e7397] rounded-full py-3.5 pl-7 pr-6 flex justify-between items-center text-white w-full max-w-[760px] transition-colors duration-500">
+        <div>
+          <p class="font-bold text-[15px] tracking-wide">Freelance</p>
+          <p class="text-[13px] opacity-90 font-medium">Design Consultant</p>
+        </div>
+        <span class="font-acorn font-bold text-[17px]">12~</span>
+      </div>
+
+      <div
+        class="bg-forest dark:bg-[#3e7397] rounded-full py-3.5 pl-7 pr-6 flex justify-between items-center text-white w-full max-w-[320px] transition-colors duration-500">
+        <div>
+          <p class="font-bold text-[15px] tracking-wide">Doffusion</p>
+          <p class="text-[13px] opacity-90 font-medium">Design / Dev</p>
+        </div>
+        <span class="font-acorn font-bold text-[17px]">10–14</span>
+      </div>
+
+      <div
+        class="bg-forest dark:bg-[#3e7397] rounded-full py-3.5 pl-7 pr-6 flex justify-between items-center text-white w-full max-w-[280px] transition-colors duration-500">
+        <div>
+          <p class="font-bold text-[15px] tracking-wide">Cubic</p>
+          <p class="text-[13px] opacity-90 font-medium">Design / Dev</p>
+        </div>
+        <span class="font-acorn font-bold text-[17px]">7–10</span>
+      </div>
+
+    </section>
+
+    <!-- Collaboration Section -->
+    <section class="welcome-section mb-32 w-full max-w-4xl text-left md:pl-[calc(13%+2rem)] lg:pl-[calc(13%+3rem)] reveal">
+      <h2
+        class="font-acorn font-bold text-forest dark:text-lime text-[36px] sm:text-[48px] leading-[1.2] tracking-tight w-full mb-8 transition-colors duration-500">
+        Let's collaborate if you believe in thoughtful design and meaningful ideas.
+      </h2>
+      <p
+        class="text-lg font-medium text-muted dark:text-darkmuted w-full leading-relaxed transition-colors duration-500">
+        I believe good design goes beyond aesthetics. It should serve a purpose, communicate ideas clearly, 
+        and create value for the people who experience it. 
+      </p>
+      <p
+        class="text-lg font-medium text-muted dark:text-darkmuted w-full leading-relaxed transition-colors duration-500">
+        I'm always open to collaborating with people 
+        and teams who value creativity, thoughtful problem-solving, and well-crafted visual experiences. 
+        If that sounds like your approach, I'd love to connect.
+      </p>
+    </section>
+
+    <!-- Principles Section -->
+    <section class="welcome-section mb-32 reveal">
+      <div
+        class="bg-alabaster_grey-900 dark:bg-darkcard rounded-[48px] py-20 px-8 sm:px-20 shadow-sm dark:shadow-darkcard transition-colors duration-500">
+        <div class="grid sm:grid-cols-2 gap-x-16 gap-y-20 max-w-4xl mx-auto">
+
+          <div>
+            <p
+              class="text-[32px] font-acorn font-bold text-stormy_teal-700 dark:text-stormy_teal-700 mb-4 transition-colors duration-500">
+              01</p>
+            <h3 class="text-2xl font-bold text-forest dark:text-lime mb-4 transition-colors duration-500">Make it</h3>
+            <p class="text-lg font-medium text-muted dark:text-darkmuted leading-[1.6] transition-colors duration-500">
+              I sketch wireframes and make prototypes. Talking through tactile designs existing in the browser is worth
+              its weight. Design tools only carry you so far; the rest should be realized with a link my team can rally
+              around.
+            </p>
+          </div>
+
+          <div>
+            <p
+              class="text-[32px] font-acorn font-bold text-stormy_teal-700 dark:text-stormy_teal-700 mb-4 transition-colors duration-500">
+              02</p>
+            <h3 class="text-2xl font-bold text-forest dark:text-lime mb-4 transition-colors duration-500">Collaborate
+            </h3>
+            <p class="text-lg font-medium text-muted dark:text-darkmuted leading-[1.6] transition-colors duration-500">
+              Good design is not created in a vacuum but rather in a shared space. It must be facilitated and iterated
+              upon as a team. I aim to include stakeholders in my design process and create a collaborative environment
+              that welcomes and encourages feedback.
+            </p>
+          </div>
+
+          <div>
+            <p
+              class="text-[32px] font-acorn font-bold text-stormy_teal-700 dark:text-stormy_teal-700 mb-4 transition-colors duration-500">
+              03</p>
+            <h3 class="text-2xl font-bold text-forest dark:text-lime mb-4 transition-colors duration-500">Accessible FTW
+            </h3>
+            <p class="text-lg font-medium text-muted dark:text-darkmuted leading-[1.6] transition-colors duration-500">
+              I aim to make everything I design accessible to all for one main reason - it's the right thing to do.
+              Accessible products benefit the many, not the few.
+            </p>
+          </div>
+
+          <div>
+            <p
+              class="text-[32px] font-acorn font-bold text-stormy_teal-700 dark:text-stormy_teal-700 mb-4 transition-colors duration-500">
+              04</p>
+            <h3 class="text-2xl font-bold text-forest dark:text-lime mb-4 transition-colors duration-500">Keep
+              experimenting</h3>
+            <p class="text-lg font-medium text-muted dark:text-darkmuted leading-[1.6] transition-colors duration-500">
+              Everything I create is subject to change and experimentation. Not everything will work, but it's worth
+              trying - and learning from what doesn't.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Text Block Section -->
+    <section
+      class="welcome-section max-w-2xl mx-auto mb-32 text-lg font-medium text-muted dark:text-darkmuted space-y-6 leading-relaxed transition-colors duration-500 text-center reveal">
+      <p>Before I stepped into the world of product design, I was a web developer. One of my earliest jobs involved
+        writing HTML emails, in a time before email linters. Lots of wishing, hoping, and finger crossing that your
+        email arrived in a recipient's inbox in one piece.</p>
+      <p>Coding emails forced me to understand how HTML and CSS play together, a skill set I've carried and kept fresh
+        in the years since. My side project work is just an excuse to satisfy my curiosity about new technologies and
+        understand how the web is moving forward.</p>
+      <p>Outside work, I enjoy good coffee near my home by the sea, listening to and playing music, exploring the world
+        with my partner, and playing with my Labrottie pup, Louie.</p>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="welcome-section grid sm:grid-cols-2 gap-6 mb-32 reveal">
+      <div
+        class="w-full aspect-[4/3] bg-[#cadde9] dark:bg-[#182d3b] rounded-2xl overflow-hidden relative transition-colors duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#284b63]/20 to-transparent"></div>
+        <div class="absolute bottom-0 w-full h-1/3 bg-[#6099be]/40 flex items-end justify-center pb-4">
+          <svg class="w-1/2 h-auto text-[#284b63]/30" viewBox="0 0 100 50" preserveAspectRatio="none">
+            <path d="M0,50 L10,20 L20,25 L30,10 L40,30 L50,15 L60,35 L70,20 L80,40 L90,10 L100,50 Z"
+              fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+
+      <div
+        class="w-full aspect-[4/3] bg-[#a7ced1] dark:bg-[#1a3437] rounded-2xl overflow-hidden relative transition-colors duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#353535]/20 to-transparent"></div>
+        <div class="absolute top-1/4 right-1/4 w-1/3 h-1/2 bg-[#7bb6b9]/30 rounded-md"></div>
+        <div class="absolute top-1/3 left-1/4 w-1/4 h-1/3 bg-[#284b63]/30 rounded-md"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer
+    class="mx-auto max-w-[1100px] px-6 pt-12 pb-16 text-lg font-medium text-muted dark:text-darkmuted transition-colors duration-500">
+    <div class="flex flex-col gap-10 sm:flex-row sm:justify-between mb-16">
+      <p>© 2026 Angger Bagos Fiermansyah • <a href="#" class="hover:text-forest dark:hover:text-lime">Colophon</a></p>
+      <div class="flex gap-14">
+        <div>
+          <p class="font-acorn font-semibold text-forest dark:text-lime">Elsewhere</p>
+          <ul class="mt-4 space-y-3">
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Figma</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Github</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Posts</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">CV</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-acorn font-semibold text-forest dark:text-lime">Contact</p>
+          <ul class="mt-4">
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Message</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative w-full max-w-[1050px] mx-auto h-[100px]" id="ruler-container">
+      <div id="knob" role="slider" aria-label="Theme switcher" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"
+        tabindex="0"
+        class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob"
+        style="transform: translate3d(0px, 0, 0);">
+
+        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+
+        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </div>
+
+      <div id="ticks-track" class="absolute inset-0 pointer-events-none" style="top: 60px;"></div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       1) CUSTOM SMOOTH SCROLL (WHEEL / TRACKPAD / KEYBOARD)
+       ============================================================ */
+    (function () {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      if (isTouch && window.innerWidth < 1024) return;
+
+      const html = document.documentElement;
+      html.classList.add('smooth-scroll-active');
+
+      const SMOOTHNESS = 0.10;
+      const MULTIPLIER = 1.0;
+
+      let targetScroll = window.scrollY;
+      let currentScroll = window.scrollY;
+      let rafId = null;
+      let isAnimating = false;
+
+      function maxScroll() {
+        return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      }
+
+      function normalizeWheel(e) {
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 16;
+        else if (e.deltaMode === 2) delta *= window.innerHeight;
+        return delta;
+      }
+
+      function animate() {
+        const diff = targetScroll - currentScroll;
+        if (Math.abs(diff) < 0.5) {
+          currentScroll = targetScroll;
+          window.scrollTo(0, currentScroll);
+          isAnimating = false;
+          rafId = null;
+          return;
+        }
+        currentScroll += diff * SMOOTHNESS;
+        window.scrollTo(0, currentScroll);
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function startAnimation() {
+        if (!isAnimating) {
+          isAnimating = true;
+          rafId = requestAnimationFrame(animate);
+        }
+      }
+
+      function onWheel(e) {
+        e.preventDefault();
+        const delta = normalizeWheel(e) * MULTIPLIER;
+        const max = maxScroll();
+        targetScroll = Math.max(0, Math.min(targetScroll + delta, max));
+        startAnimation();
+      }
+
+      window.addEventListener('wheel', onWheel, { passive: false });
+
+      window.addEventListener('scroll', function () {
+        if (!isAnimating) {
+          targetScroll = window.scrollY;
+          currentScroll = window.scrollY;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', function () {
+        targetScroll = Math.min(targetScroll, maxScroll());
+        currentScroll = Math.min(currentScroll, maxScroll());
+      });
+
+      window.addEventListener('keydown', function (e) {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+        if (e.target === document.getElementById('knob')) return;
+
+        const max = maxScroll();
+        let delta = 0;
+
+        switch (e.key) {
+          case 'PageDown': delta = window.innerHeight * 0.9; break;
+          case 'PageUp': delta = -window.innerHeight * 0.9; break;
+          case ' ': delta = e.shiftKey ? -window.innerHeight * 0.9 : window.innerHeight * 0.9; break;
+          case 'ArrowDown': delta = 60; break;
+          case 'ArrowUp': delta = -60; break;
+          case 'Home': targetScroll = 0; e.preventDefault(); startAnimation(); return;
+          case 'End': targetScroll = max; e.preventDefault(); startAnimation(); return;
+          default: return;
+        }
+
+        e.preventDefault();
+        targetScroll = Math.max(0, Math.min(targetScroll + delta, max));
+        startAnimation();
+      });
+    })();
+
+    /* ============================================================
+       2) NAV SCROLL STATE
+       ============================================================ */
+    (function () {
+      const nav = document.getElementById('floatingNav');
+      let ticking = false;
+
+      function updateScrollUI() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        if (scrollY > 20) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          requestAnimationFrame(updateScrollUI);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      updateScrollUI();
+    })();
+
+    /* ============================================================
+       3) REVEAL ON SCROLL
+       ============================================================ */
+    (function () {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.08
+      });
+      reveals.forEach(el => io.observe(el));
+    })();
+
+    /* ============================================================
+       4) THEME RULER / KNOB
+       ============================================================ */
+    (function () {
+      const container = document.getElementById('ruler-container');
+      const track = document.getElementById('ticks-track');
+      const knob = document.getElementById('knob');
+      const html = document.documentElement;
+
+      const numTicks = 24;
+      const ticks = [];
+      let step = 0;
+      let minX = 0;
+      let maxX = 0;
+      const padding = 40;
+
+      let currentX = 0;
+      let isDragging = false;
+      let rafId = null;
+      let autoUpdateInterval = null;
+      let isManualMode = false;
+      let lastThemeState = null;
+
+      function isNightIndex(index) {
+        return index < 6 || index >= 18;
+      }
+
+      function updateLayout() {
+        const containerWidth = container.offsetWidth;
+        step = (containerWidth - (padding * 2)) / (numTicks - 1);
+        minX = padding;
+        maxX = containerWidth - padding;
+
+        ticks.forEach((tick, i) => {
+          const x = minX + (i * step);
+          tick.style.left = `${x}px`;
+        });
+
+        applyKnobPosition(currentX, false);
+      }
+
+      for (let i = 0; i < numTicks; i++) {
+        const tick = document.createElement('div');
+        tick.className = 'tick';
+        if (isNightIndex(i)) {
+          tick.classList.add('bg-theme-tick-active-light', 'dark:bg-theme-tick-active-dark');
+          tick.style.opacity = '0.5';
+        } else {
+          tick.classList.add('bg-theme-tick-active-light', 'dark:bg-theme-tick-active-dark');
+          tick.style.opacity = '1';
+        }
+        tick.style.height = '20px';
+        tick.dataset.baseHeight = 20;
+        track.appendChild(tick);
+        ticks.push(tick);
+      }
+
+      function applyKnobPosition(x, animate = true) {
+        currentX = Math.max(minX, Math.min(x, maxX));
+        if (!animate) knob.style.transition = 'none';
+        else knob.style.transition = 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)';
+        knob.style.transform = `translate3d(${currentX}px, 0, 0)`;
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        ticks.forEach((tick, i) => {
+          if (i === nearestIndex) tick.style.height = '40px';
+          else tick.style.height = `${tick.dataset.baseHeight}px`;
+        });
+        const isNight = isNightIndex(nearestIndex);
+        if (isNight !== lastThemeState) {
+          setTheme(isNight);
+          lastThemeState = isNight;
+        }
+        knob.setAttribute('aria-valuenow', nearestIndex);
+      }
+
+      function setTheme(isDark) {
+        if (isDark) html.classList.add('dark');
+        else html.classList.remove('dark');
+      }
+
+      function getWIBHour() {
+        try {
+          const formatter = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Jakarta' });
+          const hour = parseInt(formatter.format(new Date()), 10);
+          return isNaN(hour) ? 12 : (hour === 24 ? 0 : hour);
+        } catch (e) {
+          return new Date().getHours();
+        }
+      }
+
+      function syncToWIB() {
+        if (isManualMode) return;
+        const hour = getWIBHour();
+        const targetIndex = Math.max(0, Math.min(hour, numTicks - 1));
+        const targetX = minX + (targetIndex * step);
+        applyKnobPosition(targetX, true);
+      }
+
+      function startAutoUpdate() {
+        if (autoUpdateInterval) clearInterval(autoUpdateInterval);
+        autoUpdateInterval = setInterval(syncToWIB, 60000);
+      }
+
+      function stopAutoUpdate() {
+        if (autoUpdateInterval) {
+          clearInterval(autoUpdateInterval);
+          autoUpdateInterval = null;
+        }
+        isManualMode = true;
+      }
+
+      setTimeout(() => {
+        updateLayout();
+        const hour = getWIBHour();
+        const initialIndex = Math.max(0, Math.min(hour, numTicks - 1));
+        const initialX = minX + (initialIndex * step);
+        applyKnobPosition(initialX, false);
+        startAutoUpdate();
+        setTimeout(() => {
+          knob.style.transition = 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)';
+        }, 50);
+      }, 10);
+
+      window.addEventListener('resize', () => {
+        const currentIndex = Math.round((currentX - minX) / step) || 0;
+        updateLayout();
+        const targetX = minX + (currentIndex * step);
+        applyKnobPosition(targetX, false);
+      });
+
+      function onPointerDown(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        stopAutoUpdate();
+        isDragging = true;
+        document.body.classList.add('dragging');
+        knob.setPointerCapture(e.pointerId);
+        const trackRect = track.getBoundingClientRect();
+        let targetX = e.clientX - trackRect.left;
+        targetX = Math.max(minX, Math.min(targetX, maxX));
+        applyKnobPosition(targetX, false);
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const trackRect = track.getBoundingClientRect();
+          let targetX = e.clientX - trackRect.left;
+          targetX = Math.max(minX, Math.min(targetX, maxX));
+          applyKnobPosition(targetX, false);
+        });
+      }
+
+      function onPointerUp(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        document.body.classList.remove('dragging');
+        if (knob.hasPointerCapture(e.pointerId)) knob.releasePointerCapture(e.pointerId);
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        const targetX = minX + (nearestIndex * step);
+        void knob.offsetWidth;
+        applyKnobPosition(targetX, true);
+        currentX = targetX;
+      }
+
+      function onKeyDown(e) {
+        let nearestIndex = Math.round((currentX - minX) / step);
+        let moved = false;
+        if (e.key === 'ArrowLeft') { nearestIndex = Math.max(0, nearestIndex - 1); moved = true; }
+        else if (e.key === 'ArrowRight') { nearestIndex = Math.min(numTicks - 1, nearestIndex + 1); moved = true; }
+        else if (e.key === 'Home') { nearestIndex = 0; moved = true; }
+        else if (e.key === 'End') { nearestIndex = numTicks - 1; moved = true; }
+        if (moved) {
+          e.preventDefault();
+          stopAutoUpdate();
+          const targetX = minX + (nearestIndex * step);
+          applyKnobPosition(targetX, true);
+        }
+      }
+
+      function onMouseMoveTrack(e) {
+        if (isDragging) return;
+        const rect = track.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const knobIndex = Math.round((currentX - minX) / step);
+        const sigma = step * 1.5;
+        const maxAdd = 24;
+        ticks.forEach((tick, i) => {
+          if (i === knobIndex) return;
+          const tickX = minX + (i * step);
+          const distance = Math.abs(mouseX - tickX);
+          const effect = Math.exp(-(distance * distance) / (2 * sigma * sigma));
+          const baseHeight = parseInt(tick.dataset.baseHeight);
+          tick.style.height = `${baseHeight + (maxAdd * effect)}px`;
+        });
+      }
+
+      function onMouseLeaveTrack() {
+        if (isDragging) return;
+        const knobIndex = Math.round((currentX - minX) / step);
+        ticks.forEach((tick, i) => {
+          if (i === knobIndex) return;
+          tick.style.height = `${tick.dataset.baseHeight}px`;
+        });
+      }
+
+      knob.addEventListener('pointerdown', onPointerDown);
+      knob.addEventListener('pointermove', onPointerMove);
+      knob.addEventListener('pointerup', onPointerUp);
+      knob.addEventListener('pointercancel', onPointerUp);
+      knob.addEventListener('keydown', onKeyDown);
+      container.addEventListener('mousemove', onMouseMoveTrack);
+      container.addEventListener('mouseleave', onMouseLeaveTrack);
+    })();
+
+    /* ============================================================
+       5) WELCOMING ANIMATION CLEANUP
+       ============================================================ */
+    (function () {
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          const curtain = document.querySelector('.welcome-curtain');
+          if (curtain) curtain.remove();
+          document.querySelectorAll('.welcome-line, .welcome-title, .welcome-section, .welcome-header, .floating-nav').forEach(function (el) {
+            el.style.animation = 'none';
+            el.style.transform = '';
+            el.style.opacity = '';
+            el.style.filter = '';
+          });
+        }, 2600);
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
