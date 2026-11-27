@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catalogs — Angger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     FONT LOKAL — Accorn Semi Bold
+     ============================================================ */
+  @font-face {
+    font-family: 'Acorn';
+    
+    src: url('./fonts/Accorn Semi Bold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        /* ===== PALETTE ===== */
+        graphite: {
+          DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
+          500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
+        },
+        stormy_teal: {
+          DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
+          500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
+        },
+        white: {
+          DEFAULT: '#ffffff', 100: '#333333', 200: '#666666', 300: '#999999', 400: '#cccccc',
+          500: '#ffffff', 600: '#ffffff', 700: '#ffffff', 800: '#ffffff', 900: '#ffffff',
+        },
+        alabaster_grey: {
+          DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
+          500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
+        },
+        yale_blue: {
+          DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
+          500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
+        },
+        /* ===== CARD COLORS ===== */
+        'card-catalog': '#2b4a4d',
+        'card-article': '#1e3344',
+        'card-plugin': '#3a3038',
+        'card-mobile': '#2c3b35',
+        'card-doodler': '#3d3a2e',
+        'card-droplette': '#2a2a3a',
+
+        /* ===== ALIAS ===== */
+        cream: '#d9d9d9', lime: '#a7ced1', forest: '#284b63', ink: '#353535', muted: '#5e5e5e',
+        lilac: '#7bb6b9', mint: '#a7ced1', peach: '#95bbd4', sky: '#cadde9',
+        hsblue: '#284b63', hsbar: '#3e7397', hslight: '#6099be', purple: '#3c6e71',
+        lavender: '#d3e7e8', line: '#e8e8e8', night: '#151515', night2: '#202020', teal: '#3c6e71',
+        darkbg: '#0c1617', darktext: '#d3e7e8', darkmuted: '#7bb6b9',
+        'theme-knob-light': '#284b63', 'theme-tick-active-light': '#284b63', 'theme-tick-faded-light': '#adadad',
+        'theme-icon-light': '#f7f7f7', 'theme-knob-dark': '#7bb6b9', 'theme-tick-active-dark': '#7bb6b9',
+        'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)', 'theme-icon-dark': '#0c1617',
+      },
+      fontFamily: {
+        /* Penerapan Font Acorn yang sama dengan halaman About */
+        display: ['"Acorn"', '"Bricolage Grotesque"', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Instrument Sans"', 'sans-serif'],
+        acorn: ['"Acorn"', '"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
+      },
+      boxShadow: {
+        card: '0 30px 60px -20px rgba(40,75,99,.25)',
+        darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
+      },
+    },
+  },
+};
+</script>
+<style>
+  html {
+    scroll-behavior: auto;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar { width: 0; height: 0; }
+
+  body {
+    background-color: #f7f7f7;
+    color: #0b0b0b;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+  }
+  .dark body {
+    background-color: #0b0b0b;
+    color: #f7f7f7;
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero-blend {
+    position: relative;
+    overflow: hidden;
+    background-color: #f7f7f7;
+    transition: background-color 0.5s ease;
+  }
+  .dark .hero-blend {
+    background-color: #0c1617;
+  }
+
+  .hero-sky-base {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(180deg, #f7f7f7 0%, #e8f0ec 30%, #d3e7e8 60%, #a7ced1 100%);
+    transition: background 0.5s ease;
+  }
+  .dark .hero-sky-base {
+    background: linear-gradient(180deg, #0c1617 0%, #182c2d 25%, #284b63 50%, #3c6e71 75%, #30595b 100%);
+    filter: saturate(0.7) brightness(0.55);
+  }
+
+  .hero-shape {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 30%;
+    filter: blur(70px);
+    -webkit-filter: blur(70px);
+    will-change: transform;
+    transition: opacity 0.5s ease, background-color 0.5s ease;
+    mix-blend-mode: normal;
+  }
+
+  .hero-shape { opacity: 0.45; }
+  .dark .hero-shape {
+    opacity: 0.35;
+    mix-blend-mode: screen;
+  }
+
+  .shape-1 { width: 45vw; height: 45vw; background: #a7ced1; top: -10%; left: -10%; animation: shapeFloat1 14s ease-in-out infinite; }
+  .shape-2 { width: 38vw; height: 38vw; background: #d3e7e8; top: 20%; right: -12%; animation: shapeFloat2 17s ease-in-out infinite; }
+  .shape-3 { width: 35vw; height: 35vw; background: #e8f0ec; bottom: -15%; left: 25%; animation: shapeFloat3 15s ease-in-out infinite; }
+  .shape-4 { width: 30vw; height: 30vw; background: #95bbd4; top: 35%; left: 40%; animation: shapeFloat4 19s ease-in-out infinite; }
+  .shape-5 { width: 28vw; height: 28vw; background: #7bb6b9; top: 5%; left: 55%; animation: shapeFloat5 16s ease-in-out infinite; }
+
+  .dark .shape-1 { background: #3c6e71; }
+  .dark .shape-2 { background: #284b63; }
+  .dark .shape-3 { background: #6099be; }
+  .dark .shape-4 { background: #a7ced1; }
+  .dark .shape-5 { background: #7bb6b9; }
+
+  @keyframes shapeFloat1 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(18%, 12%) rotate(45deg) scale(1.1); } 50% { transform: translate(8%, 28%) rotate(90deg) scale(0.95); } 75% { transform: translate(-12%, 15%) rotate(135deg) scale(1.05); } }
+  @keyframes shapeFloat2 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(-15%, 10%) rotate(-30deg) scale(1.08); } 50% { transform: translate(-25%, -8%) rotate(-60deg) scale(0.92); } 75% { transform: translate(-8%, -18%) rotate(-90deg) scale(1.05); } }
+  @keyframes shapeFloat3 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(12%, -15%) rotate(60deg) scale(1.12); } 50% { transform: translate(25%, -5%) rotate(120deg) scale(0.9); } 75% { transform: translate(10%, 10%) rotate(180deg) scale(1.06); } }
+  @keyframes shapeFloat4 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.95); } 25% { transform: translate(-10%, -20%) rotate(-40deg) scale(1.15); } 50% { transform: translate(15%, -12%) rotate(-80deg) scale(0.9); } 75% { transform: translate(-5%, 8%) rotate(-120deg) scale(1.1); } }
+  @keyframes shapeFloat5 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(20%, 18%) rotate(30deg) scale(1.05); } 50% { transform: translate(5%, 30%) rotate(60deg) scale(0.98); } 75% { transform: translate(-15%, 12%) rotate(90deg) scale(1.08); } }
+
+  .hero-soft-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(247,247,247,0) 40%, rgba(247,247,247,0.5) 100%);
+    transition: background 0.5s ease;
+  }
+  .dark .hero-soft-overlay {
+    background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(12,22,23,0) 40%, rgba(12,22,23,0.4) 100%);
+  }
+
+  /* ============================================================
+     TEKS HERO
+     ============================================================ */
+  .hero-blend-title {
+    font-family: 'Acorn', 'Bricolage Grotesque', "Instrument Serif", sans-serif;
+    font-weight: 600;
+    color: #0c1617;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    transition: color 0.5s ease;
+  }
+  .dark .hero-blend-title {
+    color: #ffffff;
+  }
+
+  .hero-blend-subtitle {
+    color: #284b63;
+    transition: color 0.5s ease;
+  }
+  .dark .hero-blend-subtitle {
+    color: #d3e7e8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-shape { animation: none !important; }
+  }
+
+  .hero-bottom-fade {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 160px;
+    background: linear-gradient(to bottom, rgba(247,247,247,0) 0%, #f7f7f7 100%);
+    pointer-events: none;
+    z-index: 3;
+    transition: background 0.5s ease;
+  }
+  .dark .hero-bottom-fade {
+    background: linear-gradient(to bottom, rgba(11,11,11,0) 0%, #0b0b0b 100%);
+  }
+
+  .card {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease !important;
+  }
+  .card:hover {
+    transform: translateY(-12px) scale(1.01);
+    box-shadow: 0 40px 70px -20px rgba(40,75,99,.35);
+  }
+  .dark .card:hover {
+    box-shadow: 0 40px 70px -20px rgba(0,0,0,.6);
+  }
+
+  /* ============================================================
+     NAVBAR MOBILE FRIENDLY
+     ============================================================ */
+  .floating-nav {
+    position: fixed; 
+    top: 16px; 
+    left: 50%;
+    transform: translateX(-50%); 
+    z-index: 50;
+    display: flex; 
+    align-items: center; 
+    gap: 2px; /* Mobile gap */
+    padding: 4px 6px; /* Mobile padding */
+    border-radius: 9999px;
+    font-size: 13px; /* Mobile font */
+    font-weight: 500; 
+    color: #0b0b0b;
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #e8e8e8;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(40,75,99,0.06);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .floating-nav {
+      gap: 4px;
+      padding: 6px 8px;
+      font-size: 15px;
+    }
+  }
+
+  .dark .floating-nav {
+    color: #f7f7f7; background: rgba(11, 11, 11, 0.65);
+    border: 1px solid rgba(232, 232, 232, 0.15);
+  }
+
+  .floating-nav .nav-item {
+    display: flex; align-items: center; gap: 4px;
+    padding: 6px 12px; border-radius: 9999px; /* Mobile padding */
+    transition: all 0.25s ease; text-decoration: none;
+    color: inherit; cursor: pointer;
+  }
+
+  @media (min-width: 640px) {
+    .floating-nav .nav-item {
+      gap: 8px;
+      padding: 7px 18px;
+    }
+  }
+
+  .floating-nav .nav-item:hover {
+    background: rgba(255,255,255,0.9); color: #3c6e71;
+  }
+  .dark .floating-nav .nav-item:hover {
+    background: rgba(255,255,255,0.1); color: #7bb6b9;
+  }
+  .floating-nav .nav-item.active {
+    background: #ffffff; color: #0b0b0b;
+    box-shadow: 0 2px 8px rgba(40,75,99,0.06);
+  }
+  .dark .floating-nav .nav-item.active {
+    background: rgba(255,255,255,0.15); color: #f7f7f7;
+  }
+
+  .floating-nav .nav-item .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; /* Mobile badge */
+    border-radius: 4px;
+    border: 1px solid #e8e8e8; font-size: 11px; /* Mobile font */
+    font-weight: 600;
+    color: #0b0b0b; background: rgba(255,255,255,0.5);
+    margin-left: 1px; transition: all 0.3s ease;
+  }
+
+  @media (min-width: 640px) {
+    .floating-nav .nav-item .badge {
+      width: 22px;
+      height: 22px;
+      font-size: 13px;
+      margin-left: 2px;
+    }
+  }
+
+  .dark .floating-nav .nav-item .badge {
+    border-color: rgba(232, 232, 232, 0.2); color: #f7f7f7;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .floating-nav.scrolled {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 8px 32px rgba(40,75,99,0.08);
+    padding: 6px 8px; top: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .floating-nav.scrolled {
+      padding: 8px 10px;
+    }
+  }
+
+  .dark .floating-nav.scrolled {
+    background: rgba(11, 11, 11, 0.95);
+    border: 1px solid rgba(232, 232, 232, 0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .floating-nav.scrolled .nav-item { padding: 7px 14px; }
+  
+  @media (min-width: 640px) {
+    .floating-nav.scrolled .nav-item { padding: 9px 24px; }
+  }
+
+  .floating-nav.scrolled .nav-item.active { background: #f7f7f7; color: #353535; }
+  .dark .floating-nav.scrolled .nav-item.active { background: rgba(255,255,255,0.1); color: #a7ced1; }
+
+  .tick {
+    width: 2px; border-radius: 2px; position: absolute; bottom: 0;
+    transform: translateX(-50%);
+    transition: height 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
+    will-change: height;
+  }
+  .theme-knob {
+    box-shadow: 0 4px 20px rgba(40,75,99,0.15);
+    position: absolute; top: 0; left: 0; margin-left: -25px;
+    will-change: transform;
+    transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
+  }
+  .dark .theme-knob { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+
+  body.dragging {
+    user-select: none; -webkit-user-select: none; cursor: grabbing !important;
+  }
+  body.dragging .theme-knob { transition: background-color 0.3s ease !important; }
+
+  a, button, .nav-item, .card, .theme-knob, .tick {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img { content-visibility: auto; }
+
+  /* ============================================================
+     WELCOMING ENTRANCE ANIMATION (Hanya berjalan 1x saat buka website)
+     Ultra-smooth, luxurious cubic-bezier(0.16, 1, 0.3, 1)
+     ============================================================ */
+  .welcome-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: #f7f7f7;
+    pointer-events: none;
+    animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+  }
+  .dark .welcome-curtain {
+    background-color: #0c1617;
+  }
+
+  @keyframes welcomeCurtainFade {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes welcomeNav {
+    0% {
+      opacity: 0;
+      transform: translate3d(-50%, -24px, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes welcomeTitleLine1 {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 48px, 0);
+      filter: blur(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes welcomeTitleLine2 {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 48px, 0);
+      filter: blur(14px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes welcomeFadeUp {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes welcomeShapesBloom {
+    0% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .floating-nav {
+    animation: welcomeNav 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+
+  .hero-blur-shapes {
+    animation: welcomeShapesBloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+  }
+
+  .welcome-line {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+  }
+
+  .welcome-line-1 {
+    animation: welcomeTitleLine1 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+  }
+
+  .welcome-line-2 {
+    animation: welcomeTitleLine2 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+  }
+
+  .welcome-sub {
+    animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
+  }
+
+  .welcome-content {
+    animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-curtain {
+      display: none !important;
+    }
+    .floating-nav,
+    .hero-blur-shapes,
+    .welcome-line-1,
+    .welcome-line-2,
+    .welcome-sub,
+    .welcome-content {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+
+  /* ============================================================
+     HALAMAN CATALOGS
+     ============================================================ */
+  /* Tombol filter — gaya sama seperti navbar */
+  .filter-bar {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    padding: 6px; border-radius: 28px;
+    background: rgba(255,255,255,0.65); border: 1px solid #e8e8e8;
+    box-shadow: 0 4px 20px rgba(40,75,99,0.06);
+  }
+  .dark .filter-bar { background: rgba(255,255,255,0.04); border-color: rgba(232,232,232,0.15); }
+  .filter-btn {
+    padding: 8px 18px; border-radius: 9999px; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.25s ease;
+  }
+  .filter-btn:hover { color: #3c6e71; }
+  .dark .filter-btn:hover { color: #7bb6b9; }
+  .filter-btn[aria-pressed="true"] { background: #284b63; color: #f7f7f7; }
+  .dark .filter-btn[aria-pressed="true"] { background: #7bb6b9; color: #0c1617; }
+
+  .catalog-card:focus-visible, .filter-btn:focus-visible, .viewer-btn:focus-visible {
+    outline: 3px solid #539a9e; outline-offset: 3px;
+  }
+
+  /* Cover katalog (dibuat dengan CSS, otomatis diganti kalau ada gambar) */
+  .cover {
+    position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+    container-type: inline-size; text-align: left;
+    border-radius: 4px 14px 14px 4px;
+    background: var(--paper); color: var(--ink);
+    box-shadow: 0 30px 60px -15px rgba(0,0,0,.5);
+  }
+  .cover::after { /* lipatan punggung buku */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,.22) 0, rgba(255,255,255,.18) 3%, rgba(0,0,0,0) 8%);
+  }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover-title { position: absolute; left: 11cqw; right: 8cqw; top: 10cqw; font-size: 15cqw; line-height: 1; letter-spacing: -0.03em; }
+  .cover-meta { position: absolute; left: 11cqw; bottom: 8cqw; font-size: 4.5cqw; font-weight: 600; letter-spacing: .2em; }
+  .art { position: absolute; background: var(--accent); }
+  .art-arch   .art { left: 18%; right: 12%; bottom: 18%; height: 48%; border-radius: 999px 999px 0 0; }
+  .art-circle .art { width: 80%; aspect-ratio: 1; right: -18%; bottom: 14%; border-radius: 50%; }
+  .art-stripe .art { left: 0; right: 0; bottom: 18%; height: 44%; background: repeating-linear-gradient(90deg, var(--accent) 0 12.5%, transparent 12.5% 25%); }
+  .art-block  .art { left: 11%; right: 0; bottom: 18%; height: 46%; border-radius: 40% 0 0 0; }
+  .art-grid   .art { left: 11%; right: 11%; bottom: 18%; height: 46%; background:
+    linear-gradient(var(--paper), var(--paper)) 50% 0 / 6% 100% no-repeat,
+    linear-gradient(var(--paper), var(--paper)) 0 50% / 100% 5% no-repeat, var(--accent); }
+
+  /* Kartu: cover muncul dari bawah, turun sedikit saat hover */
+  .card-stage { position: absolute; left: 0; right: 0; top: 136px; display: flex; justify-content: center; transition: transform .5s ease; }
+  @media (min-width: 768px) { .card-stage { top: 176px; } }
+  .catalog-card:hover .card-stage { transform: translateY(1.5rem); }
+  .card-stage .cover { width: min(56%, 300px); flex: none; }
+  .card-stage .cover.back { width: min(46%, 250px); margin-right: -12%; margin-top: 36px; transform: rotate(-9deg); filter: brightness(.82); }
+  .card-stage .cover.front { transform: rotate(4deg); z-index: 1; }
+
+  /* Preview katalog */
+  .viewer {
+    width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+    margin: auto; padding: 0; border: 0; border-radius: 32px; overflow-y: auto;
+    background: #f7f7f7; color: #0b0b0b;
+  }
+  .dark .viewer { background: #0c1617; color: #f7f7f7; border: 1px solid rgba(232,232,232,.15); }
+  .viewer::backdrop { background: rgba(8,15,20,.7); backdrop-filter: blur(8px); }
+  html:has(dialog[open]) { overflow: hidden; }
+  .sheet-wrap { display: flex; justify-content: center; align-items: center; }
+  .sheet-wrap > * { width: min(100%, 340px, 44dvh); }
+  .sheet-wrap.spread > * { width: min(50%, 340px, 40dvh); }
+  .page { aspect-ratio: 3 / 4; position: relative; overflow: hidden; background: #fff; color: #353535; container-type: inline-size; box-shadow: 0 20px 40px -20px rgba(0,0,0,.45); }
+  .page img { width: 100%; height: 100%; object-fit: cover; }
+  .page .ph { position: absolute; left: 10%; right: 10%; border-radius: 6px; background: #d3e7e8; }
+  .page .ln { position: absolute; left: 10%; height: 1.8cqw; border-radius: 9px; background: #d9d9d9; }
+  .page .no { position: absolute; bottom: 5cqw; font-size: 4cqw; font-weight: 600; }
+  .page.left  { border-radius: 12px 0 0 12px; box-shadow: inset -18px 0 24px -20px rgba(0,0,0,.5); }
+  .page.right { border-radius: 0 12px 12px 0; box-shadow: inset 18px 0 24px -20px rgba(0,0,0,.5); }
+  .viewer-btn {
+    height: 44px; min-width: 44px; padding: 0 16px; border-radius: 9999px; cursor: pointer;
+    font-weight: 600; background: #284b63; color: #f7f7f7; transition: opacity .25s ease;
+  }
+  .dark .viewer-btn { background: #7bb6b9; color: #0c1617; }
+  .viewer-btn:disabled { opacity: .3; cursor: default; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-stage, .catalog-card { transition: none !important; }
+  }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+  <div class="welcome-curtain" aria-hidden="true"></div>
+
+  <nav class="floating-nav" id="floatingNav">
+    <a href="index.html" class="nav-item active">Work <span class="badge hidden sm:inline-flex">/</span></a>
+    <a href="about.html" class="nav-item">About</a>
+    <a href="#" class="nav-item">Play</a>
+    <a href="#" class="nav-item">Notes</a>
+    <a href="#" class="nav-item">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero-blend pt-24 sm:pt-32 pb-4">
+    <div class="hero-blur-shapes" style="position:absolute; inset:0; pointer-events:none; z-index:1;">
+      <div class="hero-shape shape-1" aria-hidden="true"></div>
+      <div class="hero-shape shape-2" aria-hidden="true"></div>
+      <div class="hero-shape shape-3" aria-hidden="true"></div>
+      <div class="hero-shape shape-4" aria-hidden="true"></div>
+      <div class="hero-shape shape-5" aria-hidden="true"></div>
+    </div>
+    <div class="hero-sky-base" aria-hidden="true"></div>
+    <div class="hero-soft-overlay" aria-hidden="true"></div>
+    <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-[106rem] px-6 pt-8 pb-16 sm:pb-24 flex flex-col items-center justify-center text-center min-h-[50vh] sm:min-h-[60vh]">
+      <p class="hero-blend-subtitle welcome-sub mb-4 text-[11px] sm:text-sm font-semibold tracking-[.25em]">CORPORATE DESIGN</p>
+      <h1 class="font-acorn hero-blend-title text-[56px] sm:text-[100px] lg:text-[150px] xl:text-[170px]">
+        <span class="welcome-line welcome-line-1">Catalogs.</span>
+      </h1>
+      <p class="hero-blend-subtitle welcome-sub mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-semibold leading-relaxed">
+        A showcase of printed and digital catalogs, designed to make every product easy to find and good to look at.
+      </p>
+    </div>
+  </header>
+
+  <main class="welcome-content mx-auto max-w-[106rem] px-4 sm:px-10">
+    <!-- Katalog unggulan -->
+    <section class="pt-6" id="featured"></section>
+
+    <!-- Semua katalog -->
+    <section class="pt-20 sm:pt-32 text-center">
+      <h2 class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.06em] leading-none text-[40px] sm:text-[88px] lg:text-[130px] transition-colors duration-500">The Collection.</h2>
+      <p class="mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">Pick a category, then open a catalog to flip through its pages.</p>
+      <div class="mt-8 sm:mt-12"><div class="filter-bar" id="filters" role="group" aria-label="Filter catalogs"></div></div>
+      <div class="mt-10 sm:mt-16 grid gap-6 sm:gap-y-20 sm:gap-x-16 text-left md:grid-cols-8" id="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Preview -->
+  <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
+    <div class="p-5 sm:p-10">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[10px] sm:text-sm font-semibold tracking-[.25em] text-teal dark:text-lilac" id="vKicker"></p>
+          <h3 class="font-display text-3xl sm:text-5xl font-bold leading-none tracking-tight mt-1" id="vTitle"></h3>
+          <p class="mt-3 text-sm sm:text-base text-muted dark:text-darkmuted" id="vDesc"></p>
+        </div>
+        <button type="button" class="viewer-btn shrink-0" id="vClose" aria-label="Close preview">✕</button>
+      </div>
+      <div class="sheet-wrap mt-6 sm:mt-8" id="vSheet"></div>
+      <div class="mt-6 flex items-center justify-center gap-5">
+        <button type="button" class="viewer-btn" id="vPrev" aria-label="Previous page">←</button>
+        <span class="text-sm font-semibold min-w-[110px] text-center" id="vCount"></span>
+        <button type="button" class="viewer-btn" id="vNext" aria-label="Next page">→</button>
+      </div>
+    </div>
+  </dialog>
+
+
+  <footer class="mx-auto max-w-[1100px] px-6 pt-20 sm:pt-36 pb-16 text-base sm:text-xl font-medium text-muted dark:text-darkmuted transition-colors duration-500">
+    <div class="flex flex-col gap-10 sm:flex-row sm:justify-between mb-16">
+      <p>© 2026 Angger • <a href="#" class="hover:text-forest dark:hover:text-lime">Colophon</a></p>
+      <div class="flex gap-10 sm:gap-14">
+        <div><p class="font-display font-semibold text-forest dark:text-lime">Elsewhere</p>
+          <ul class="mt-4 sm:mt-10 space-y-2 sm:space-y-3 text-sm sm:text-base"><li><a href="#" class="hover:text-forest dark:hover:text-lime">Figma</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">Github</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">Posts</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">CV</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li></ul></div>
+        <div><p class="font-display font-semibold text-forest dark:text-lime">Contact</p>
+          <ul class="mt-4 sm:mt-10 text-sm sm:text-base"><li><a href="#" class="hover:text-forest dark:hover:text-lime">Message</a></li></ul></div>
+      </div>
+    </div>
+
+    <div class="relative w-full max-w-[1050px] mx-auto h-[100px]" id="ruler-container">
+      <div id="knob" role="slider" aria-label="Theme switcher" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" tabindex="0" class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob" style="transform: translate3d(0px, 0, 0);">
+        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </div>
+      <div id="ticks-track" class="absolute inset-0 pointer-events-none" style="top: 60px;"></div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // DATA KATALOG — edit bagian ini untuk memakai karyamu sendiri
+    //   cover : path gambar sampul (rasio 3:4). Kosong = sampul CSS.
+    //   pages : daftar path gambar halaman. Kosong = halaman contoh.
+    // ============================================================
+    const CATALOGS = [
+      { title: 'Company Profile', category: 'Corporate', year: 2026, featured: true,
+        desc: 'A company profile catalog with a clear grid and calm colors.',
+        cover: 'assets/Asset Catalog_1.png', coverWide: true, pages: [],
+        bg: 'bg-card-catalog', paper: '#d3e7e8', ink: '#0c1617', accent: '#3c6e71', art: 'arch' },
+      { title: 'Ruang', category: 'Product', year: 2026,
+        desc: 'Furniture collection catalog.', cover: '', pages: [],
+        bg: 'bg-card-article', paper: '#f0f0f0', ink: '#182d3b', accent: '#6099be', art: 'circle' },
+      { title: 'Lapis', category: 'Lookbook', year: 2025,
+        desc: 'Seasonal fashion lookbook.', cover: '', pages: [],
+        bg: 'bg-card-plugin', paper: '#e8dfe3', ink: '#3a3038', accent: '#8d6f7f', art: 'stripe' },
+      { title: 'Seduh', category: 'Product', year: 2025,
+        desc: 'Coffee and tea product catalog.', cover: '', pages: [],
+        bg: 'bg-card-mobile', paper: '#e3ebe4', ink: '#1f2d27', accent: '#5b8270', art: 'block' },
+      { title: 'Annual Report', category: 'Corporate', year: 2025,
+        desc: 'Yearly report with simple data layouts.', cover: '', pages: [],
+        bg: 'bg-card-doodler', paper: '#efebdc', ink: '#3d3a2e', accent: '#a39a6c', art: 'grid' },
+      { title: 'Pesisir', category: 'Lookbook', year: 2024,
+        desc: 'Travel and photography lookbook.', cover: '', pages: [],
+        bg: 'bg-card-droplette', paper: '#dfe0ee', ink: '#2a2a3a', accent: '#6f7099', art: 'arch' },
+    ];
+
+    (function() {
+      const $ = (id) => document.getElementById(id);
+      const colors = (c) => `--paper:${c.paper};--ink:${c.ink};--accent:${c.accent}`;
+
+      function coverHTML(c, extra = '') {
+        // coverWide: gambar mockup bebas rasio, ditampilkan terpisah di kartu unggulan
+        const img = c.cover && !c.coverWide ? `<img src="${c.cover}" alt="" onerror="this.remove()">` : '';
+        return `<div class="cover art-${c.art} ${extra}" style="${colors(c)}" aria-hidden="true">
+          <div class="art"></div>
+          <p class="cover-title font-display">${c.title}</p>
+          <p class="cover-meta">${c.category.toUpperCase()} · ${c.year}</p>${img}</div>`;
+      }
+
+      function cardHTML(c, span) {
+        const index = CATALOGS.indexOf(c);
+        const stage = c.featured
+          ? `<div class="card-stage">${coverHTML(c, 'back')}${coverHTML(c, 'front')}</div>`
+          : `<div class="card-stage">${coverHTML(c, 'front')}</div>`;
+        return `<button type="button" data-index="${index}" aria-label="Open ${c.title} catalog"
+          class="catalog-card ${span} ${c.bg} group relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] cursor-pointer hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 transition-all duration-300">
+          <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-white">
+            <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em]">${c.category.toUpperCase()} · ${c.year}</span>
+            <span class="block font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">${c.title}</span>
+          </span>
+          ${stage}
+        </button>`;
+      }
+
+      // Kartu unggulan: pakai mockup aslimu kalau filenya ada
+      const star = CATALOGS.find((c) => c.featured);
+      if (star) {
+        $('featured').innerHTML = cardHTML(star, '');
+        if (star.coverWide && star.cover) {
+          const img = new Image();
+          img.alt = '';
+          img.className = 'absolute left-6 sm:left-16 top-[136px] md:top-[176px] max-w-none w-[110%] md:w-[80%] transition duration-500 group-hover:translate-y-6';
+          img.onload = () => {
+            const card = $('featured').firstElementChild;
+            card.querySelector('.card-stage').replaceWith(img);
+          };
+          img.src = star.cover;
+        }
+      }
+
+      // Grid dengan ritme 5:3 lalu 3:5, sama seperti halaman utama
+      function renderGrid(filter) {
+        const list = CATALOGS.filter((c) => !c.featured && (filter === 'All' || c.category === filter));
+        const spans = ['md:col-span-5', 'md:col-span-3', 'md:col-span-3', 'md:col-span-5'];
+        $('grid').innerHTML = list.map((c, i) => {
+          const alone = i === list.length - 1 && i % 2 === 0;
+          return cardHTML(c, alone ? 'md:col-span-8' : spans[i % 4]);
+        }).join('');
+      }
+
+      const categories = ['All', ...new Set(CATALOGS.filter((c) => !c.featured).map((c) => c.category))];
+      $('filters').innerHTML = categories.map((name, i) =>
+        `<button type="button" class="filter-btn" data-filter="${name}" aria-pressed="${i === 0}">${name}</button>`).join('');
+      $('filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('button'); if (!btn) return;
+        $('filters').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+        renderGrid(btn.dataset.filter);
+      });
+      renderGrid('All');
+
+      // ---------- Preview / flip halaman ----------
+      const viewer = $('viewer');
+      let current = null, view = 0;
+
+      // Setiap "view": sampul, lalu halaman berpasangan
+      function viewsOf(c) {
+        const pages = c.pages.length ? c.pages : [null, null, null, null, null, null];
+        const views = [{ cover: true }];
+        for (let i = 0; i < pages.length; i += 2) {
+          views.push({ items: pages.slice(i, i + 2).map((src, j) => ({ src, no: i + j + 1 })) });
+        }
+        return views;
+      }
+
+      function pageHTML(c, p, side) {
+        if (p.src) return `<div class="page ${side}"><img src="${p.src}" alt="${c.title}, page ${p.no}"></div>`;
+        const block = side === 'left'
+          ? `<div class="ph" style="top:8%;height:52%;background:${c.paper}"></div>
+             <div class="ln" style="top:67%;width:55%;background:${c.accent}"></div>
+             <div class="ln" style="top:73%;width:80%"></div><div class="ln" style="top:78%;width:70%"></div>`
+          : `<div class="ln" style="top:10%;width:45%;background:${c.accent}"></div>
+             <div class="ln" style="top:16%;width:78%"></div><div class="ln" style="top:21%;width:66%"></div>
+             <div class="ph" style="top:30%;height:26%;right:52%;background:${c.paper}"></div>
+             <div class="ph" style="top:30%;height:26%;left:52%;background:${c.paper}"></div>
+             <div class="ph" style="top:60%;height:26%;background:${c.paper}"></div>`;
+        return `<div class="page ${side}" role="img" aria-label="Sample page ${p.no}">${block}<span class="no" style="${side}:10%">${p.no}</span></div>`;
+      }
+
+      function draw() {
+        const views = viewsOf(current), v = views[view];
+        const sheet = $('vSheet');
+        sheet.classList.toggle('spread', !v.cover);
+        if (v.cover) {
+          // gambar mockup lebar ditampilkan utuh jika tersedia
+          sheet.innerHTML = coverHTML(current);
+          if (current.coverWide && current.cover) {
+            const probe = new Image();
+            probe.onload = () => { if (view === 0 && current.cover === probe.dataset.path) sheet.innerHTML = `<img src="${current.cover}" alt="${current.title} cover">`; };
+            probe.dataset.path = current.cover; probe.src = current.cover;
+          }
+        } else {
+          sheet.innerHTML = v.items.map((p, i) => pageHTML(current, p, i === 0 ? 'left' : 'right')).join('');
+        }
+        $('vCount').textContent = v.cover ? 'Cover' : `Page ${v.items.map((p) => p.no).join('–')}`;
+        $('vPrev').disabled = view === 0;
+        $('vNext').disabled = view === views.length - 1;
+      }
+
+      function go(step) {
+        const next = view + step;
+        if (next < 0 || next >= viewsOf(current).length) return;
+        view = next; draw();
+      }
+
+      document.querySelector('main').addEventListener('click', (e) => {
+        const card = e.target.closest('.catalog-card'); if (!card) return;
+        current = CATALOGS[card.dataset.index]; view = 0;
+        $('vKicker').textContent = `${current.category.toUpperCase()} · ${current.year}`;
+        $('vTitle').textContent = current.title;
+        $('vDesc').textContent = current.desc;
+        draw(); viewer.showModal();
+      });
+      $('vPrev').addEventListener('click', () => go(-1));
+      $('vNext').addEventListener('click', () => go(1));
+      $('vClose').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+      viewer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      });
+    })();
+  </script>
+
+  <script>
+    // --- CUSTOM SMOOTH SCROLL ---
+    (function() {
+      let targetY = window.scrollY; let currentY = window.scrollY;
+      let isAnimating = false; let rafId = null; let isTouching = false;
+      const EASE = 0.11; const MAX_WHEEL_DELTA = 300;
+      const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+      function clamp(v) { return Math.max(0, Math.min(v, maxScroll())); }
+      function animateScroll() {
+        const diff = targetY - currentY;
+        if (Math.abs(diff) < 0.5) {
+          currentY = targetY; window.scrollTo(0, Math.round(currentY));
+          isAnimating = false; rafId = null; return;
+        }
+        currentY += diff * EASE; window.scrollTo(0, Math.round(currentY));
+        rafId = requestAnimationFrame(animateScroll);
+      }
+      function startAnimation() {
+        if (!isAnimating) { isAnimating = true; rafId = requestAnimationFrame(animateScroll); }
+      }
+      window.addEventListener('wheel', function(e) {
+        if (e.ctrlKey || e.metaKey) return; if (isTouching) return;
+        if (document.querySelector('dialog[open]')) return;
+        let el = e.target;
+        while (el && el !== document.body && el !== document.documentElement) {
+          const style = window.getComputedStyle(el);
+          if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && el.scrollHeight > el.clientHeight) return;
+          el = el.parentElement;
+        }
+        e.preventDefault();
+        let delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 16; else if (e.deltaMode === 2) delta *= window.innerHeight;
+        delta = Math.max(-MAX_WHEEL_DELTA, Math.min(MAX_WHEEL_DELTA, delta));
+        targetY = clamp(targetY + delta); startAnimation();
+      }, { passive: false });
+      window.addEventListener('touchstart', function() {
+        isTouching = true; if (rafId) cancelAnimationFrame(rafId);
+        isAnimating = false; rafId = null; targetY = window.scrollY; currentY = window.scrollY;
+      }, { passive: true });
+      window.addEventListener('touchend', function() {
+        isTouching = false; targetY = window.scrollY; currentY = window.scrollY;
+      }, { passive: true });
+      window.addEventListener('keydown', function(e) {
+        const scrollKeys = ['PageDown', 'PageUp', ' ', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
+        if (!scrollKeys.includes(e.key)) return;
+        if (document.querySelector('dialog[open]') || (e.key === ' ' && e.target.closest('button'))) return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement.isContentEditable) return;
+        if (document.activeElement === document.getElementById('knob')) return;
+        e.preventDefault();
+        let delta = 0; const vh = window.innerHeight;
+        if (e.key === 'PageDown') delta = vh * 0.9; else if (e.key === 'PageUp') delta = -vh * 0.9;
+        else if (e.key === ' ') delta = e.shiftKey ? -vh * 0.9 : vh * 0.9;
+        else if (e.key === 'ArrowDown') delta = 100; else if (e.key === 'ArrowUp') delta = -100;
+        else if (e.key === 'Home') delta = -maxScroll(); else if (e.key === 'End') delta = maxScroll();
+        targetY = clamp(targetY + delta); startAnimation();
+      }, { passive: false });
+      window.addEventListener('scroll', function() {
+        if (!isAnimating && !isTouching) { targetY = window.scrollY; currentY = window.scrollY; }
+      }, { passive: true });
+      document.addEventListener('click', function(e) {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return; const href = link.getAttribute('href');
+        if (!href || href === '#') return; const targetEl = document.querySelector(href);
+        if (!targetEl) return; e.preventDefault();
+        const rect = targetEl.getBoundingClientRect();
+        targetY = clamp(window.scrollY + rect.top); startAnimation();
+      });
+      window.addEventListener('resize', function() { targetY = clamp(targetY); });
+    })();
+
+    // --- Navbar Scroll Behavior ---
+    (function() {
+      const nav = document.getElementById('floatingNav');
+      function handleScroll() {
+        if (window.scrollY > 20) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+    })();
+
+    // --- Ruler Theme Switcher Logic ---
+    (function() {
+      const container = document.getElementById('ruler-container');
+      const track = document.getElementById('ticks-track');
+      const knob = document.getElementById('knob');
+      const html = document.documentElement;
+      const numTicks = 24; const ticks = [];
+      let step = 0; let minX = 0; let maxX = 0; let padding = 40;
+      let currentX = 0; let isDragging = false; let rafId = null;
+      let autoUpdateInterval = null; let isManualMode = false; let lastThemeState = null;
+
+      function isNightIndex(index) { return index < 6 || index >= 18; }
+      function updateLayout() {
+        const containerWidth = container.offsetWidth;
+        step = (containerWidth - (padding * 2)) / (numTicks - 1);
+        minX = padding; maxX = containerWidth - padding;
+        ticks.forEach((tick, i) => { tick.style.left = `${minX + (i * step)}px`; });
+        applyKnobPosition(currentX, false);
+      }
+
+      for (let i = 0; i < numTicks; i++) {
+        const tick = document.createElement('div');
+        tick.className = 'tick';
+        tick.classList.add('bg-theme-tick-active-light', 'dark:bg-theme-tick-active-dark');
+        tick.style.opacity = isNightIndex(i) ? '0.5' : '1';
+        tick.style.height = '20px'; tick.dataset.baseHeight = 20;
+        track.appendChild(tick); ticks.push(tick);
+      }
+
+      function applyKnobPosition(x, animate = true) {
+        currentX = Math.max(minX, Math.min(x, maxX));
+        knob.style.transition = animate ? 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)' : 'none';
+        knob.style.transform = `translate3d(${currentX}px, 0, 0)`;
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        ticks.forEach((tick, i) => { tick.style.height = (i === nearestIndex) ? '40px' : `${tick.dataset.baseHeight}px`; });
+        const isNight = isNightIndex(nearestIndex);
+        if (isNight !== lastThemeState) { setTheme(isNight); lastThemeState = isNight; }
+        knob.setAttribute('aria-valuenow', nearestIndex);
+      }
+
+      function setTheme(isDark) { if (isDark) html.classList.add('dark'); else html.classList.remove('dark'); }
+      function getWIBHour() {
+        try {
+          const formatter = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Jakarta' });
+          const hour = parseInt(formatter.format(new Date()), 10);
+          return isNaN(hour) ? 12 : (hour === 24 ? 0 : hour);
+        } catch (e) { return new Date().getHours(); }
+      }
+      function syncToWIB() {
+        if (isManualMode) return;
+        const targetX = minX + (Math.max(0, Math.min(getWIBHour(), numTicks - 1)) * step);
+        applyKnobPosition(targetX, true);
+      }
+      function startAutoUpdate() { if (autoUpdateInterval) clearInterval(autoUpdateInterval); autoUpdateInterval = setInterval(syncToWIB, 60000); }
+      function stopAutoUpdate() { if (autoUpdateInterval) { clearInterval(autoUpdateInterval); autoUpdateInterval = null; } isManualMode = true; }
+
+      setTimeout(() => {
+        updateLayout();
+        applyKnobPosition(minX + (Math.max(0, Math.min(getWIBHour(), numTicks - 1)) * step), false);
+        startAutoUpdate();
+        setTimeout(() => { knob.style.transition = 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)'; }, 50);
+      }, 10);
+
+      window.addEventListener('resize', () => {
+        const currentIndex = Math.round((currentX - minX) / step) || 0;
+        updateLayout(); applyKnobPosition(minX + (currentIndex * step), false);
+      });
+
+      function onPointerDown(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        stopAutoUpdate(); isDragging = true; document.body.classList.add('dragging');
+        knob.setPointerCapture(e.pointerId);
+        applyKnobPosition(Math.max(minX, Math.min(e.clientX - track.getBoundingClientRect().left, maxX)), false);
+      }
+      function onPointerMove(e) {
+        if (!isDragging) return; if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          applyKnobPosition(Math.max(minX, Math.min(e.clientX - track.getBoundingClientRect().left, maxX)), false);
+        });
+      }
+      function onPointerUp(e) {
+        if (!isDragging) return; isDragging = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        document.body.classList.remove('dragging');
+        if (knob.hasPointerCapture(e.pointerId)) knob.releasePointerCapture(e.pointerId);
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        const targetX = minX + (nearestIndex * step);
+        void knob.offsetWidth; applyKnobPosition(targetX, true); currentX = targetX;
+      }
+      function onKeyDown(e) {
+        let nearestIndex = Math.round((currentX - minX) / step); let moved = false;
+        if (e.key === 'ArrowLeft') { nearestIndex = Math.max(0, nearestIndex - 1); moved = true; }
+        else if (e.key === 'ArrowRight') { nearestIndex = Math.min(numTicks - 1, nearestIndex + 1); moved = true; }
+        else if (e.key === 'Home') { nearestIndex = 0; moved = true; }
+        else if (e.key === 'End') { nearestIndex = numTicks - 1; moved = true; }
+        if (moved) { e.preventDefault(); stopAutoUpdate(); applyKnobPosition(minX + (nearestIndex * step), true); }
+      }
+      function onMouseMoveTrack(e) {
+        if (isDragging) return; const mouseX = e.clientX - track.getBoundingClientRect().left;
+        const knobIndex = Math.round((currentX - minX) / step);
+        const sigma = step * 1.5; const maxAdd = 24;
+        ticks.forEach((tick, i) => {
+          if (i === knobIndex) return; const tickX = minX + (i * step);
+          const distance = Math.abs(mouseX - tickX);
+          const effect = Math.exp(-(distance * distance) / (2 * sigma * sigma));
+          tick.style.height = `${parseInt(tick.dataset.baseHeight) + (maxAdd * effect)}px`;
+        });
+      }
+      function onMouseLeaveTrack() {
+        if (isDragging) return; const knobIndex = Math.round((currentX - minX) / step);
+        ticks.forEach((tick, i) => { if (i !== knobIndex) tick.style.height = `${tick.dataset.baseHeight}px`; });
+      }
+
+      knob.addEventListener('pointerdown', onPointerDown);
+      knob.addEventListener('pointermove', onPointerMove);
+      knob.addEventListener('pointerup', onPointerUp);
+      knob.addEventListener('pointercancel', onPointerUp);
+      knob.addEventListener('keydown', onKeyDown);
+      container.addEventListener('mousemove', onMouseMoveTrack);
+      container.addEventListener('mouseleave', onMouseLeaveTrack);
+    })();
+
+    // --- Welcoming Animation Cleanup (memastikan website diam & statis setelah animasi selesai) ---
+    (function() {
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const curtain = document.querySelector('.welcome-curtain');
+          if (curtain) curtain.remove();
+          document.querySelectorAll('.welcome-line, .welcome-sub, .welcome-content, .floating-nav, .hero-blur-shapes').forEach(function(el) {
+            el.style.animation = 'none';
+            el.style.transform = '';
+            el.style.opacity = '';
+            el.style.filter = '';
+          });
+        }, 2200);
+      });
+    })();
+  </script>
+
+</body>
+</html>
