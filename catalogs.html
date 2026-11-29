@@ -1,594 +1,1275 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Catalogs — Angger</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
-<style>
-  /* ============================================================
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catalogs — Angger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet" />
+
+  <!-- PDF.js Engine (Render cover & halaman flipbook langsung dari file .pdf) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+
+  <style>
+    /* ============================================================
      FONT LOKAL — Accorn Semi Bold
      ============================================================ */
-  @font-face {
-    font-family: 'Acorn';
-    
-    src: url('./fonts/Accorn Semi Bold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-</style>
+    @font-face {
+      font-family: 'Acorn';
+      src: url('./fonts/Accorn Semi Bold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
 
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
+              500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
+            },
+            stormy_teal: {
+              DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
+              500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
+            },
+            white: {
+              DEFAULT: '#ffffff', 100: '#333333', 200: '#666666', 300: '#999999', 400: '#cccccc',
+              500: '#ffffff', 600: '#ffffff', 700: '#ffffff', 800: '#ffffff', 900: '#ffffff',
+            },
+            alabaster_grey: {
+              DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
+              500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
+            },
+            yale_blue: {
+              DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
+              500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
+            },
+            'card-catalog': '#2b4a4d',
+            'card-article': '#1e3344',
+            'card-plugin': '#3a3038',
+            'card-mobile': '#2c3b35',
+            'card-doodler': '#3d3a2e',
+            'card-droplette': '#2a2a3a',
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        /* ===== PALETTE ===== */
-        graphite: {
-          DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
-          500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
+            cream: '#d9d9d9', lime: '#a7ced1', forest: '#284b63', ink: '#353535', muted: '#5e5e5e',
+            lilac: '#7bb6b9', mint: '#a7ced1', peach: '#95bbd4', sky: '#cadde9',
+            hsblue: '#284b63', hsbar: '#3e7397', hslight: '#6099be', purple: '#3c6e71',
+            lavender: '#d3e7e8', line: '#e8e8e8', night: '#151515', night2: '#202020', teal: '#3c6e71',
+            darkbg: '#0c1617', darktext: '#d3e7e8', darkmuted: '#7bb6b9',
+            'theme-knob-light': '#284b63', 'theme-tick-active-light': '#284b63', 'theme-tick-faded-light': '#adadad',
+            'theme-icon-light': '#f7f7f7', 'theme-knob-dark': '#7bb6b9', 'theme-tick-active-dark': '#7bb6b9',
+            'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)', 'theme-icon-dark': '#0c1617',
+          },
+          fontFamily: {
+            display: ['"Acorn"', '"Bricolage Grotesque"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+            acorn: ['"Acorn"', '"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 30px 60px -20px rgba(40,75,99,.25)',
+            darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
+          },
         },
-        stormy_teal: {
-          DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
-          500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
-        },
-        white: {
-          DEFAULT: '#ffffff', 100: '#333333', 200: '#666666', 300: '#999999', 400: '#cccccc',
-          500: '#ffffff', 600: '#ffffff', 700: '#ffffff', 800: '#ffffff', 900: '#ffffff',
-        },
-        alabaster_grey: {
-          DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
-          500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
-        },
-        yale_blue: {
-          DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
-          500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
-        },
-        /* ===== CARD COLORS ===== */
-        'card-catalog': '#2b4a4d',
-        'card-article': '#1e3344',
-        'card-plugin': '#3a3038',
-        'card-mobile': '#2c3b35',
-        'card-doodler': '#3d3a2e',
-        'card-droplette': '#2a2a3a',
-
-        /* ===== ALIAS ===== */
-        cream: '#d9d9d9', lime: '#a7ced1', forest: '#284b63', ink: '#353535', muted: '#5e5e5e',
-        lilac: '#7bb6b9', mint: '#a7ced1', peach: '#95bbd4', sky: '#cadde9',
-        hsblue: '#284b63', hsbar: '#3e7397', hslight: '#6099be', purple: '#3c6e71',
-        lavender: '#d3e7e8', line: '#e8e8e8', night: '#151515', night2: '#202020', teal: '#3c6e71',
-        darkbg: '#0c1617', darktext: '#d3e7e8', darkmuted: '#7bb6b9',
-        'theme-knob-light': '#284b63', 'theme-tick-active-light': '#284b63', 'theme-tick-faded-light': '#adadad',
-        'theme-icon-light': '#f7f7f7', 'theme-knob-dark': '#7bb6b9', 'theme-tick-active-dark': '#7bb6b9',
-        'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)', 'theme-icon-dark': '#0c1617',
       },
-      fontFamily: {
-        /* Penerapan Font Acorn yang sama dengan halaman About */
-        display: ['"Acorn"', '"Bricolage Grotesque"', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans: ['"Instrument Sans"', 'sans-serif'],
-        acorn: ['"Acorn"', '"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
-      },
-      boxShadow: {
-        card: '0 30px 60px -20px rgba(40,75,99,.25)',
-        darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
-      },
-    },
-  },
-};
-</script>
-<style>
-  html {
-    scroll-behavior: auto;
-    scrollbar-width: none;
-  }
-  html::-webkit-scrollbar { width: 0; height: 0; }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: auto;
+      scrollbar-width: none;
+    }
 
-  body {
-    background-color: #f7f7f7;
-    color: #0b0b0b;
-    transition: background-color 0.5s ease, color 0.5s ease;
-    overflow-x: hidden;
-  }
-  .dark body {
-    background-color: #0b0b0b;
-    color: #f7f7f7;
-  }
+    html::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
 
-  /* ============================================================
+    body {
+      background-color: #f7f7f7;
+      color: #0b0b0b;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    .dark body {
+      background-color: #0b0b0b;
+      color: #f7f7f7;
+    }
+
+    /* ============================================================
      HERO
      ============================================================ */
-  .hero-blend {
-    position: relative;
-    overflow: hidden;
-    background-color: #f7f7f7;
-    transition: background-color 0.5s ease;
-  }
-  .dark .hero-blend {
-    background-color: #0c1617;
-  }
+    .hero-blend {
+      position: relative;
+      overflow: hidden;
+      background-color: #f7f7f7;
+      transition: background-color 0.5s ease;
+    }
 
-  .hero-sky-base {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background: linear-gradient(180deg, #f7f7f7 0%, #e8f0ec 30%, #d3e7e8 60%, #a7ced1 100%);
-    transition: background 0.5s ease;
-  }
-  .dark .hero-sky-base {
-    background: linear-gradient(180deg, #0c1617 0%, #182c2d 25%, #284b63 50%, #3c6e71 75%, #30595b 100%);
-    filter: saturate(0.7) brightness(0.55);
-  }
+    .dark .hero-blend {
+      background-color: #0c1617;
+    }
 
-  .hero-shape {
-    position: absolute;
-    pointer-events: none;
-    z-index: 1;
-    border-radius: 30%;
-    filter: blur(70px);
-    -webkit-filter: blur(70px);
-    will-change: transform;
-    transition: opacity 0.5s ease, background-color 0.5s ease;
-    mix-blend-mode: normal;
-  }
+    .hero-sky-base {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e8f0ec 30%, #d3e7e8 60%, #a7ced1 100%);
+      transition: background 0.5s ease;
+    }
 
-  .hero-shape { opacity: 0.45; }
-  .dark .hero-shape {
-    opacity: 0.35;
-    mix-blend-mode: screen;
-  }
+    .dark .hero-sky-base {
+      background: linear-gradient(180deg, #0c1617 0%, #182c2d 25%, #284b63 50%, #3c6e71 75%, #30595b 100%);
+      filter: saturate(0.7) brightness(0.55);
+    }
 
-  .shape-1 { width: 45vw; height: 45vw; background: #a7ced1; top: -10%; left: -10%; animation: shapeFloat1 14s ease-in-out infinite; }
-  .shape-2 { width: 38vw; height: 38vw; background: #d3e7e8; top: 20%; right: -12%; animation: shapeFloat2 17s ease-in-out infinite; }
-  .shape-3 { width: 35vw; height: 35vw; background: #e8f0ec; bottom: -15%; left: 25%; animation: shapeFloat3 15s ease-in-out infinite; }
-  .shape-4 { width: 30vw; height: 30vw; background: #95bbd4; top: 35%; left: 40%; animation: shapeFloat4 19s ease-in-out infinite; }
-  .shape-5 { width: 28vw; height: 28vw; background: #7bb6b9; top: 5%; left: 55%; animation: shapeFloat5 16s ease-in-out infinite; }
+    .hero-shape {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 30%;
+      filter: blur(70px);
+      -webkit-filter: blur(70px);
+      will-change: transform;
+      transition: opacity 0.5s ease, background-color 0.5s ease;
+      mix-blend-mode: normal;
+      opacity: 0.45;
+    }
 
-  .dark .shape-1 { background: #3c6e71; }
-  .dark .shape-2 { background: #284b63; }
-  .dark .shape-3 { background: #6099be; }
-  .dark .shape-4 { background: #a7ced1; }
-  .dark .shape-5 { background: #7bb6b9; }
+    .dark .hero-shape {
+      opacity: 0.35;
+      mix-blend-mode: screen;
+    }
 
-  @keyframes shapeFloat1 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(18%, 12%) rotate(45deg) scale(1.1); } 50% { transform: translate(8%, 28%) rotate(90deg) scale(0.95); } 75% { transform: translate(-12%, 15%) rotate(135deg) scale(1.05); } }
-  @keyframes shapeFloat2 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(-15%, 10%) rotate(-30deg) scale(1.08); } 50% { transform: translate(-25%, -8%) rotate(-60deg) scale(0.92); } 75% { transform: translate(-8%, -18%) rotate(-90deg) scale(1.05); } }
-  @keyframes shapeFloat3 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(12%, -15%) rotate(60deg) scale(1.12); } 50% { transform: translate(25%, -5%) rotate(120deg) scale(0.9); } 75% { transform: translate(10%, 10%) rotate(180deg) scale(1.06); } }
-  @keyframes shapeFloat4 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.95); } 25% { transform: translate(-10%, -20%) rotate(-40deg) scale(1.15); } 50% { transform: translate(15%, -12%) rotate(-80deg) scale(0.9); } 75% { transform: translate(-5%, 8%) rotate(-120deg) scale(1.1); } }
-  @keyframes shapeFloat5 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(20%, 18%) rotate(30deg) scale(1.05); } 50% { transform: translate(5%, 30%) rotate(60deg) scale(0.98); } 75% { transform: translate(-15%, 12%) rotate(90deg) scale(1.08); } }
+    .shape-1 {
+      width: 45vw;
+      height: 45vw;
+      background: #a7ced1;
+      top: -10%;
+      left: -10%;
+      animation: shapeFloat1 14s ease-in-out infinite;
+    }
 
-  .hero-soft-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(247,247,247,0) 40%, rgba(247,247,247,0.5) 100%);
-    transition: background 0.5s ease;
-  }
-  .dark .hero-soft-overlay {
-    background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(12,22,23,0) 40%, rgba(12,22,23,0.4) 100%);
-  }
+    .shape-2 {
+      width: 38vw;
+      height: 38vw;
+      background: #d3e7e8;
+      top: 20%;
+      right: -12%;
+      animation: shapeFloat2 17s ease-in-out infinite;
+    }
 
-  /* ============================================================
-     TEKS HERO
-     ============================================================ */
-  .hero-blend-title {
-    font-family: 'Acorn', 'Bricolage Grotesque', "Instrument Serif", sans-serif;
-    font-weight: 600;
-    color: #0c1617;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    transition: color 0.5s ease;
-  }
-  .dark .hero-blend-title {
-    color: #ffffff;
-  }
+    .shape-3 {
+      width: 35vw;
+      height: 35vw;
+      background: #e8f0ec;
+      bottom: -15%;
+      left: 25%;
+      animation: shapeFloat3 15s ease-in-out infinite;
+    }
 
-  .hero-blend-subtitle {
-    color: #284b63;
-    transition: color 0.5s ease;
-  }
-  .dark .hero-blend-subtitle {
-    color: #d3e7e8;
-  }
+    .shape-4 {
+      width: 30vw;
+      height: 30vw;
+      background: #95bbd4;
+      top: 35%;
+      left: 40%;
+      animation: shapeFloat4 19s ease-in-out infinite;
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-shape { animation: none !important; }
-  }
+    .shape-5 {
+      width: 28vw;
+      height: 28vw;
+      background: #7bb6b9;
+      top: 5%;
+      left: 55%;
+      animation: shapeFloat5 16s ease-in-out infinite;
+    }
 
-  .hero-bottom-fade {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 160px;
-    background: linear-gradient(to bottom, rgba(247,247,247,0) 0%, #f7f7f7 100%);
-    pointer-events: none;
-    z-index: 3;
-    transition: background 0.5s ease;
-  }
-  .dark .hero-bottom-fade {
-    background: linear-gradient(to bottom, rgba(11,11,11,0) 0%, #0b0b0b 100%);
-  }
+    .dark .shape-1 {
+      background: #3c6e71;
+    }
 
-  .card {
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease !important;
-  }
-  .card:hover {
-    transform: translateY(-12px) scale(1.01);
-    box-shadow: 0 40px 70px -20px rgba(40,75,99,.35);
-  }
-  .dark .card:hover {
-    box-shadow: 0 40px 70px -20px rgba(0,0,0,.6);
-  }
+    .dark .shape-2 {
+      background: #284b63;
+    }
 
-  /* ============================================================
+    .dark .shape-3 {
+      background: #6099be;
+    }
+
+    .dark .shape-4 {
+      background: #a7ced1;
+    }
+
+    .dark .shape-5 {
+      background: #7bb6b9;
+    }
+
+    @keyframes shapeFloat1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(18%, 12%) rotate(45deg) scale(1.1);
+      }
+
+      50% {
+        transform: translate(8%, 28%) rotate(90deg) scale(0.95);
+      }
+
+      75% {
+        transform: translate(-12%, 15%) rotate(135deg) scale(1.05);
+      }
+    }
+
+    @keyframes shapeFloat2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(-15%, 10%) rotate(-30deg) scale(1.08);
+      }
+
+      50% {
+        transform: translate(-25%, -8%) rotate(-60deg) scale(0.92);
+      }
+
+      75% {
+        transform: translate(-8%, -18%) rotate(-90deg) scale(1.05);
+      }
+    }
+
+    @keyframes shapeFloat3 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(12%, -15%) rotate(60deg) scale(1.12);
+      }
+
+      50% {
+        transform: translate(25%, -5%) rotate(120deg) scale(0.9);
+      }
+
+      75% {
+        transform: translate(10%, 10%) rotate(180deg) scale(1.06);
+      }
+    }
+
+    @keyframes shapeFloat4 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(0.95);
+      }
+
+      25% {
+        transform: translate(-10%, -20%) rotate(-40deg) scale(1.15);
+      }
+
+      50% {
+        transform: translate(15%, -12%) rotate(-80deg) scale(0.9);
+      }
+
+      75% {
+        transform: translate(-5%, 8%) rotate(-120deg) scale(1.1);
+      }
+    }
+
+    @keyframes shapeFloat5 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(20%, 18%) rotate(30deg) scale(1.05);
+      }
+
+      50% {
+        transform: translate(5%, 30%) rotate(60deg) scale(0.98);
+      }
+
+      75% {
+        transform: translate(-15%, 12%) rotate(90deg) scale(1.08);
+      }
+    }
+
+    .hero-soft-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(247, 247, 247, 0) 40%, rgba(247, 247, 247, 0.5) 100%);
+      transition: background 0.5s ease;
+    }
+
+    .dark .hero-soft-overlay {
+      background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(12, 22, 23, 0) 40%, rgba(12, 22, 23, 0.4) 100%);
+    }
+
+    .hero-blend-title {
+      font-family: 'Acorn', 'Bricolage Grotesque', "Instrument Serif", sans-serif;
+      font-weight: 600;
+      color: #0c1617;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      transition: color 0.5s ease;
+    }
+
+    .dark .hero-blend-title {
+      color: #ffffff;
+    }
+
+    .hero-blend-subtitle {
+      color: #284b63;
+      transition: color 0.5s ease;
+    }
+
+    .dark .hero-blend-subtitle {
+      color: #d3e7e8;
+    }
+
+    .hero-bottom-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(to bottom, rgba(247, 247, 247, 0) 0%, #f7f7f7 100%);
+      pointer-events: none;
+      z-index: 3;
+      transition: background 0.5s ease;
+    }
+
+    .dark .hero-bottom-fade {
+      background: linear-gradient(to bottom, rgba(11, 11, 11, 0) 0%, #0b0b0b 100%);
+    }
+
+    /* ============================================================
      NAVBAR MOBILE FRIENDLY
      ============================================================ */
-  .floating-nav {
-    position: fixed; 
-    top: 16px; 
-    left: 50%;
-    transform: translateX(-50%); 
-    z-index: 50;
-    display: flex; 
-    align-items: center; 
-    gap: 2px; /* Mobile gap */
-    padding: 4px 6px; /* Mobile padding */
-    border-radius: 9999px;
-    font-size: 13px; /* Mobile font */
-    font-weight: 500; 
-    color: #0b0b0b;
-    background: rgba(255,255,255,0.65);
-    backdrop-filter: blur(12px); 
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid #e8e8e8;
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 20px rgba(40,75,99,0.06);
-    white-space: nowrap;
-  }
-
-  @media (min-width: 640px) {
     .floating-nav {
-      gap: 4px;
-      padding: 6px 8px;
-      font-size: 15px;
-    }
-  }
-
-  .dark .floating-nav {
-    color: #f7f7f7; background: rgba(11, 11, 11, 0.65);
-    border: 1px solid rgba(232, 232, 232, 0.15);
-  }
-
-  .floating-nav .nav-item {
-    display: flex; align-items: center; gap: 4px;
-    padding: 6px 12px; border-radius: 9999px; /* Mobile padding */
-    transition: all 0.25s ease; text-decoration: none;
-    color: inherit; cursor: pointer;
-  }
-
-  @media (min-width: 640px) {
-    .floating-nav .nav-item {
-      gap: 8px;
-      padding: 7px 18px;
-    }
-  }
-
-  .floating-nav .nav-item:hover {
-    background: rgba(255,255,255,0.9); color: #3c6e71;
-  }
-  .dark .floating-nav .nav-item:hover {
-    background: rgba(255,255,255,0.1); color: #7bb6b9;
-  }
-  .floating-nav .nav-item.active {
-    background: #ffffff; color: #0b0b0b;
-    box-shadow: 0 2px 8px rgba(40,75,99,0.06);
-  }
-  .dark .floating-nav .nav-item.active {
-    background: rgba(255,255,255,0.15); color: #f7f7f7;
-  }
-
-  .floating-nav .nav-item .badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 18px; height: 18px; /* Mobile badge */
-    border-radius: 4px;
-    border: 1px solid #e8e8e8; font-size: 11px; /* Mobile font */
-    font-weight: 600;
-    color: #0b0b0b; background: rgba(255,255,255,0.5);
-    margin-left: 1px; transition: all 0.3s ease;
-  }
-
-  @media (min-width: 640px) {
-    .floating-nav .nav-item .badge {
-      width: 22px;
-      height: 22px;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 9999px;
       font-size: 13px;
-      margin-left: 2px;
+      font-weight: 500;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #e8e8e8;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
+      white-space: nowrap;
     }
-  }
 
-  .dark .floating-nav .nav-item .badge {
-    border-color: rgba(232, 232, 232, 0.2); color: #f7f7f7;
-    background: rgba(255,255,255,0.08);
-  }
+    @media (min-width: 640px) {
+      .floating-nav {
+        gap: 4px;
+        padding: 6px 8px;
+        font-size: 15px;
+      }
+    }
 
-  .floating-nav.scrolled {
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid #e8e8e8;
-    box-shadow: 0 8px 32px rgba(40,75,99,0.08);
-    padding: 6px 8px; top: 12px;
-  }
+    .dark .floating-nav {
+      color: #f7f7f7;
+      background: rgba(11, 11, 11, 0.65);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+    }
 
-  @media (min-width: 640px) {
+    .floating-nav .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item {
+        gap: 8px;
+        padding: 7px 18px;
+      }
+    }
+
+    .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: #3c6e71;
+    }
+
+    .dark .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #7bb6b9;
+    }
+
+    .floating-nav .nav-item.active {
+      background: #ffffff;
+      color: #0b0b0b;
+      box-shadow: 0 2px 8px rgba(40, 75, 99, 0.06);
+    }
+
+    .dark .floating-nav .nav-item.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #f7f7f7;
+    }
+
+    .floating-nav .nav-item .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.5);
+      margin-left: 1px;
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item .badge {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+        margin-left: 2px;
+      }
+    }
+
+    .dark .floating-nav .nav-item .badge {
+      border-color: rgba(232, 232, 232, 0.2);
+      color: #f7f7f7;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
     .floating-nav.scrolled {
-      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 8px 32px rgba(40, 75, 99, 0.08);
+      padding: 6px 8px;
+      top: 12px;
     }
-  }
 
-  .dark .floating-nav.scrolled {
-    background: rgba(11, 11, 11, 0.95);
-    border: 1px solid rgba(232, 232, 232, 0.15);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-  }
-  .floating-nav.scrolled .nav-item { padding: 7px 14px; }
-  
-  @media (min-width: 640px) {
-    .floating-nav.scrolled .nav-item { padding: 9px 24px; }
-  }
+    @media (min-width: 640px) {
+      .floating-nav.scrolled {
+        padding: 8px 10px;
+      }
+    }
 
-  .floating-nav.scrolled .nav-item.active { background: #f7f7f7; color: #353535; }
-  .dark .floating-nav.scrolled .nav-item.active { background: rgba(255,255,255,0.1); color: #a7ced1; }
+    .dark .floating-nav.scrolled {
+      background: rgba(11, 11, 11, 0.95);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
 
-  .tick {
-    width: 2px; border-radius: 2px; position: absolute; bottom: 0;
-    transform: translateX(-50%);
-    transition: height 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
-    will-change: height;
-  }
-  .theme-knob {
-    box-shadow: 0 4px 20px rgba(40,75,99,0.15);
-    position: absolute; top: 0; left: 0; margin-left: -25px;
-    will-change: transform;
-    transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
-  }
-  .dark .theme-knob { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+    .floating-nav.scrolled .nav-item {
+      padding: 7px 14px;
+    }
 
-  body.dragging {
-    user-select: none; -webkit-user-select: none; cursor: grabbing !important;
-  }
-  body.dragging .theme-knob { transition: background-color 0.3s ease !important; }
+    @media (min-width: 640px) {
+      .floating-nav.scrolled .nav-item {
+        padding: 9px 24px;
+      }
+    }
 
-  a, button, .nav-item, .card, .theme-knob, .tick {
-    -webkit-tap-highlight-color: transparent;
-  }
+    .floating-nav.scrolled .nav-item.active {
+      background: #f7f7f7;
+      color: #353535;
+    }
 
-  img { content-visibility: auto; }
+    .dark .floating-nav.scrolled .nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #a7ced1;
+    }
 
-  /* ============================================================
-     WELCOMING ENTRANCE ANIMATION (Hanya berjalan 1x saat buka website)
-     Ultra-smooth, luxurious cubic-bezier(0.16, 1, 0.3, 1)
+    /* ============================================================
+     THEME RULER SWITCHER
      ============================================================ */
-  .welcome-curtain {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background-color: #f7f7f7;
-    pointer-events: none;
-    animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
-  }
-  .dark .welcome-curtain {
-    background-color: #0c1617;
-  }
-
-  @keyframes welcomeCurtainFade {
-    0% {
-      opacity: 1;
+    .tick {
+      width: 2px;
+      border-radius: 2px;
+      position: absolute;
+      bottom: 0;
+      transform: translateX(-50%);
+      transition: height 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
+      will-change: height;
     }
-    100% {
-      opacity: 0;
-      visibility: hidden;
+
+    .theme-knob {
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.15);
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin-left: -25px;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
     }
-  }
 
-  @keyframes welcomeNav {
-    0% {
-      opacity: 0;
-      transform: translate3d(-50%, -24px, 0);
+    .dark .theme-knob {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
-    100% {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0);
+
+    body.dragging {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grabbing !important;
     }
-  }
 
-  @keyframes welcomeTitleLine1 {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 48px, 0);
-      filter: blur(14px);
+    body.dragging .theme-knob {
+      transition: background-color 0.3s ease !important;
     }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      filter: blur(0px);
+
+    a,
+    button,
+    .nav-item,
+    .card,
+    .theme-knob,
+    .tick {
+      -webkit-tap-highlight-color: transparent;
     }
-  }
 
-  @keyframes welcomeTitleLine2 {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 48px, 0);
-      filter: blur(14px);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      filter: blur(0px);
-    }
-  }
-
-  @keyframes welcomeFadeUp {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 26px, 0);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @keyframes welcomeShapesBloom {
-    0% {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  .floating-nav {
-    animation: welcomeNav 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-  }
-
-  .hero-blur-shapes {
-    animation: welcomeShapesBloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
-  }
-
-  .welcome-line {
-    display: inline-block;
-    will-change: transform, opacity, filter;
-  }
-
-  .welcome-line-1 {
-    animation: welcomeTitleLine1 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
-  }
-
-  .welcome-line-2 {
-    animation: welcomeTitleLine2 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
-  }
-
-  .welcome-sub {
-    animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
-  }
-
-  .welcome-content {
-    animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
+    /* ============================================================
+     WELCOMING ENTRANCE ANIMATION
+     ============================================================ */
     .welcome-curtain {
-      display: none !important;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #f7f7f7;
+      pointer-events: none;
+      animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
     }
-    .floating-nav,
-    .hero-blur-shapes,
-    .welcome-line-1,
-    .welcome-line-2,
-    .welcome-sub,
+
+    .dark .welcome-curtain {
+      background-color: #0c1617;
+    }
+
+    @keyframes welcomeCurtainFade {
+      0% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes welcomeNav {
+      0% {
+        opacity: 0;
+        transform: translate3d(-50%, -24px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes welcomeTitleLine1 {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 48px, 0);
+        filter: blur(14px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0px);
+      }
+    }
+
+    @keyframes welcomeFadeUp {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes welcomeShapesBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .floating-nav {
+      animation: welcomeNav 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+
+    .hero-blur-shapes {
+      animation: welcomeShapesBloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+    }
+
+    .welcome-line {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .welcome-line-1 {
+      animation: welcomeTitleLine1 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    }
+
+    .welcome-sub {
+      animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
+    }
+
     .welcome-content {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
+      animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
     }
-  }
 
-  /* ============================================================
-     HALAMAN CATALOGS
+    /* ============================================================
+     THE COLLECTION — SCROLL SHIFT & 3D ROTATING RACK
      ============================================================ */
-  /* Tombol filter — gaya sama seperti navbar */
-  .filter-bar {
-    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px;
-    padding: 6px; border-radius: 28px;
-    background: rgba(255,255,255,0.65); border: 1px solid #e8e8e8;
-    box-shadow: 0 4px 20px rgba(40,75,99,0.06);
-  }
-  .dark .filter-bar { background: rgba(255,255,255,0.04); border-color: rgba(232,232,232,0.15); }
-  .filter-btn {
-    padding: 8px 18px; border-radius: 9999px; font-size: 14px; font-weight: 500;
-    cursor: pointer; transition: all 0.25s ease;
-  }
-  .filter-btn:hover { color: #3c6e71; }
-  .dark .filter-btn:hover { color: #7bb6b9; }
-  .filter-btn[aria-pressed="true"] { background: #284b63; color: #f7f7f7; }
-  .dark .filter-btn[aria-pressed="true"] { background: #7bb6b9; color: #0c1617; }
+    .collection-header-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
 
-  .catalog-card:focus-visible, .filter-btn:focus-visible, .viewer-btn:focus-visible {
-    outline: 3px solid #539a9e; outline-offset: 3px;
-  }
+    @media (min-width: 1024px) {
+      .collection-header-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3rem;
+      }
+    }
 
-  /* Cover katalog (dibuat dengan CSS, otomatis diganti kalau ada gambar) */
-  .cover {
-    position: relative; aspect-ratio: 3 / 4; overflow: hidden;
-    container-type: inline-size; text-align: left;
-    border-radius: 4px 14px 14px 4px;
-    background: var(--paper); color: var(--ink);
-    box-shadow: 0 30px 60px -15px rgba(0,0,0,.5);
-  }
-  .cover::after { /* lipatan punggung buku */
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgba(0,0,0,.22) 0, rgba(255,255,255,.18) 3%, rgba(0,0,0,0) 8%);
-  }
-  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cover-title { position: absolute; left: 11cqw; right: 8cqw; top: 10cqw; font-size: 15cqw; line-height: 1; letter-spacing: -0.03em; }
-  .cover-meta { position: absolute; left: 11cqw; bottom: 8cqw; font-size: 4.5cqw; font-weight: 600; letter-spacing: .2em; }
-  .art { position: absolute; background: var(--accent); }
-  .art-arch   .art { left: 18%; right: 12%; bottom: 18%; height: 48%; border-radius: 999px 999px 0 0; }
-  .art-circle .art { width: 80%; aspect-ratio: 1; right: -18%; bottom: 14%; border-radius: 50%; }
-  .art-stripe .art { left: 0; right: 0; bottom: 18%; height: 44%; background: repeating-linear-gradient(90deg, var(--accent) 0 12.5%, transparent 12.5% 25%); }
-  .art-block  .art { left: 11%; right: 0; bottom: 18%; height: 46%; border-radius: 40% 0 0 0; }
-  .art-grid   .art { left: 11%; right: 11%; bottom: 18%; height: 46%; background:
-    linear-gradient(var(--paper), var(--paper)) 50% 0 / 6% 100% no-repeat,
-    linear-gradient(var(--paper), var(--paper)) 0 50% / 100% 5% no-repeat, var(--accent); }
+    /* Teks "The Collection." bergeser mulus ke kiri saat section masuk viewport */
+    .collection-text-col {
+      text-align: center;
+      will-change: transform, opacity;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-  /* Kartu: cover muncul dari bawah, turun sedikit saat hover */
-  .card-stage { position: absolute; left: 0; right: 0; top: 136px; display: flex; justify-content: center; transition: transform .5s ease; }
-  @media (min-width: 768px) { .card-stage { top: 176px; } }
-  .catalog-card:hover .card-stage { transform: translateY(1.5rem); }
-  .card-stage .cover { width: min(56%, 300px); flex: none; }
-  .card-stage .cover.back { width: min(46%, 250px); margin-right: -12%; margin-top: 36px; transform: rotate(-9deg); filter: brightness(.82); }
-  .card-stage .cover.front { transform: rotate(4deg); z-index: 1; }
+    @media (min-width: 1024px) {
+      .collection-text-col {
+        text-align: left;
+        transform: translate3d(88px, 0, 0);
+        opacity: 0.78;
+      }
 
-  /* Preview katalog */
-  .viewer {
-    width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
-    margin: auto; padding: 0; border: 0; border-radius: 32px; overflow-y: auto;
-    background: #f7f7f7; color: #0b0b0b;
-  }
-  .dark .viewer { background: #0c1617; color: #f7f7f7; border: 1px solid rgba(232,232,232,.15); }
-  .viewer::backdrop { background: rgba(8,15,20,.7); backdrop-filter: blur(8px); }
-  html:has(dialog[open]) { overflow: hidden; }
-  .sheet-wrap { display: flex; justify-content: center; align-items: center; }
-  .sheet-wrap > * { width: min(100%, 340px, 44dvh); }
-  .sheet-wrap.spread > * { width: min(50%, 340px, 40dvh); }
-  .page { aspect-ratio: 3 / 4; position: relative; overflow: hidden; background: #fff; color: #353535; container-type: inline-size; box-shadow: 0 20px 40px -20px rgba(0,0,0,.45); }
-  .page img { width: 100%; height: 100%; object-fit: cover; }
-  .page .ph { position: absolute; left: 10%; right: 10%; border-radius: 6px; background: #d3e7e8; }
-  .page .ln { position: absolute; left: 10%; height: 1.8cqw; border-radius: 9px; background: #d9d9d9; }
-  .page .no { position: absolute; bottom: 5cqw; font-size: 4cqw; font-weight: 600; }
-  .page.left  { border-radius: 12px 0 0 12px; box-shadow: inset -18px 0 24px -20px rgba(0,0,0,.5); }
-  .page.right { border-radius: 0 12px 12px 0; box-shadow: inset 18px 0 24px -20px rgba(0,0,0,.5); }
-  .viewer-btn {
-    height: 44px; min-width: 44px; padding: 0 16px; border-radius: 9999px; cursor: pointer;
-    font-weight: 600; background: #284b63; color: #f7f7f7; transition: opacity .25s ease;
-  }
-  .dark .viewer-btn { background: #7bb6b9; color: #0c1617; }
-  .viewer-btn:disabled { opacity: .3; cursor: default; }
+      .collection-section.in-view .collection-text-col {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    .card-stage, .catalog-card { transition: none !important; }
-  }
-</style>
+    /* Panggung 3D Rak Berputar 360 Derajat */
+    .rack-stage {
+      position: relative;
+      height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1300px;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .rack-stage:active {
+      cursor: grabbing;
+    }
+
+    @media (min-width: 640px) {
+      .rack-stage {
+        height: 390px;
+      }
+    }
+
+    .rack-tilt {
+      transform-style: preserve-3d;
+      transform: rotateX(-9deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rack-carousel {
+      position: relative;
+      width: 136px;
+      height: 184px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    @media (min-width: 640px) {
+      .rack-carousel {
+        width: 156px;
+        height: 210px;
+      }
+    }
+
+    /* Tiang poros & piringan rak tipis berestetika architectural */
+    .rack-pillar {
+      position: absolute;
+      left: 50%;
+      top: -18px;
+      bottom: -24px;
+      width: 4px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(60, 110, 113, 0.15), rgba(40, 75, 99, 0.45), rgba(60, 110, 113, 0.15));
+      pointer-events: none;
+    }
+
+    .dark .rack-pillar {
+      background: linear-gradient(180deg, rgba(167, 206, 209, 0.1), rgba(123, 182, 185, 0.45), rgba(167, 206, 209, 0.1));
+    }
+
+    .rack-disc {
+      position: absolute;
+      left: 50%;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      border: 1px solid rgba(40, 75, 99, 0.16);
+      background: radial-gradient(circle, rgba(167, 206, 209, 0.14) 0%, rgba(40, 75, 99, 0.03) 65%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .dark .rack-disc {
+      border-color: rgba(167, 206, 209, 0.16);
+      background: radial-gradient(circle, rgba(123, 182, 185, 0.12) 0%, rgba(12, 22, 23, 0.2) 65%, transparent 72%);
+    }
+
+    .rack-disc.bottom {
+      bottom: -175px;
+      transform: translateX(-50%) rotateX(90deg);
+    }
+
+    .rack-disc.top {
+      top: -170px;
+      transform: translateX(-50%) rotateX(90deg) scale(0.72);
+      opacity: 0.6;
+    }
+
+    .rack-item {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 12px 12px 4px;
+      overflow: hidden;
+      backface-visibility: visible;
+      box-shadow: 0 18px 35px -12px rgba(12, 22, 23, 0.35);
+      transition: filter 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .rack-item:hover {
+      box-shadow: 0 24px 42px -10px rgba(40, 75, 99, 0.55);
+    }
+
+    .rack-item .cover {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      box-shadow: none;
+    }
+
+    /* ============================================================
+     HALAMAN CATALOGS (FILTER, COVER, CARDS, VIEWER)
+     ============================================================ */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
+    }
+
+    .dark .filter-bar {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(232, 232, 232, 0.15);
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      color: #3c6e71;
+    }
+
+    .dark .filter-btn:hover {
+      color: #7bb6b9;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #284b63;
+      color: #f7f7f7;
+    }
+
+    .dark .filter-btn[aria-pressed="true"] {
+      background: #7bb6b9;
+      color: #0c1617;
+    }
+
+    .catalog-card:focus-visible,
+    .filter-btn:focus-visible,
+    .viewer-btn:focus-visible,
+    .rack-item:focus-visible {
+      outline: 3px solid #539a9e;
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+     KARTU UNGGULAN (FEATURED) - DESAIN TUMPUKAN MAJALAH
+     ============================================================ */
+    .featured-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 136px;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      /* Majalah menempel di bawah */
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .featured-stage {
+        top: 176px;
+      }
+    }
+
+    .featured-mag {
+      position: absolute;
+      border-radius: 6px 20px 20px 6px;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Majalah 1 (Kiri) */
+    .f-mag-1 {
+      width: 35%;
+      height: 55%;
+      left: 5%;
+      bottom: -10%;
+      background: #1a3b3c;
+      /* Warna hijau gelap */
+      transform: rotate(-4deg);
+      z-index: 1;
+    }
+
+    /* Majalah 2 (Kanan) */
+    .f-mag-2 {
+      width: 38%;
+      height: 60%;
+      right: 5%;
+      bottom: -10%;
+      background: #153e41;
+      /* Warna hijau kebiruan */
+      transform: rotate(4deg);
+      z-index: 1;
+    }
+
+    /* Majalah 3 (Tengah - Paling Besar & Depan) */
+    .f-mag-3 {
+      width: 50%;
+      height: 80%;
+      left: 50%;
+      margin-left: -25%;
+      bottom: -12%;
+      background: #0d2e30;
+      /* Warna hijau sangat gelap */
+      transform: rotate(0deg);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .f-mag-3 .title {
+      font-family: 'Acorn', sans-serif;
+      font-weight: 600;
+      font-size: 2.2rem;
+      line-height: 1.1;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .f-mag-3 .meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .f-mag-3 .title {
+        font-size: 3.5rem;
+      }
+
+      .f-mag-3 .meta {
+        font-size: 1rem;
+      }
+    }
+
+    /* ============================================================
+     DESAIN COVER BIASA (UNTUK GRID)
+     ============================================================ */
+    .cover {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      container-type: inline-size;
+      text-align: left;
+      border-radius: 4px 14px 14px 4px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, .5);
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(90deg, rgba(0, 0, 0, .22) 0, rgba(255, 255, 255, .18) 3%, rgba(0, 0, 0, 0) 8%);
+    }
+
+    .cover img,
+    .cover canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .cover-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      background: var(--accent);
+    }
+
+    .cover-stack::before,
+    .cover-stack::after {
+      content: '';
+      position: absolute;
+      background: var(--accent);
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .cover-stack::before {
+      width: 60%;
+      height: 60%;
+      left: 10%;
+      bottom: 15%;
+      opacity: 0.7;
+    }
+
+    .cover-stack::after {
+      width: 70%;
+      height: 70%;
+      right: 10%;
+      bottom: 20%;
+      opacity: 0.85;
+    }
+
+    .cover-card-main {
+      position: relative;
+      z-index: 2;
+      width: 80%;
+      height: 75%;
+      background: var(--accent);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10cqw;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cover-card-main .title {
+      font-family: 'Acorn', sans-serif;
+      font-weight: 600;
+      font-size: 16cqw;
+      line-height: 1;
+      color: #ffffff;
+      margin-bottom: 2cqw;
+    }
+
+    .cover-card-main .meta {
+      font-size: 6cqw;
+      font-weight: 600;
+      letter-spacing: .2em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Kartu: cover muncul dari bawah, turun sedikit saat hover */
+    .card-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 136px;
+      display: flex;
+      justify-content: center;
+      transition: transform .5s ease;
+    }
+
+    @media (min-width: 768px) {
+      .card-stage {
+        top: 176px;
+      }
+    }
+
+    .catalog-card:hover .card-stage {
+      transform: translateY(1.5rem);
+    }
+
+    .card-stage .cover {
+      width: min(56%, 300px);
+      flex: none;
+    }
+
+    .card-stage .cover.back {
+      width: min(46%, 250px);
+      margin-right: -12%;
+      margin-top: 36px;
+      transform: rotate(-9deg);
+      filter: brightness(.82);
+    }
+
+    .card-stage .cover.front {
+      transform: rotate(4deg);
+      z-index: 1;
+    }
+
+    /* Preview / Flipbook PDF */
+    .viewer {
+      width: min(960px, calc(100vw - 24px));
+      max-height: calc(100dvh - 24px);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 32px;
+      overflow-y: auto;
+      background: #f7f7f7;
+      color: #0b0b0b;
+    }
+
+    .dark .viewer {
+      background: #0c1617;
+      color: #f7f7f7;
+      border: 1px solid rgba(232, 232, 232, .15);
+    }
+
+    .viewer::backdrop {
+      background: rgba(8, 15, 20, .7);
+      backdrop-filter: blur(8px);
+    }
+
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+
+    .sheet-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 320px;
+    }
+
+    .sheet-wrap>* {
+      width: min(100%, 340px, 46dvh);
+    }
+
+    .sheet-wrap.spread>* {
+      width: min(50%, 360px, 44dvh);
+    }
+
+    .page {
+      aspect-ratio: 3 / 4;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      color: #353535;
+      container-type: inline-size;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .45);
+    }
+
+    .page img,
+    .page canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      display: block;
+    }
+
+    .page .ph {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      border-radius: 6px;
+      background: #d3e7e8;
+    }
+
+    .page .ln {
+      position: absolute;
+      left: 10%;
+      height: 1.8cqw;
+      border-radius: 9px;
+      background: #d9d9d9;
+    }
+
+    .page .no {
+      position: absolute;
+      bottom: 5cqw;
+      font-size: 4cqw;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .page.left {
+      border-radius: 12px 0 0 12px;
+      box-shadow: inset -18px 0 24px -20px rgba(0, 0, 0, .5);
+    }
+
+    .page.right {
+      border-radius: 0 12px 12px 0;
+      box-shadow: inset 18px 0 24px -20px rgba(0, 0, 0, .5);
+    }
+
+    .viewer-btn {
+      height: 44px;
+      min-width: 44px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #284b63;
+      color: #f7f7f7;
+      transition: opacity .25s ease, transform .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .dark .viewer-btn {
+      background: #7bb6b9;
+      color: #0c1617;
+    }
+
+    .viewer-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .viewer-btn:disabled {
+      opacity: .3;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-curtain {
+        display: none !important;
+      }
+
+      .floating-nav,
+      .hero-blur-shapes,
+      .welcome-line-1,
+      .welcome-sub,
+      .welcome-content,
+      .hero-shape {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+
+      .card-stage,
+      .catalog-card,
+      .collection-text-col {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body class="font-sans antialiased">
 
   <div class="welcome-curtain" aria-hidden="true"></div>
@@ -614,13 +1295,16 @@ tailwind.config = {
     <div class="hero-soft-overlay" aria-hidden="true"></div>
     <div class="hero-bottom-fade" aria-hidden="true"></div>
 
-    <div class="relative z-10 mx-auto max-w-[106rem] px-6 pt-8 pb-16 sm:pb-24 flex flex-col items-center justify-center text-center min-h-[50vh] sm:min-h-[60vh]">
-      <p class="hero-blend-subtitle welcome-sub mb-4 text-[11px] sm:text-sm font-semibold tracking-[.25em]">CORPORATE DESIGN</p>
+    <div
+      class="relative z-10 mx-auto max-w-[106rem] px-6 pt-8 pb-16 sm:pb-24 flex flex-col items-center justify-center text-center min-h-[50vh] sm:min-h-[60vh]">
+      <p class="hero-blend-subtitle welcome-sub mb-4 text-[11px] sm:text-sm font-semibold tracking-[.25em]">AUTOMOTIVE &
+        CORPORATE DESIGN</p>
       <h1 class="font-acorn hero-blend-title text-[56px] sm:text-[100px] lg:text-[150px] xl:text-[170px]">
         <span class="welcome-line welcome-line-1">Catalogs.</span>
       </h1>
-      <p class="hero-blend-subtitle welcome-sub mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-semibold leading-relaxed">
-        A showcase of printed and digital catalogs, designed to make every product easy to find and good to look at.
+      <p
+        class="hero-blend-subtitle welcome-sub mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-semibold leading-relaxed">
+        A showcase of printed and digital PDF catalogs, designed to make every product easy to find and good to look at.
       </p>
     </div>
   </header>
@@ -629,16 +1313,42 @@ tailwind.config = {
     <!-- Katalog unggulan -->
     <section class="pt-6" id="featured"></section>
 
-    <!-- Semua katalog -->
-    <section class="pt-20 sm:pt-32 text-center">
-      <h2 class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.06em] leading-none text-[40px] sm:text-[88px] lg:text-[130px] transition-colors duration-500">The Collection.</h2>
-      <p class="mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">Pick a category, then open a catalog to flip through its pages.</p>
-      <div class="mt-8 sm:mt-12"><div class="filter-bar" id="filters" role="group" aria-label="Filter catalogs"></div></div>
-      <div class="mt-10 sm:mt-16 grid gap-6 sm:gap-y-20 sm:gap-x-16 text-left md:grid-cols-8" id="grid" aria-live="polite"></div>
+    <!-- Semua katalog + 3D Rotating Rack -->
+    <section class="collection-section pt-20 sm:pt-32" id="collectionSection">
+      <div class="collection-header-grid">
+        <!-- Kiri: Judul & Filter (Bergeser ke kiri saat masuk viewport) -->
+        <div class="collection-text-col">
+          <h2
+            class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.06em] leading-none text-[44px] sm:text-[84px] lg:text-[116px] xl:text-[130px] transition-colors duration-500">
+            The Collection.
+          </h2>
+          <p
+            class="mt-6 sm:mt-8 max-w-xl mx-auto lg:mx-0 text-base sm:text-xl font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">
+            Pick a category, spin the 3D rack, or open any PDF catalog to flip through its pages.
+          </p>
+          <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <div class="filter-bar" id="filters" role="group" aria-label="Filter catalogs"></div>
+          </div>
+        </div>
+
+        <!-- Kanan: 3D Rak Majalah Idling Berputar Pelan 360 Derajat -->
+        <div class="rack-stage" id="rackStage" aria-label="Interactive 3D rotating catalog rack">
+          <div class="rack-tilt">
+            <div class="rack-pillar"></div>
+            <div class="rack-disc top"></div>
+            <div class="rack-disc bottom"></div>
+            <div class="rack-carousel" id="rackCarousel"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Katalog -->
+      <div class="mt-12 sm:mt-20 grid gap-6 sm:gap-y-20 sm:gap-x-16 text-left md:grid-cols-8" id="grid"
+        aria-live="polite"></div>
     </section>
   </main>
 
-  <!-- Preview -->
+  <!-- Preview / Flipbook PDF -->
   <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
     <div class="p-5 sm:p-10">
       <div class="flex items-start justify-between gap-4">
@@ -647,35 +1357,66 @@ tailwind.config = {
           <h3 class="font-display text-3xl sm:text-5xl font-bold leading-none tracking-tight mt-1" id="vTitle"></h3>
           <p class="mt-3 text-sm sm:text-base text-muted dark:text-darkmuted" id="vDesc"></p>
         </div>
-        <button type="button" class="viewer-btn shrink-0" id="vClose" aria-label="Close preview">✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="vDownload" href="#" download class="viewer-btn hidden" aria-label="Download PDF">↓ PDF</a>
+          <button type="button" class="viewer-btn" id="vClose" aria-label="Close preview">✕</button>
+        </div>
       </div>
       <div class="sheet-wrap mt-6 sm:mt-8" id="vSheet"></div>
       <div class="mt-6 flex items-center justify-center gap-5">
         <button type="button" class="viewer-btn" id="vPrev" aria-label="Previous page">←</button>
-        <span class="text-sm font-semibold min-w-[110px] text-center" id="vCount"></span>
+        <span class="text-sm font-semibold min-w-[120px] text-center" id="vCount"></span>
         <button type="button" class="viewer-btn" id="vNext" aria-label="Next page">→</button>
       </div>
     </div>
   </dialog>
 
-
-  <footer class="mx-auto max-w-[1100px] px-6 pt-20 sm:pt-36 pb-16 text-base sm:text-xl font-medium text-muted dark:text-darkmuted transition-colors duration-500">
+  <footer
+    class="mx-auto max-w-[1100px] px-6 pt-20 sm:pt-36 pb-16 text-base sm:text-xl font-medium text-muted dark:text-darkmuted transition-colors duration-500">
     <div class="flex flex-col gap-10 sm:flex-row sm:justify-between mb-16">
-      <p>© 2026 Angger • <a href="#" class="hover:text-forest dark:hover:text-lime">Colophon</a></p>
+      <p>© 2026 Angger • <a href="#" class="hover:text-forest dark:hover:text-lime">Jakarta
+
+      </p>
       <div class="flex gap-10 sm:gap-14">
-        <div><p class="font-display font-semibold text-forest dark:text-lime">Elsewhere</p>
-          <ul class="mt-4 sm:mt-10 space-y-2 sm:space-y-3 text-sm sm:text-base"><li><a href="#" class="hover:text-forest dark:hover:text-lime">Figma</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">Github</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">Posts</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">CV</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li></ul></div>
-        <div><p class="font-display font-semibold text-forest dark:text-lime">Contact</p>
-          <ul class="mt-4 sm:mt-10 text-sm sm:text-base"><li><a href="#" class="hover:text-forest dark:hover:text-lime">Message</a></li></ul></div>
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Elsewhere</p>
+          <ul class="mt-4 sm:mt-10 space-y-2 sm:space-y-3 text-sm sm:text-base">
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Figma</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Github</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Posts</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">CV</a></li>
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Contact</p>
+          <ul class="mt-4 sm:mt-10 text-sm sm:text-base">
+            <li><a href="#" class="hover:text-forest dark:hover:text-lime">Message</a></li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div class="relative w-full max-w-[1050px] mx-auto h-[100px]" id="ruler-container">
-      <div id="knob" role="slider" aria-label="Theme switcher" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" tabindex="0" class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob" style="transform: translate3d(0px, 0, 0);">
-        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      <div id="knob" role="slider" aria-label="Theme switcher" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"
+        tabindex="0"
+        class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob"
+        style="transform: translate3d(0px, 0, 0);">
+        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
-        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </div>
@@ -685,102 +1426,330 @@ tailwind.config = {
 
   <script>
     // ============================================================
-    // DATA KATALOG — edit bagian ini untuk memakai karyamu sendiri
-    //   cover : path gambar sampul (rasio 3:4). Kosong = sampul CSS.
-    //   pages : daftar path gambar halaman. Kosong = halaman contoh.
+    // DATA KATALOG
     // ============================================================
     const CATALOGS = [
-      { title: 'Company Profile', category: 'Corporate', year: 2026, featured: true,
+      {
+        title: 'Catalogs Design',
+        category: 'Corporate',
+        year: 2026,
+        featured: true,
         desc: 'A company profile catalog with a clear grid and calm colors.',
-        cover: 'assets/Asset Catalog_1.png', coverWide: true, pages: [],
-        bg: 'bg-card-catalog', paper: '#d3e7e8', ink: '#0c1617', accent: '#3c6e71', art: 'arch' },
-      { title: 'Ruang', category: 'Product', year: 2026,
-        desc: 'Furniture collection catalog.', cover: '', pages: [],
-        bg: 'bg-card-article', paper: '#f0f0f0', ink: '#182d3b', accent: '#6099be', art: 'circle' },
-      { title: 'Lapis', category: 'Lookbook', year: 2025,
-        desc: 'Seasonal fashion lookbook.', cover: '', pages: [],
-        bg: 'bg-card-plugin', paper: '#e8dfe3', ink: '#3a3038', accent: '#8d6f7f', art: 'stripe' },
-      { title: 'Seduh', category: 'Product', year: 2025,
-        desc: 'Coffee and tea product catalog.', cover: '', pages: [],
-        bg: 'bg-card-mobile', paper: '#e3ebe4', ink: '#1f2d27', accent: '#5b8270', art: 'block' },
-      { title: 'Annual Report', category: 'Corporate', year: 2025,
-        desc: 'Yearly report with simple data layouts.', cover: '', pages: [],
-        bg: 'bg-card-doodler', paper: '#efebdc', ink: '#3d3a2e', accent: '#a39a6c', art: 'grid' },
-      { title: 'Pesisir', category: 'Lookbook', year: 2024,
-        desc: 'Travel and photography lookbook.', cover: '', pages: [],
-        bg: 'bg-card-droplette', paper: '#dfe0ee', ink: '#2a2a3a', accent: '#6f7099', art: 'arch' },
+        pdf: '',
+        cover: '',
+        coverWide: false,
+        pages: [],
+        bg: 'bg-card-catalog', paper: '#d3e7e8', ink: '#0c1617', accent: '#3c6e71', art: 'arch'
+      },
+      {
+        title: 'Otoproject Catalog Design',
+        category: 'Automotive',
+        year: 2026,
+        desc: 'Complete automotive accessories & bodykit catalog.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-article', paper: '#f0f0f0', ink: '#182d3b', accent: '#6099be', art: 'circle'
+      },
+      {
+        title: 'Maxmat Catalog Series',
+        category: 'Automotive',
+        year: 2026,
+        desc: 'Diamond pattern car floor mat & interior catalog.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-plugin', paper: '#e8dfe3', ink: '#3a3038', accent: '#8d6f7f', art: 'stripe'
+      },
+      {
+        title: 'Roof Box & Roof Rack',
+        category: 'Product',
+        year: 2025,
+        desc: 'Touring cargo box and cross bar specification book.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-mobile', paper: '#e3ebe4', ink: '#1f2d27', accent: '#5b8270', art: 'block'
+      },
+      {
+
+        title: 'Event Catalog Design',
+        category: 'Corporate',
+        year: 2025,
+        desc: 'Yearly report with simple data layouts.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-doodler', paper: '#efebdc', ink: '#3d3a2e', accent: '#a39a6c', art: 'grid'
+      },
+      {
+        title: 'Otoproject Catalog New Design',
+        category: 'Automotive',
+        year: 2024,
+        desc: 'Exterior styling & aerodynamic parts lookbook.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-droplette', paper: '#dfe0ee', ink: '#2a2a3a', accent: '#6f7099', art: 'arch'
+      },
     ];
 
-    (function() {
+    (function () {
       const $ = (id) => document.getElementById(id);
       const colors = (c) => `--paper:${c.paper};--ink:${c.ink};--accent:${c.accent}`;
+      const pdfDocCache = new Map();
+      const pdfThumbCache = new Map();
 
-      function coverHTML(c, extra = '') {
-        // coverWide: gambar mockup bebas rasio, ditampilkan terpisah di kartu unggulan
-        const img = c.cover && !c.coverWide ? `<img src="${c.cover}" alt="" onerror="this.remove()">` : '';
-        return `<div class="cover art-${c.art} ${extra}" style="${colors(c)}" aria-hidden="true">
-          <div class="art"></div>
-          <p class="cover-title font-display">${c.title}</p>
-          <p class="cover-meta">${c.category.toUpperCase()} · ${c.year}</p>${img}</div>`;
+      async function getPdfDoc(url) {
+        if (!url || !window.pdfjsLib) return null;
+        if (pdfDocCache.has(url)) return pdfDocCache.get(url);
+        const promise = window.pdfjsLib.getDocument(url).promise.catch(() => null);
+        pdfDocCache.set(url, promise);
+        return promise;
       }
 
+      async function renderPdfPageDataUrl(url, pageNum = 1, scale = 1.1) {
+        const key = `${url}#${pageNum}@${scale}`;
+        if (pdfThumbCache.has(key)) return pdfThumbCache.get(key);
+        const doc = await getPdfDoc(url);
+        if (!doc || pageNum > doc.numPages) return null;
+        const page = await doc.getPage(pageNum);
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+        pdfThumbCache.set(key, dataUrl);
+        return dataUrl;
+      }
+
+      function hydratePdfCovers(root = document) {
+        root.querySelectorAll('[data-pdf-cover]').forEach(async (coverEl) => {
+          const pdfUrl = coverEl.dataset.pdfCover;
+          if (!pdfUrl) return;
+          const dataUrl = await renderPdfPageDataUrl(pdfUrl, 1, 1.0);
+          if (!dataUrl) return;
+          let img = coverEl.querySelector('img.pdf-thumb');
+          if (!img) {
+            img = document.createElement('img');
+            img.className = 'pdf-thumb';
+            img.alt = '';
+            coverEl.appendChild(img);
+          }
+          img.src = dataUrl;
+        });
+      }
+
+      function coverHTML(c, extra = '') {
+        const img = c.cover && !c.coverWide ? `<img src="${c.cover}" alt="" onerror="this.remove()">` : '';
+        const pdfAttr = c.pdf ? `data-pdf-cover="${c.pdf}"` : '';
+
+        return `<div class="cover ${extra}" ${pdfAttr} style="${colors(c)}" aria-hidden="true">
+          <div class="cover-stack">
+            <div class="cover-card-main">
+              <p class="title font-display">${c.title}</p>
+              <p class="meta">${c.category.toUpperCase()} · ${c.year}</p>
+            </div>
+          </div>
+          ${img}
+        </div>`;
+      }
+
+      // === KARTU UNGGULAN (Tampilan Visual Tumpukan Majalah Besar) ===
+      function featuredCardHTML(c) {
+        return `<div class="relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] ${c.bg}" aria-hidden="true">
+          <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-white">
+            <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em]">${c.category.toUpperCase()} · ${c.year}</span>
+            <span class="block font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">${c.title}</span>
+          </span>
+          
+          <div class="featured-stage">
+            <!-- Majalah 1 (Kiri) -->
+            <div class="featured-mag f-mag-1"></div>
+            <!-- Majalah 2 (Kanan) -->
+            <div class="featured-mag f-mag-2"></div>
+            <!-- Majalah 3 (Tengah - Depan) -->
+            <div class="featured-mag f-mag-3">
+              <p class="title">${c.title.split(' ')[0]}</p>
+              <p class="meta">${c.category.toUpperCase()} · ${c.year}</p>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // === KARTU BIASA (Grid) ===
       function cardHTML(c, span) {
         const index = CATALOGS.indexOf(c);
-        const stage = c.featured
-          ? `<div class="card-stage">${coverHTML(c, 'back')}${coverHTML(c, 'front')}</div>`
-          : `<div class="card-stage">${coverHTML(c, 'front')}</div>`;
+        const stage = `<div class="card-stage">${coverHTML(c, 'front')}</div>`;
+        const pdfPill = c.pdf ? `<span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-[.18em] bg-white/15 backdrop-blur-sm">PDF</span>` : '';
         return `<button type="button" data-index="${index}" aria-label="Open ${c.title} catalog"
           class="catalog-card ${span} ${c.bg} group relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] cursor-pointer hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 transition-all duration-300">
           <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-white">
             <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em]">${c.category.toUpperCase()} · ${c.year}</span>
             <span class="block font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">${c.title}</span>
+            ${pdfPill}
           </span>
           ${stage}
         </button>`;
       }
 
-      // Kartu unggulan: pakai mockup aslimu kalau filenya ada
+      // Render Kartu Unggulan
       const star = CATALOGS.find((c) => c.featured);
       if (star) {
-        $('featured').innerHTML = cardHTML(star, '');
-        if (star.coverWide && star.cover) {
-          const img = new Image();
-          img.alt = '';
-          img.className = 'absolute left-6 sm:left-16 top-[136px] md:top-[176px] max-w-none w-[110%] md:w-[80%] transition duration-500 group-hover:translate-y-6';
-          img.onload = () => {
-            const card = $('featured').firstElementChild;
-            card.querySelector('.card-stage').replaceWith(img);
-          };
-          img.src = star.cover;
-        }
+        $('featured').innerHTML = featuredCardHTML(star);
       }
 
-      // Grid dengan ritme 5:3 lalu 3:5, sama seperti halaman utama
+      // ============================================================
+      // 3D ROTATING RACK (Dengan Variasi Orientasi & Ukuran)
+      // ============================================================
+      const rackCarousel = $('rackCarousel');
+      const rackStage = $('rackStage');
+      let rackAngle = 0;
+      let rackVelocity = 0.22;
+      let isRackDragging = false;
+      let lastRackX = 0;
+
+      function renderRack() {
+        const items = CATALOGS.slice(0, 8);
+        const total = items.length;
+        const stepDeg = 360 / total;
+        const radius = window.innerWidth < 640 ? 155 : 185;
+
+        rackCarousel.innerHTML = items.map((c, i) => {
+          const idx = CATALOGS.indexOf(c);
+          const deg = i * stepDeg;
+
+          // Variasi bentuk (Portrait / Landscape) & ukuran (kecil / besar)
+          const isLandscape = i % 3 === 1;
+          const isLarge = i % 2 === 0;
+
+          let w = 136, h = 184;
+          if (window.innerWidth >= 640) { w = 156; h = 210; }
+
+          if (isLandscape) { [w, h] = [h, w]; }
+
+          let scale = 1;
+          if (isLarge) scale = 1.15;
+          else scale = 0.85;
+
+          const itemWidth = w * scale;
+          const itemHeight = h * scale;
+
+          // Hitung margin agar tetap terpusat di dalam container asli (156x210)
+          const baseW = window.innerWidth < 640 ? 136 : 156;
+          const baseH = window.innerWidth < 640 ? 184 : 210;
+          const ml = (baseW - itemWidth) / 2;
+          const mt = (baseH - itemHeight) / 2;
+
+          return `<button type="button" class="rack-item" data-index="${idx}"
+            aria-label="Open ${c.title} from 3D rack"
+            style="transform: rotateY(${deg}deg) translateZ(${radius}px); width: ${itemWidth}px; height: ${itemHeight}px; left: ${ml}px; top: ${mt}px;">
+            ${coverHTML(c)}
+          </button>`;
+        }).join('');
+        hydratePdfCovers(rackCarousel);
+      }
+
+      function animateRack() {
+        if (!isRackDragging) {
+          rackVelocity += (0.22 - rackVelocity) * 0.04;
+          rackAngle = (rackAngle + rackVelocity) % 360;
+        }
+        rackCarousel.style.transform = `rotateY(${rackAngle}deg)`;
+        requestAnimationFrame(animateRack);
+      }
+
+      rackStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.rack-item')) return;
+        isRackDragging = true;
+        lastRackX = e.clientX;
+        rackStage.setPointerCapture(e.pointerId);
+      });
+      rackStage.addEventListener('pointermove', (e) => {
+        if (!isRackDragging) return;
+        const dx = e.clientX - lastRackX;
+        lastRackX = e.clientX;
+        rackVelocity = dx * 0.35;
+        rackAngle += rackVelocity;
+      });
+      rackStage.addEventListener('pointerup', (e) => {
+        if (!isRackDragging) return;
+        isRackDragging = false;
+        if (rackStage.hasPointerCapture(e.pointerId)) rackStage.releasePointerCapture(e.pointerId);
+      });
+      window.addEventListener('resize', renderRack);
+      renderRack();
+      requestAnimationFrame(animateRack);
+
+      // ============================================================
+      // SCROLL OBSERVER
+      // ============================================================
+      const collectionSection = $('collectionSection');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              collectionSection.classList.add('in-view');
+            }
+          });
+        }, { threshold: 0.16 });
+        io.observe(collectionSection);
+      } else {
+        collectionSection.classList.add('in-view');
+      }
+
+      // ============================================================
+      // GRID & FILTER
+      // ============================================================
+      let activeFilter = 'All';
+
+      function renderFilters() {
+        const categories = ['All', ...new Set(CATALOGS.filter((c) => !c.featured).map((c) => c.category))];
+        $('filters').innerHTML = categories.map((name) =>
+          `<button type="button" class="filter-btn" data-filter="${name}" aria-pressed="${name === activeFilter}">${name}</button>`
+        ).join('');
+      }
+
       function renderGrid(filter) {
+        activeFilter = filter;
         const list = CATALOGS.filter((c) => !c.featured && (filter === 'All' || c.category === filter));
         const spans = ['md:col-span-5', 'md:col-span-3', 'md:col-span-3', 'md:col-span-5'];
         $('grid').innerHTML = list.map((c, i) => {
           const alone = i === list.length - 1 && i % 2 === 0;
           return cardHTML(c, alone ? 'md:col-span-8' : spans[i % 4]);
         }).join('');
+        hydratePdfCovers($('grid'));
       }
 
-      const categories = ['All', ...new Set(CATALOGS.filter((c) => !c.featured).map((c) => c.category))];
-      $('filters').innerHTML = categories.map((name, i) =>
-        `<button type="button" class="filter-btn" data-filter="${name}" aria-pressed="${i === 0}">${name}</button>`).join('');
       $('filters').addEventListener('click', (e) => {
-        const btn = e.target.closest('button'); if (!btn) return;
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
         $('filters').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
-        renderGrid(btn.dataset.filter);
+        renderGrid(activeFilter);
       });
+
+      renderFilters();
       renderGrid('All');
 
-      // ---------- Preview / flip halaman ----------
+      // ============================================================
+      // FLIPBOOK / PDF PREVIEW VIEWER
+      // ============================================================
       const viewer = $('viewer');
-      let current = null, view = 0;
+      let current = null, view = 0, currentPdfDoc = null;
 
-      // Setiap "view": sampul, lalu halaman berpasangan
       function viewsOf(c) {
+        if (currentPdfDoc) {
+          const total = currentPdfDoc.numPages;
+          const views = [{ cover: true, pageNum: 1 }];
+          for (let p = 2; p <= total; p += 2) {
+            const pair = [{ pageNum: p, no: p }];
+            if (p + 1 <= total) pair.push({ pageNum: p + 1, no: p + 1 });
+            views.push({ items: pair });
+          }
+          return views;
+        }
         const pages = c.pages.length ? c.pages : [null, null, null, null, null, null];
         const views = [{ cover: true }];
         for (let i = 0; i < pages.length; i += 2) {
@@ -789,7 +1758,25 @@ tailwind.config = {
         return views;
       }
 
+      async function renderPdfIntoContainer(container, pageNum) {
+        if (!currentPdfDoc) return;
+        const page = await currentPdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.6 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        container.innerHTML = '';
+        container.appendChild(canvas);
+      }
+
       function pageHTML(c, p, side) {
+        if (p.pageNum) {
+          return `<div class="page ${side}" data-pdf-page="${p.pageNum}">
+            <div class="w-full h-full flex items-center justify-center text-xs font-semibold tracking-widest text-muted">RENDERING PAGE ${p.no}...</div>
+            <span class="no" style="${side}:10%">${p.no}</span>
+          </div>`;
+        }
         if (p.src) return `<div class="page ${side}"><img src="${p.src}" alt="${c.title}, page ${p.no}"></div>`;
         const block = side === 'left'
           ? `<div class="ph" style="top:8%;height:52%;background:${c.paper}"></div>
@@ -803,22 +1790,38 @@ tailwind.config = {
         return `<div class="page ${side}" role="img" aria-label="Sample page ${p.no}">${block}<span class="no" style="${side}:10%">${p.no}</span></div>`;
       }
 
-      function draw() {
-        const views = viewsOf(current), v = views[view];
+      async function draw() {
+        const views = viewsOf(current);
+        const v = views[view];
         const sheet = $('vSheet');
-        sheet.classList.toggle('spread', !v.cover);
+        sheet.classList.toggle('spread', !v.cover && v.items.length > 1);
+
         if (v.cover) {
-          // gambar mockup lebar ditampilkan utuh jika tersedia
           sheet.innerHTML = coverHTML(current);
-          if (current.coverWide && current.cover) {
+          hydratePdfCovers(sheet);
+          if (!current.pdf && current.coverWide && current.cover) {
             const probe = new Image();
-            probe.onload = () => { if (view === 0 && current.cover === probe.dataset.path) sheet.innerHTML = `<img src="${current.cover}" alt="${current.title} cover">`; };
-            probe.dataset.path = current.cover; probe.src = current.cover;
+            probe.onload = () => {
+              if (view === 0 && current.cover === probe.dataset.path) {
+                sheet.innerHTML = `<img src="${current.cover}" alt="${current.title} cover">`;
+              }
+            };
+            probe.dataset.path = current.cover;
+            probe.src = current.cover;
           }
         } else {
           sheet.innerHTML = v.items.map((p, i) => pageHTML(current, p, i === 0 ? 'left' : 'right')).join('');
+          if (currentPdfDoc) {
+            sheet.querySelectorAll('[data-pdf-page]').forEach((el) => {
+              renderPdfIntoContainer(el, parseInt(el.dataset.pdfPage, 10));
+            });
+          }
         }
-        $('vCount').textContent = v.cover ? 'Cover' : `Page ${v.items.map((p) => p.no).join('–')}`;
+
+        const totalLabel = currentPdfDoc ? ` of ${currentPdfDoc.numPages}` : '';
+        $('vCount').textContent = v.cover
+          ? `Cover${currentPdfDoc ? ` (${currentPdfDoc.numPages}p)` : ''}`
+          : `Page ${v.items.map((p) => p.no).join('–')}${totalLabel}`;
         $('vPrev').disabled = view === 0;
         $('vNext').disabled = view === views.length - 1;
       }
@@ -826,17 +1829,42 @@ tailwind.config = {
       function go(step) {
         const next = view + step;
         if (next < 0 || next >= viewsOf(current).length) return;
-        view = next; draw();
+        view = next;
+        draw();
       }
 
-      document.querySelector('main').addEventListener('click', (e) => {
-        const card = e.target.closest('.catalog-card'); if (!card) return;
-        current = CATALOGS[card.dataset.index]; view = 0;
+      async function openCatalog(index) {
+        current = CATALOGS[index];
+        if (!current) return;
+        view = 0;
+        currentPdfDoc = null;
         $('vKicker').textContent = `${current.category.toUpperCase()} · ${current.year}`;
         $('vTitle').textContent = current.title;
         $('vDesc').textContent = current.desc;
-        draw(); viewer.showModal();
+
+        const dlBtn = $('vDownload');
+        if (current.pdf) {
+          dlBtn.href = current.pdf;
+          dlBtn.download = `${current.title}.pdf`;
+          dlBtn.classList.remove('hidden');
+        } else {
+          dlBtn.classList.add('hidden');
+        }
+
+        viewer.showModal();
+        if (current.pdf) {
+          $('vSheet').innerHTML = `<div class="text-sm font-semibold tracking-widest text-muted py-16 text-center">LOADING PDF...</div>`;
+          currentPdfDoc = await getPdfDoc(current.pdf);
+        }
+        draw();
+      }
+
+      document.querySelector('main').addEventListener('click', (e) => {
+        const trigger = e.target.closest('.catalog-card, .rack-item');
+        if (!trigger) return;
+        openCatalog(parseInt(trigger.dataset.index, 10));
       });
+
       $('vPrev').addEventListener('click', () => go(-1));
       $('vNext').addEventListener('click', () => go(1));
       $('vClose').addEventListener('click', () => viewer.close());
@@ -850,7 +1878,7 @@ tailwind.config = {
 
   <script>
     // --- CUSTOM SMOOTH SCROLL ---
-    (function() {
+    (function () {
       let targetY = window.scrollY; let currentY = window.scrollY;
       let isAnimating = false; let rafId = null; let isTouching = false;
       const EASE = 0.11; const MAX_WHEEL_DELTA = 300;
@@ -868,7 +1896,7 @@ tailwind.config = {
       function startAnimation() {
         if (!isAnimating) { isAnimating = true; rafId = requestAnimationFrame(animateScroll); }
       }
-      window.addEventListener('wheel', function(e) {
+      window.addEventListener('wheel', function (e) {
         if (e.ctrlKey || e.metaKey) return; if (isTouching) return;
         if (document.querySelector('dialog[open]')) return;
         let el = e.target;
@@ -883,14 +1911,14 @@ tailwind.config = {
         delta = Math.max(-MAX_WHEEL_DELTA, Math.min(MAX_WHEEL_DELTA, delta));
         targetY = clamp(targetY + delta); startAnimation();
       }, { passive: false });
-      window.addEventListener('touchstart', function() {
+      window.addEventListener('touchstart', function () {
         isTouching = true; if (rafId) cancelAnimationFrame(rafId);
         isAnimating = false; rafId = null; targetY = window.scrollY; currentY = window.scrollY;
       }, { passive: true });
-      window.addEventListener('touchend', function() {
+      window.addEventListener('touchend', function () {
         isTouching = false; targetY = window.scrollY; currentY = window.scrollY;
       }, { passive: true });
-      window.addEventListener('keydown', function(e) {
+      window.addEventListener('keydown', function (e) {
         const scrollKeys = ['PageDown', 'PageUp', ' ', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
         if (!scrollKeys.includes(e.key)) return;
         if (document.querySelector('dialog[open]') || (e.key === ' ' && e.target.closest('button'))) return;
@@ -905,10 +1933,10 @@ tailwind.config = {
         else if (e.key === 'Home') delta = -maxScroll(); else if (e.key === 'End') delta = maxScroll();
         targetY = clamp(targetY + delta); startAnimation();
       }, { passive: false });
-      window.addEventListener('scroll', function() {
+      window.addEventListener('scroll', function () {
         if (!isAnimating && !isTouching) { targetY = window.scrollY; currentY = window.scrollY; }
       }, { passive: true });
-      document.addEventListener('click', function(e) {
+      document.addEventListener('click', function (e) {
         const link = e.target.closest('a[href^="#"]');
         if (!link) return; const href = link.getAttribute('href');
         if (!href || href === '#') return; const targetEl = document.querySelector(href);
@@ -916,11 +1944,11 @@ tailwind.config = {
         const rect = targetEl.getBoundingClientRect();
         targetY = clamp(window.scrollY + rect.top); startAnimation();
       });
-      window.addEventListener('resize', function() { targetY = clamp(targetY); });
+      window.addEventListener('resize', function () { targetY = clamp(targetY); });
     })();
 
     // --- Navbar Scroll Behavior ---
-    (function() {
+    (function () {
       const nav = document.getElementById('floatingNav');
       function handleScroll() {
         if (window.scrollY > 20) nav.classList.add('scrolled');
@@ -931,7 +1959,7 @@ tailwind.config = {
     })();
 
     // --- Ruler Theme Switcher Logic ---
-    (function() {
+    (function () {
       const container = document.getElementById('ruler-container');
       const track = document.getElementById('ticks-track');
       const knob = document.getElementById('knob');
@@ -1052,13 +2080,13 @@ tailwind.config = {
       container.addEventListener('mouseleave', onMouseLeaveTrack);
     })();
 
-    // --- Welcoming Animation Cleanup (memastikan website diam & statis setelah animasi selesai) ---
-    (function() {
-      window.addEventListener('load', function() {
-        setTimeout(function() {
+    // --- Welcoming Animation Cleanup ---
+    (function () {
+      window.addEventListener('load', function () {
+        setTimeout(function () {
           const curtain = document.querySelector('.welcome-curtain');
           if (curtain) curtain.remove();
-          document.querySelectorAll('.welcome-line, .welcome-sub, .welcome-content, .floating-nav, .hero-blur-shapes').forEach(function(el) {
+          document.querySelectorAll('.welcome-line, .welcome-sub, .welcome-content, .floating-nav, .hero-blur-shapes').forEach(function (el) {
             el.style.animation = 'none';
             el.style.transform = '';
             el.style.opacity = '';
@@ -1070,4 +2098,5 @@ tailwind.config = {
   </script>
 
 </body>
+
 </html>
