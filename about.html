@@ -111,7 +111,10 @@
       html {
         scroll-behavior: auto !important;
       }
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -155,10 +158,10 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid #e8e8e8;
       transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  padding 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  border 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                  top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        padding 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        border 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
       white-space: nowrap;
     }
@@ -329,7 +332,11 @@
       transition: background-color 0.3s ease !important;
     }
 
-    a, button, .nav-item, .theme-knob, .tick {
+    a,
+    button,
+    .nav-item,
+    .theme-knob,
+    .tick {
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -338,7 +345,7 @@
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -368,13 +375,20 @@
       pointer-events: none;
       animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
     }
+
     .dark .welcome-curtain {
       background-color: #0b0b0b;
     }
 
     @keyframes welcomeCurtainFade {
-      0% { opacity: 1; }
-      100% { opacity: 0; visibility: hidden; }
+      0% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
     }
 
     @keyframes welcomeNav {
@@ -382,6 +396,7 @@
         opacity: 0;
         transform: translate3d(-50%, -24px, 0);
       }
+
       100% {
         opacity: 1;
         transform: translate3d(-50%, 0, 0);
@@ -393,6 +408,7 @@
         opacity: 0;
         transform: translate3d(0, 26px, 0);
       }
+
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0);
@@ -405,6 +421,7 @@
         transform: translate3d(0, 48px, 0);
         filter: blur(14px);
       }
+
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0);
@@ -432,13 +449,33 @@
     }
 
     /* Stagger delay per section — urut dari atas ke bawah */
-    .welcome-section:nth-of-type(1) { animation-delay: 0.32s; }
-    .welcome-section:nth-of-type(2) { animation-delay: 0.46s; }
-    .welcome-section:nth-of-type(3) { animation-delay: 0.60s; }
-    .welcome-section:nth-of-type(4) { animation-delay: 0.74s; }
-    .welcome-section:nth-of-type(5) { animation-delay: 0.88s; }
-    .welcome-section:nth-of-type(6) { animation-delay: 1.02s; }
-    .welcome-section:nth-of-type(7) { animation-delay: 1.16s; }
+    .welcome-section:nth-of-type(1) {
+      animation-delay: 0.32s;
+    }
+
+    .welcome-section:nth-of-type(2) {
+      animation-delay: 0.46s;
+    }
+
+    .welcome-section:nth-of-type(3) {
+      animation-delay: 0.60s;
+    }
+
+    .welcome-section:nth-of-type(4) {
+      animation-delay: 0.74s;
+    }
+
+    .welcome-section:nth-of-type(5) {
+      animation-delay: 0.88s;
+    }
+
+    .welcome-section:nth-of-type(6) {
+      animation-delay: 1.02s;
+    }
+
+    .welcome-section:nth-of-type(7) {
+      animation-delay: 1.16s;
+    }
 
     /* Section pertama (header "I'm Angger.") pakai title style biar lebih dramatis */
     .welcome-section.welcome-header {
@@ -449,6 +486,7 @@
       .welcome-curtain {
         display: none !important;
       }
+
       .floating-nav,
       .welcome-title,
       .welcome-section,
@@ -483,7 +521,8 @@
     <section class="welcome-section welcome-header text-center mb-16 reveal">
       <h1
         class="font-acorn font-extrabold text-forest dark:text-lime tracking-[-0.04em] leading-none text-[56px] sm:text-[80px] lg:text-[96px] transition-colors duration-500">
-        <span class="welcome-line">I'm Angger.</span></h1>
+        <span class="welcome-line">I'm Angger.</span>
+      </h1>
     </section>
 
     <!-- Profile & Intro Section -->
@@ -506,10 +545,15 @@
         </h2>
         <div
           class="text-lg font-medium text-muted dark:text-darkmuted space-y-6 leading-relaxed transition-colors duration-500">
-          <p>Since 2021, I've been exploring different areas of design, from branding and illustration to marketing visuals and product-focused design.
-            My experience has allowed me to work across various industries and creative projects, developing visuals that balance aesthetics, functionality, and clear communication.</p>
-          <p>These days, I focus on product catalog design and visual communication, particularly in the automotive industry. My work includes designing product catalogs, technical specifications, modification illustrations, product manuals, marketing materials, and marketplace visuals.
-            I enjoy turning complex product information into clear, engaging, and well-structured visual experiences.</p>
+          <p>Since 2021, I've been exploring different areas of design, from branding and illustration to marketing
+            visuals and product-focused design.
+            My experience has allowed me to work across various industries and creative projects, developing visuals
+            that balance aesthetics, functionality, and clear communication.</p>
+          <p>These days, I focus on product catalog design and visual communication, particularly in the automotive
+            industry. My work includes designing product catalogs, technical specifications, modification illustrations,
+            product manuals, marketing materials, and marketplace visuals.
+            I enjoy turning complex product information into clear, engaging, and well-structured visual experiences.
+          </p>
         </div>
       </div>
     </section>
@@ -565,20 +609,21 @@
     </section>
 
     <!-- Collaboration Section -->
-    <section class="welcome-section mb-32 w-full max-w-4xl text-left md:pl-[calc(13%+2rem)] lg:pl-[calc(13%+3rem)] reveal">
+    <section
+      class="welcome-section mb-32 w-full max-w-4xl text-left md:pl-[calc(13%+2rem)] lg:pl-[calc(13%+3rem)] reveal">
       <h2
         class="font-acorn font-bold text-forest dark:text-lime text-[36px] sm:text-[48px] leading-[1.2] tracking-tight w-full mb-8 transition-colors duration-500">
         Let's collaborate if you believe in thoughtful design and meaningful ideas.
       </h2>
       <p
         class="text-lg font-medium text-muted dark:text-darkmuted w-full leading-relaxed transition-colors duration-500">
-        I believe good design goes beyond aesthetics. It should serve a purpose, communicate ideas clearly, 
-        and create value for the people who experience it. 
+        I believe good design goes beyond aesthetics. It should serve a purpose, communicate ideas clearly,
+        and create value for the people who experience it.
       </p>
       <p
         class="text-lg font-medium text-muted dark:text-darkmuted w-full leading-relaxed transition-colors duration-500">
-        I'm always open to collaborating with people 
-        and teams who value creativity, thoughtful problem-solving, and well-crafted visual experiences. 
+        I'm always open to collaborating with people
+        and teams who value creativity, thoughtful problem-solving, and well-crafted visual experiences.
         If that sounds like your approach, I'd love to connect.
       </p>
     </section>
@@ -681,7 +726,7 @@
   <footer
     class="mx-auto max-w-[1100px] px-6 pt-12 pb-16 text-lg font-medium text-muted dark:text-darkmuted transition-colors duration-500">
     <div class="flex flex-col gap-10 sm:flex-row sm:justify-between mb-16">
-      <p>© 2026 Angger Bagos Fiermansyah • <a href="#" class="hover:text-forest dark:hover:text-lime">Colophon</a></p>
+      <p>© 2026 Angger Bagos Fiermansyah • <a href="#" class="hover:text-forest dark:hover:text-lime">Jakarta</a></p>
       <div class="flex gap-14">
         <div>
           <p class="font-acorn font-semibold text-forest dark:text-lime">Elsewhere</p>
