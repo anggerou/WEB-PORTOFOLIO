@@ -1,594 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Catalogs — Angger</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catalogs — Angger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet" />
 
-<style>
-  /* ============================================================
-     FONT LOKAL — Accorn Semi Bold
-     ============================================================ */
-  @font-face {
-    font-family: 'Acorn';
-    
-    src: url('./fonts/Accorn Semi Bold.ttf') format('truetype');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-</style>
+  <!-- PDF.js Engine (Render cover & halaman flipbook langsung dari file .pdf) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
 
+  <!-- Three.js untuk 3D Rak Buku Putar Kayu -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        /* ===== PALETTE ===== */
-        graphite: {
-          DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
-          500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
-        },
-        stormy_teal: {
-          DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
-          500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
-        },
-        white: {
-          DEFAULT: '#ffffff', 100: '#333333', 200: '#666666', 300: '#999999', 400: '#cccccc',
-          500: '#ffffff', 600: '#ffffff', 700: '#ffffff', 800: '#ffffff', 900: '#ffffff',
-        },
-        alabaster_grey: {
-          DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
-          500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
-        },
-        yale_blue: {
-          DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
-          500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
-        },
-        /* ===== CARD COLORS ===== */
-        'card-catalog': '#2b4a4d',
-        'card-article': '#1e3344',
-        'card-plugin': '#3a3038',
-        'card-mobile': '#2c3b35',
-        'card-doodler': '#3d3a2e',
-        'card-droplette': '#2a2a3a',
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
+              500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
+            },
+            stormy_teal: {
+              DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
+              500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
+            },
+            white: {
+              DEFAULT: '#ffffff', 100: '#333333', 200: '#666666', 300: '#999999', 400: '#cccccc',
+              500: '#ffffff', 600: '#ffffff', 700: '#ffffff', 800: '#ffffff', 900: '#ffffff',
+            },
+            alabaster_grey: {
+              DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
+              500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
+            },
+            yale_blue: {
+              DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
+              500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
+            },
+            'card-catalog': '#2b4a4d',
+            'card-article': '#1e3344',
+            'card-plugin': '#3a3038',
+            'card-mobile': '#2c3b35',
+            'card-doodler': '#3d3a2e',
+            'card-droplette': '#2a2a3a',
 
-        /* ===== ALIAS ===== */
-        cream: '#d9d9d9', lime: '#a7ced1', forest: '#284b63', ink: '#353535', muted: '#5e5e5e',
-        lilac: '#7bb6b9', mint: '#a7ced1', peach: '#95bbd4', sky: '#cadde9',
-        hsblue: '#284b63', hsbar: '#3e7397', hslight: '#6099be', purple: '#3c6e71',
-        lavender: '#d3e7e8', line: '#e8e8e8', night: '#151515', night2: '#202020', teal: '#3c6e71',
-        darkbg: '#0c1617', darktext: '#d3e7e8', darkmuted: '#7bb6b9',
-        'theme-knob-light': '#284b63', 'theme-tick-active-light': '#284b63', 'theme-tick-faded-light': '#adadad',
-        'theme-icon-light': '#f7f7f7', 'theme-knob-dark': '#7bb6b9', 'theme-tick-active-dark': '#7bb6b9',
-        'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)', 'theme-icon-dark': '#0c1617',
+            cream: '#d9d9d9', lime: '#a7ced1', forest: '#284b63', ink: '#353535', muted: '#5e5e5e',
+            lilac: '#7bb6b9', mint: '#a7ced1', peach: '#95bbd4', sky: '#cadde9',
+            hsblue: '#284b63', hsbar: '#3e7397', hslight: '#6099be', purple: '#3c6e71',
+            lavender: '#d3e7e8', line: '#e8e8e8', night: '#151515', night2: '#202020', teal: '#3c6e71',
+            darkbg: '#0c1617', darktext: '#d3e7e8', darkmuted: '#7bb6b9',
+            'theme-knob-light': '#284b63', 'theme-tick-active-light': '#284b63', 'theme-tick-faded-light': '#adadad',
+            'theme-icon-light': '#f7f7f7', 'theme-knob-dark': '#7bb6b9', 'theme-tick-active-dark': '#7bb6b9',
+            'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)', 'theme-icon-dark': '#0c1617',
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', '"Bricolage Grotesque"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+            acorn: ['"Bricolage Grotesque"', '"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 30px 60px -20px rgba(40,75,99,.25)',
+            darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
+          },
+        },
       },
-      fontFamily: {
-        /* Penerapan Font Acorn yang sama dengan halaman About */
-        display: ['"Acorn"', '"Bricolage Grotesque"', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans: ['"Instrument Sans"', 'sans-serif'],
-        acorn: ['"Acorn"', '"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
-      },
-      boxShadow: {
-        card: '0 30px 60px -20px rgba(40,75,99,.25)',
-        darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
-      },
-    },
-  },
-};
-</script>
-<style>
-  html {
-    scroll-behavior: auto;
-    scrollbar-width: none;
-  }
-  html::-webkit-scrollbar { width: 0; height: 0; }
-
-  body {
-    background-color: #f7f7f7;
-    color: #0b0b0b;
-    transition: background-color 0.5s ease, color 0.5s ease;
-    overflow-x: hidden;
-  }
-  .dark body {
-    background-color: #0b0b0b;
-    color: #f7f7f7;
-  }
-
-  /* ============================================================
-     HERO
-     ============================================================ */
-  .hero-blend {
-    position: relative;
-    overflow: hidden;
-    background-color: #f7f7f7;
-    transition: background-color 0.5s ease;
-  }
-  .dark .hero-blend {
-    background-color: #0c1617;
-  }
-
-  .hero-sky-base {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background: linear-gradient(180deg, #f7f7f7 0%, #e8f0ec 30%, #d3e7e8 60%, #a7ced1 100%);
-    transition: background 0.5s ease;
-  }
-  .dark .hero-sky-base {
-    background: linear-gradient(180deg, #0c1617 0%, #182c2d 25%, #284b63 50%, #3c6e71 75%, #30595b 100%);
-    filter: saturate(0.7) brightness(0.55);
-  }
-
-  .hero-shape {
-    position: absolute;
-    pointer-events: none;
-    z-index: 1;
-    border-radius: 30%;
-    filter: blur(70px);
-    -webkit-filter: blur(70px);
-    will-change: transform;
-    transition: opacity 0.5s ease, background-color 0.5s ease;
-    mix-blend-mode: normal;
-  }
-
-  .hero-shape { opacity: 0.45; }
-  .dark .hero-shape {
-    opacity: 0.35;
-    mix-blend-mode: screen;
-  }
-
-  .shape-1 { width: 45vw; height: 45vw; background: #a7ced1; top: -10%; left: -10%; animation: shapeFloat1 14s ease-in-out infinite; }
-  .shape-2 { width: 38vw; height: 38vw; background: #d3e7e8; top: 20%; right: -12%; animation: shapeFloat2 17s ease-in-out infinite; }
-  .shape-3 { width: 35vw; height: 35vw; background: #e8f0ec; bottom: -15%; left: 25%; animation: shapeFloat3 15s ease-in-out infinite; }
-  .shape-4 { width: 30vw; height: 30vw; background: #95bbd4; top: 35%; left: 40%; animation: shapeFloat4 19s ease-in-out infinite; }
-  .shape-5 { width: 28vw; height: 28vw; background: #7bb6b9; top: 5%; left: 55%; animation: shapeFloat5 16s ease-in-out infinite; }
-
-  .dark .shape-1 { background: #3c6e71; }
-  .dark .shape-2 { background: #284b63; }
-  .dark .shape-3 { background: #6099be; }
-  .dark .shape-4 { background: #a7ced1; }
-  .dark .shape-5 { background: #7bb6b9; }
-
-  @keyframes shapeFloat1 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(18%, 12%) rotate(45deg) scale(1.1); } 50% { transform: translate(8%, 28%) rotate(90deg) scale(0.95); } 75% { transform: translate(-12%, 15%) rotate(135deg) scale(1.05); } }
-  @keyframes shapeFloat2 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(-15%, 10%) rotate(-30deg) scale(1.08); } 50% { transform: translate(-25%, -8%) rotate(-60deg) scale(0.92); } 75% { transform: translate(-8%, -18%) rotate(-90deg) scale(1.05); } }
-  @keyframes shapeFloat3 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(12%, -15%) rotate(60deg) scale(1.12); } 50% { transform: translate(25%, -5%) rotate(120deg) scale(0.9); } 75% { transform: translate(10%, 10%) rotate(180deg) scale(1.06); } }
-  @keyframes shapeFloat4 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.95); } 25% { transform: translate(-10%, -20%) rotate(-40deg) scale(1.15); } 50% { transform: translate(15%, -12%) rotate(-80deg) scale(0.9); } 75% { transform: translate(-5%, 8%) rotate(-120deg) scale(1.1); } }
-  @keyframes shapeFloat5 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 25% { transform: translate(20%, 18%) rotate(30deg) scale(1.05); } 50% { transform: translate(5%, 30%) rotate(60deg) scale(0.98); } 75% { transform: translate(-15%, 12%) rotate(90deg) scale(1.08); } }
-
-  .hero-soft-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(247,247,247,0) 40%, rgba(247,247,247,0.5) 100%);
-    transition: background 0.5s ease;
-  }
-  .dark .hero-soft-overlay {
-    background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(12,22,23,0) 40%, rgba(12,22,23,0.4) 100%);
-  }
-
-  /* ============================================================
-     TEKS HERO
-     ============================================================ */
-  .hero-blend-title {
-    font-family: 'Acorn', 'Bricolage Grotesque', "Instrument Serif", sans-serif;
-    font-weight: 600;
-    color: #0c1617;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    transition: color 0.5s ease;
-  }
-  .dark .hero-blend-title {
-    color: #ffffff;
-  }
-
-  .hero-blend-subtitle {
-    color: #284b63;
-    transition: color 0.5s ease;
-  }
-  .dark .hero-blend-subtitle {
-    color: #d3e7e8;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-shape { animation: none !important; }
-  }
-
-  .hero-bottom-fade {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 160px;
-    background: linear-gradient(to bottom, rgba(247,247,247,0) 0%, #f7f7f7 100%);
-    pointer-events: none;
-    z-index: 3;
-    transition: background 0.5s ease;
-  }
-  .dark .hero-bottom-fade {
-    background: linear-gradient(to bottom, rgba(11,11,11,0) 0%, #0b0b0b 100%);
-  }
-
-  .card {
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease !important;
-  }
-  .card:hover {
-    transform: translateY(-12px) scale(1.01);
-    box-shadow: 0 40px 70px -20px rgba(40,75,99,.35);
-  }
-  .dark .card:hover {
-    box-shadow: 0 40px 70px -20px rgba(0,0,0,.6);
-  }
-
-  /* ============================================================
-     NAVBAR MOBILE FRIENDLY
-     ============================================================ */
-  .floating-nav {
-    position: fixed; 
-    top: 16px; 
-    left: 50%;
-    transform: translateX(-50%); 
-    z-index: 50;
-    display: flex; 
-    align-items: center; 
-    gap: 2px; /* Mobile gap */
-    padding: 4px 6px; /* Mobile padding */
-    border-radius: 9999px;
-    font-size: 13px; /* Mobile font */
-    font-weight: 500; 
-    color: #0b0b0b;
-    background: rgba(255,255,255,0.65);
-    backdrop-filter: blur(12px); 
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid #e8e8e8;
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 20px rgba(40,75,99,0.06);
-    white-space: nowrap;
-  }
-
-  @media (min-width: 640px) {
-    .floating-nav {
-      gap: 4px;
-      padding: 6px 8px;
-      font-size: 15px;
-    }
-  }
-
-  .dark .floating-nav {
-    color: #f7f7f7; background: rgba(11, 11, 11, 0.65);
-    border: 1px solid rgba(232, 232, 232, 0.15);
-  }
-
-  .floating-nav .nav-item {
-    display: flex; align-items: center; gap: 4px;
-    padding: 6px 12px; border-radius: 9999px; /* Mobile padding */
-    transition: all 0.25s ease; text-decoration: none;
-    color: inherit; cursor: pointer;
-  }
-
-  @media (min-width: 640px) {
-    .floating-nav .nav-item {
-      gap: 8px;
-      padding: 7px 18px;
-    }
-  }
-
-  .floating-nav .nav-item:hover {
-    background: rgba(255,255,255,0.9); color: #3c6e71;
-  }
-  .dark .floating-nav .nav-item:hover {
-    background: rgba(255,255,255,0.1); color: #7bb6b9;
-  }
-  .floating-nav .nav-item.active {
-    background: #ffffff; color: #0b0b0b;
-    box-shadow: 0 2px 8px rgba(40,75,99,0.06);
-  }
-  .dark .floating-nav .nav-item.active {
-    background: rgba(255,255,255,0.15); color: #f7f7f7;
-  }
-
-  .floating-nav .nav-item .badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 18px; height: 18px; /* Mobile badge */
-    border-radius: 4px;
-    border: 1px solid #e8e8e8; font-size: 11px; /* Mobile font */
-    font-weight: 600;
-    color: #0b0b0b; background: rgba(255,255,255,0.5);
-    margin-left: 1px; transition: all 0.3s ease;
-  }
-
-  @media (min-width: 640px) {
-    .floating-nav .nav-item .badge {
-      width: 22px;
-      height: 22px;
-      font-size: 13px;
-      margin-left: 2px;
-    }
-  }
-
-  .dark .floating-nav .nav-item .badge {
-    border-color: rgba(232, 232, 232, 0.2); color: #f7f7f7;
-    background: rgba(255,255,255,0.08);
-  }
-
-  .floating-nav.scrolled {
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid #e8e8e8;
-    box-shadow: 0 8px 32px rgba(40,75,99,0.08);
-    padding: 6px 8px; top: 12px;
-  }
-
-  @media (min-width: 640px) {
-    .floating-nav.scrolled {
-      padding: 8px 10px;
-    }
-  }
-
-  .dark .floating-nav.scrolled {
-    background: rgba(11, 11, 11, 0.95);
-    border: 1px solid rgba(232, 232, 232, 0.15);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-  }
-  .floating-nav.scrolled .nav-item { padding: 7px 14px; }
-  
-  @media (min-width: 640px) {
-    .floating-nav.scrolled .nav-item { padding: 9px 24px; }
-  }
-
-  .floating-nav.scrolled .nav-item.active { background: #f7f7f7; color: #353535; }
-  .dark .floating-nav.scrolled .nav-item.active { background: rgba(255,255,255,0.1); color: #a7ced1; }
-
-  .tick {
-    width: 2px; border-radius: 2px; position: absolute; bottom: 0;
-    transform: translateX(-50%);
-    transition: height 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
-    will-change: height;
-  }
-  .theme-knob {
-    box-shadow: 0 4px 20px rgba(40,75,99,0.15);
-    position: absolute; top: 0; left: 0; margin-left: -25px;
-    will-change: transform;
-    transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
-  }
-  .dark .theme-knob { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
-
-  body.dragging {
-    user-select: none; -webkit-user-select: none; cursor: grabbing !important;
-  }
-  body.dragging .theme-knob { transition: background-color 0.3s ease !important; }
-
-  a, button, .nav-item, .card, .theme-knob, .tick {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  img { content-visibility: auto; }
-
-  /* ============================================================
-     WELCOMING ENTRANCE ANIMATION (Hanya berjalan 1x saat buka website)
-     Ultra-smooth, luxurious cubic-bezier(0.16, 1, 0.3, 1)
-     ============================================================ */
-  .welcome-curtain {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background-color: #f7f7f7;
-    pointer-events: none;
-    animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
-  }
-  .dark .welcome-curtain {
-    background-color: #0c1617;
-  }
-
-  @keyframes welcomeCurtainFade {
-    0% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-
-  @keyframes welcomeNav {
-    0% {
-      opacity: 0;
-      transform: translate3d(-50%, -24px, 0);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  @keyframes welcomeTitleLine1 {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 48px, 0);
-      filter: blur(14px);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      filter: blur(0px);
-    }
-  }
-
-  @keyframes welcomeTitleLine2 {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 48px, 0);
-      filter: blur(14px);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      filter: blur(0px);
-    }
-  }
-
-  @keyframes welcomeFadeUp {
-    0% {
-      opacity: 0;
-      transform: translate3d(0, 26px, 0);
-    }
-    100% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-  }
-
-  @keyframes welcomeShapesBloom {
-    0% {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  .floating-nav {
-    animation: welcomeNav 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-  }
-
-  .hero-blur-shapes {
-    animation: welcomeShapesBloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
-  }
-
-  .welcome-line {
-    display: inline-block;
-    will-change: transform, opacity, filter;
-  }
-
-  .welcome-line-1 {
-    animation: welcomeTitleLine1 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
-  }
-
-  .welcome-line-2 {
-    animation: welcomeTitleLine2 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
-  }
-
-  .welcome-sub {
-    animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
-  }
-
-  .welcome-content {
-    animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .welcome-curtain {
-      display: none !important;
-    }
-    .floating-nav,
-    .hero-blur-shapes,
-    .welcome-line-1,
-    .welcome-line-2,
-    .welcome-sub,
-    .welcome-content {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
-    }
-  }
-
-  /* ============================================================
-     HALAMAN CATALOGS
-     ============================================================ */
-  /* Tombol filter — gaya sama seperti navbar */
-  .filter-bar {
-    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px;
-    padding: 6px; border-radius: 28px;
-    background: rgba(255,255,255,0.65); border: 1px solid #e8e8e8;
-    box-shadow: 0 4px 20px rgba(40,75,99,0.06);
-  }
-  .dark .filter-bar { background: rgba(255,255,255,0.04); border-color: rgba(232,232,232,0.15); }
-  .filter-btn {
-    padding: 8px 18px; border-radius: 9999px; font-size: 14px; font-weight: 500;
-    cursor: pointer; transition: all 0.25s ease;
-  }
-  .filter-btn:hover { color: #3c6e71; }
-  .dark .filter-btn:hover { color: #7bb6b9; }
-  .filter-btn[aria-pressed="true"] { background: #284b63; color: #f7f7f7; }
-  .dark .filter-btn[aria-pressed="true"] { background: #7bb6b9; color: #0c1617; }
-
-  .catalog-card:focus-visible, .filter-btn:focus-visible, .viewer-btn:focus-visible {
-    outline: 3px solid #539a9e; outline-offset: 3px;
-  }
-
-  /* Cover katalog (dibuat dengan CSS, otomatis diganti kalau ada gambar) */
-  .cover {
-    position: relative; aspect-ratio: 3 / 4; overflow: hidden;
-    container-type: inline-size; text-align: left;
-    border-radius: 4px 14px 14px 4px;
-    background: var(--paper); color: var(--ink);
-    box-shadow: 0 30px 60px -15px rgba(0,0,0,.5);
-  }
-  .cover::after { /* lipatan punggung buku */
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgba(0,0,0,.22) 0, rgba(255,255,255,.18) 3%, rgba(0,0,0,0) 8%);
-  }
-  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cover-title { position: absolute; left: 11cqw; right: 8cqw; top: 10cqw; font-size: 15cqw; line-height: 1; letter-spacing: -0.03em; }
-  .cover-meta { position: absolute; left: 11cqw; bottom: 8cqw; font-size: 4.5cqw; font-weight: 600; letter-spacing: .2em; }
-  .art { position: absolute; background: var(--accent); }
-  .art-arch   .art { left: 18%; right: 12%; bottom: 18%; height: 48%; border-radius: 999px 999px 0 0; }
-  .art-circle .art { width: 80%; aspect-ratio: 1; right: -18%; bottom: 14%; border-radius: 50%; }
-  .art-stripe .art { left: 0; right: 0; bottom: 18%; height: 44%; background: repeating-linear-gradient(90deg, var(--accent) 0 12.5%, transparent 12.5% 25%); }
-  .art-block  .art { left: 11%; right: 0; bottom: 18%; height: 46%; border-radius: 40% 0 0 0; }
-  .art-grid   .art { left: 11%; right: 11%; bottom: 18%; height: 46%; background:
-    linear-gradient(var(--paper), var(--paper)) 50% 0 / 6% 100% no-repeat,
-    linear-gradient(var(--paper), var(--paper)) 0 50% / 100% 5% no-repeat, var(--accent); }
-
-  /* Kartu: cover muncul dari bawah, turun sedikit saat hover */
-  .card-stage { position: absolute; left: 0; right: 0; top: 136px; display: flex; justify-content: center; transition: transform .5s ease; }
-  @media (min-width: 768px) { .card-stage { top: 176px; } }
-  .catalog-card:hover .card-stage { transform: translateY(1.5rem); }
-  .card-stage .cover { width: min(56%, 300px); flex: none; }
-  .card-stage .cover.back { width: min(46%, 250px); margin-right: -12%; margin-top: 36px; transform: rotate(-9deg); filter: brightness(.82); }
-  .card-stage .cover.front { transform: rotate(4deg); z-index: 1; }
-
-  /* Preview katalog */
-  .viewer {
-    width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
-    margin: auto; padding: 0; border: 0; border-radius: 32px; overflow-y: auto;
-    background: #f7f7f7; color: #0b0b0b;
-  }
-  .dark .viewer { background: #0c1617; color: #f7f7f7; border: 1px solid rgba(232,232,232,.15); }
-  .viewer::backdrop { background: rgba(8,15,20,.7); backdrop-filter: blur(8px); }
-  html:has(dialog[open]) { overflow: hidden; }
-  .sheet-wrap { display: flex; justify-content: center; align-items: center; }
-  .sheet-wrap > * { width: min(100%, 340px, 44dvh); }
-  .sheet-wrap.spread > * { width: min(50%, 340px, 40dvh); }
-  .page { aspect-ratio: 3 / 4; position: relative; overflow: hidden; background: #fff; color: #353535; container-type: inline-size; box-shadow: 0 20px 40px -20px rgba(0,0,0,.45); }
-  .page img { width: 100%; height: 100%; object-fit: cover; }
-  .page .ph { position: absolute; left: 10%; right: 10%; border-radius: 6px; background: #d3e7e8; }
-  .page .ln { position: absolute; left: 10%; height: 1.8cqw; border-radius: 9px; background: #d9d9d9; }
-  .page .no { position: absolute; bottom: 5cqw; font-size: 4cqw; font-weight: 600; }
-  .page.left  { border-radius: 12px 0 0 12px; box-shadow: inset -18px 0 24px -20px rgba(0,0,0,.5); }
-  .page.right { border-radius: 0 12px 12px 0; box-shadow: inset 18px 0 24px -20px rgba(0,0,0,.5); }
-  .viewer-btn {
-    height: 44px; min-width: 44px; padding: 0 16px; border-radius: 9999px; cursor: pointer;
-    font-weight: 600; background: #284b63; color: #f7f7f7; transition: opacity .25s ease;
-  }
-  .dark .viewer-btn { background: #7bb6b9; color: #0c1617; }
-  .viewer-btn:disabled { opacity: .3; cursor: default; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .card-stage, .catalog-card { transition: none !important; }
-  }
-</style>
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body class="font-sans antialiased">
 
   <div class="welcome-curtain" aria-hidden="true"></div>
@@ -614,13 +107,16 @@ tailwind.config = {
     <div class="hero-soft-overlay" aria-hidden="true"></div>
     <div class="hero-bottom-fade" aria-hidden="true"></div>
 
-    <div class="relative z-10 mx-auto max-w-[106rem] px-6 pt-8 pb-16 sm:pb-24 flex flex-col items-center justify-center text-center min-h-[50vh] sm:min-h-[60vh]">
-      <p class="hero-blend-subtitle welcome-sub mb-4 text-[11px] sm:text-sm font-semibold tracking-[.25em]">CORPORATE DESIGN</p>
+    <div
+      class="relative z-10 mx-auto max-w-[106rem] px-6 pt-8 pb-16 sm:pb-24 flex flex-col items-center justify-center text-center min-h-[50vh] sm:min-h-[60vh]">
+      <p class="hero-blend-subtitle welcome-sub mb-4 text-[11px] sm:text-sm font-semibold tracking-[.25em]">AUTOMOTIVE &
+        CORPORATE DESIGN</p>
       <h1 class="font-acorn hero-blend-title text-[56px] sm:text-[100px] lg:text-[150px] xl:text-[170px]">
         <span class="welcome-line welcome-line-1">Catalogs.</span>
       </h1>
-      <p class="hero-blend-subtitle welcome-sub mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-semibold leading-relaxed">
-        A showcase of printed and digital catalogs, designed to make every product easy to find and good to look at.
+      <p
+        class="hero-blend-subtitle welcome-sub mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-semibold leading-relaxed">
+        A showcase of printed and digital PDF catalogs, designed to make every product easy to find and good to look at.
       </p>
     </div>
   </header>
@@ -629,16 +125,35 @@ tailwind.config = {
     <!-- Katalog unggulan -->
     <section class="pt-6" id="featured"></section>
 
-    <!-- Semua katalog -->
-    <section class="pt-20 sm:pt-32 text-center">
-      <h2 class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.06em] leading-none text-[40px] sm:text-[88px] lg:text-[130px] transition-colors duration-500">The Collection.</h2>
-      <p class="mx-auto mt-6 sm:mt-10 max-w-xl text-base sm:text-xl font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">Pick a category, then open a catalog to flip through its pages.</p>
-      <div class="mt-8 sm:mt-12"><div class="filter-bar" id="filters" role="group" aria-label="Filter catalogs"></div></div>
-      <div class="mt-10 sm:mt-16 grid gap-6 sm:gap-y-20 sm:gap-x-16 text-left md:grid-cols-8" id="grid" aria-live="polite"></div>
+    <!-- Semua katalog + 3D Rotating Rack -->
+    <section class="collection-section pt-20 sm:pt-32" id="collectionSection">
+      <div class="collection-header-grid">
+        <!-- Kiri: Judul & Filter (Bergeser ke kiri saat masuk viewport) -->
+        <div class="collection-text-col">
+          <h2
+            class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.06em] leading-none text-[44px] sm:text-[84px] lg:text-[116px] xl:text-[130px] transition-colors duration-500">
+            The Collection.
+          </h2>
+          <p
+            class="mt-6 sm:mt-8 max-w-xl mx-auto lg:mx-0 text-base sm:text-xl font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">
+            Pick a category, spin the 3D rack, or open any PDF catalog to flip through its pages.
+          </p>
+          <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <div class="filter-bar" id="filters" role="group" aria-label="Filter catalogs"></div>
+          </div>
+        </div>
+
+        <!-- Kanan: 3D Rak Buku Putar Kayu (3-Axis Rotate X/Y/Z, Auto-Rotate, Tanpa Zoom & Geser) -->
+        <div class="rack-stage" id="bookshelf3dContainer" aria-label="3D rotating wooden bookshelf"></div>
+      </div>
+
+      <!-- Grid Katalog -->
+      <div class="mt-12 sm:mt-20 grid gap-6 sm:gap-y-20 sm:gap-x-16 text-left md:grid-cols-8" id="grid"
+        aria-live="polite"></div>
     </section>
   </main>
 
-  <!-- Preview -->
+  <!-- Preview / Flipbook PDF -->
   <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
     <div class="p-5 sm:p-10">
       <div class="flex items-start justify-between gap-4">
@@ -647,35 +162,64 @@ tailwind.config = {
           <h3 class="font-display text-3xl sm:text-5xl font-bold leading-none tracking-tight mt-1" id="vTitle"></h3>
           <p class="mt-3 text-sm sm:text-base text-muted dark:text-darkmuted" id="vDesc"></p>
         </div>
-        <button type="button" class="viewer-btn shrink-0" id="vClose" aria-label="Close preview">✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="vDownload" href="#" download class="viewer-btn hidden" aria-label="Download PDF">↓ PDF</a>
+          <button type="button" class="viewer-btn" id="vClose" aria-label="Close preview">✕</button>
+        </div>
       </div>
       <div class="sheet-wrap mt-6 sm:mt-8" id="vSheet"></div>
       <div class="mt-6 flex items-center justify-center gap-5">
         <button type="button" class="viewer-btn" id="vPrev" aria-label="Previous page">←</button>
-        <span class="text-sm font-semibold min-w-[110px] text-center" id="vCount"></span>
+        <span class="text-sm font-semibold min-w-[120px] text-center" id="vCount"></span>
         <button type="button" class="viewer-btn" id="vNext" aria-label="Next page">→</button>
       </div>
     </div>
   </dialog>
 
-
-  <footer class="mx-auto max-w-[1100px] px-6 pt-20 sm:pt-36 pb-16 text-base sm:text-xl font-medium text-muted dark:text-darkmuted transition-colors duration-500">
+  <footer
+    class="mx-auto max-w-[1100px] px-6 pt-20 sm:pt-36 pb-16 text-base sm:text-xl font-medium text-muted dark:text-darkmuted transition-colors duration-500">
     <div class="flex flex-col gap-10 sm:flex-row sm:justify-between mb-16">
-      <p>© 2026 Angger • <a href="#" class="hover:text-forest dark:hover:text-lime">Colophon</a></p>
+      <p>© 2026 Angger • <a href="#" class="hover:text-forest dark:hover:text-lime">Jakarta</a></p>
       <div class="flex gap-10 sm:gap-14">
-        <div><p class="font-display font-semibold text-forest dark:text-lime">Elsewhere</p>
-          <ul class="mt-4 sm:mt-10 space-y-2 sm:space-y-3 text-sm sm:text-base"><li><a href="#" class="hover:text-forest dark:hover:text-lime">Figma</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">Github</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">Posts</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">CV</a></li><li><a href="#" class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li></ul></div>
-        <div><p class="font-display font-semibold text-forest dark:text-lime">Contact</p>
-          <ul class="mt-4 sm:mt-10 text-sm sm:text-base"><li><a href="#" class="hover:text-forest dark:hover:text-lime">Message</a></li></ul></div>
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Elsewhere</p>
+          <ul class="mt-4 sm:mt-10 space-y-2 sm:space-y-3 text-sm sm:text-base">
+            <li><a href="https://instagram.com/anggeruuuu" class="hover:text-forest dark:hover:text-lime">Instagram</a>
+            </li>
+            <li><a href="https://github.com/anggerou" class="hover:text-forest dark:hover:text-lime">Github</a></li>
+            <li><a href="https://www.linkedin.com/in/anggeruuuu/"
+                class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Contact</p>
+          <ul class="mt-4 sm:mt-10 text-sm sm:text-base">
+            <li><a href="mailto:angger.shimo@gmail.com" class="hover:text-forest dark:hover:text-lime">Message</a></li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div class="relative w-full max-w-[1050px] mx-auto h-[100px]" id="ruler-container">
-      <div id="knob" role="slider" aria-label="Theme switcher" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" tabindex="0" class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob" style="transform: translate3d(0px, 0, 0);">
-        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      <div id="knob" role="slider" aria-label="Theme switcher" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"
+        tabindex="0"
+        class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob"
+        style="transform: translate3d(0px, 0, 0);">
+        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
-        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
       </div>
@@ -685,102 +229,1017 @@ tailwind.config = {
 
   <script>
     // ============================================================
-    // DATA KATALOG — edit bagian ini untuk memakai karyamu sendiri
-    //   cover : path gambar sampul (rasio 3:4). Kosong = sampul CSS.
-    //   pages : daftar path gambar halaman. Kosong = halaman contoh.
+    // DATA KATALOG
     // ============================================================
     const CATALOGS = [
-      { title: 'Company Profile', category: 'Corporate', year: 2026, featured: true,
+      {
+        title: 'Catalogs Design',
+        category: 'Corporate',
+        year: 2026,
+        featured: true,
         desc: 'A company profile catalog with a clear grid and calm colors.',
-        cover: 'assets/Asset Catalog_1.png', coverWide: true, pages: [],
-        bg: 'bg-card-catalog', paper: '#d3e7e8', ink: '#0c1617', accent: '#3c6e71', art: 'arch' },
-      { title: 'Ruang', category: 'Product', year: 2026,
-        desc: 'Furniture collection catalog.', cover: '', pages: [],
-        bg: 'bg-card-article', paper: '#f0f0f0', ink: '#182d3b', accent: '#6099be', art: 'circle' },
-      { title: 'Lapis', category: 'Lookbook', year: 2025,
-        desc: 'Seasonal fashion lookbook.', cover: '', pages: [],
-        bg: 'bg-card-plugin', paper: '#e8dfe3', ink: '#3a3038', accent: '#8d6f7f', art: 'stripe' },
-      { title: 'Seduh', category: 'Product', year: 2025,
-        desc: 'Coffee and tea product catalog.', cover: '', pages: [],
-        bg: 'bg-card-mobile', paper: '#e3ebe4', ink: '#1f2d27', accent: '#5b8270', art: 'block' },
-      { title: 'Annual Report', category: 'Corporate', year: 2025,
-        desc: 'Yearly report with simple data layouts.', cover: '', pages: [],
-        bg: 'bg-card-doodler', paper: '#efebdc', ink: '#3d3a2e', accent: '#a39a6c', art: 'grid' },
-      { title: 'Pesisir', category: 'Lookbook', year: 2024,
-        desc: 'Travel and photography lookbook.', cover: '', pages: [],
-        bg: 'bg-card-droplette', paper: '#dfe0ee', ink: '#2a2a3a', accent: '#6f7099', art: 'arch' },
+        pdf: '',
+        cover: '',
+        coverWide: false,
+        pages: [],
+        bg: 'bg-card-catalog', paper: '#d3e7e8', ink: '#0c1617', accent: '#3c6e71', art: 'arch'
+      },
+      {
+        title: 'Otoproject Catalog Design',
+        category: 'Automotive',
+        year: 2026,
+        desc: 'Complete automotive accessories & bodykit catalog.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-article', paper: '#f0f0f0', ink: '#182d3b', accent: '#6099be', art: 'circle'
+      },
+      {
+        title: 'Maxmat Catalog Series',
+        category: 'Automotive',
+        year: 2026,
+        desc: 'Diamond pattern car floor mat & interior catalog.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-plugin', paper: '#e8dfe3', ink: '#3a3038', accent: '#8d6f7f', art: 'stripe'
+      },
+      {
+        title: 'Roof Box & Roof Rack',
+        category: 'Product',
+        year: 2025,
+        desc: 'Touring cargo box and cross bar specification book.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-mobile', paper: '#e3ebe4', ink: '#1f2d27', accent: '#5b8270', art: 'block'
+      },
+      {
+
+        title: 'Event Catalog Design',
+        category: 'Corporate',
+        year: 2025,
+        desc: 'Yearly report with simple data layouts.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-doodler', paper: '#efebdc', ink: '#3d3a2e', accent: '#a39a6c', art: 'grid'
+      },
+      {
+        title: 'Otoproject Catalog New Design',
+        category: 'Automotive',
+        year: 2024,
+        desc: 'Exterior styling & aerodynamic parts lookbook.',
+        pdf: '',
+        cover: '',
+        pages: [],
+        bg: 'bg-card-droplette', paper: '#dfe0ee', ink: '#2a2a3a', accent: '#6f7099', art: 'arch'
+      },
     ];
 
-    (function() {
+    (function () {
       const $ = (id) => document.getElementById(id);
       const colors = (c) => `--paper:${c.paper};--ink:${c.ink};--accent:${c.accent}`;
+      const pdfDocCache = new Map();
+      const pdfThumbCache = new Map();
 
-      function coverHTML(c, extra = '') {
-        // coverWide: gambar mockup bebas rasio, ditampilkan terpisah di kartu unggulan
-        const img = c.cover && !c.coverWide ? `<img src="${c.cover}" alt="" onerror="this.remove()">` : '';
-        return `<div class="cover art-${c.art} ${extra}" style="${colors(c)}" aria-hidden="true">
-          <div class="art"></div>
-          <p class="cover-title font-display">${c.title}</p>
-          <p class="cover-meta">${c.category.toUpperCase()} · ${c.year}</p>${img}</div>`;
+      async function getPdfDoc(url) {
+        if (!url || !window.pdfjsLib) return null;
+        if (pdfDocCache.has(url)) return pdfDocCache.get(url);
+        const promise = window.pdfjsLib.getDocument(url).promise.catch(() => null);
+        pdfDocCache.set(url, promise);
+        return promise;
       }
 
+      async function renderPdfPageDataUrl(url, pageNum = 1, scale = 1.1) {
+        const key = `${url}#${pageNum}@${scale}`;
+        if (pdfThumbCache.has(key)) return pdfThumbCache.get(key);
+        const doc = await getPdfDoc(url);
+        if (!doc || pageNum > doc.numPages) return null;
+        const page = await doc.getPage(pageNum);
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+        pdfThumbCache.set(key, dataUrl);
+        return dataUrl;
+      }
+
+      function hydratePdfCovers(root = document) {
+        root.querySelectorAll('[data-pdf-cover]').forEach(async (coverEl) => {
+          const pdfUrl = coverEl.dataset.pdfCover;
+          if (!pdfUrl) return;
+          const dataUrl = await renderPdfPageDataUrl(pdfUrl, 1, 1.0);
+          if (!dataUrl) return;
+          let img = coverEl.querySelector('img.pdf-thumb');
+          if (!img) {
+            img = document.createElement('img');
+            img.className = 'pdf-thumb';
+            img.alt = '';
+            coverEl.appendChild(img);
+          }
+          img.src = dataUrl;
+        });
+      }
+
+      function coverHTML(c, extra = '') {
+        const img = c.cover && !c.coverWide ? `<img src="${c.cover}" alt="" onerror="this.remove()">` : '';
+        const pdfAttr = c.pdf ? `data-pdf-cover="${c.pdf}"` : '';
+
+        return `<div class="cover ${extra}" ${pdfAttr} style="${colors(c)}" aria-hidden="true">
+          <div class="cover-stack">
+            <div class="cover-card-main">
+              <p class="title font-display">${c.title}</p>
+              <p class="meta">${c.category.toUpperCase()} · ${c.year}</p>
+            </div>
+          </div>
+          ${img}
+        </div>`;
+      }
+
+      // === KARTU UNGGULAN (Tampilan Visual Tumpukan Majalah Besar) ===
+      function featuredCardHTML(c) {
+        return `<div class="relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] ${c.bg}" aria-hidden="true">
+          <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-white">
+            <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em]">${c.category.toUpperCase()} · ${c.year}</span>
+            <span class="block font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">${c.title}</span>
+          </span>
+          
+          <div class="featured-stage">
+            <!-- Majalah 1 (Kiri) -->
+            <div class="featured-mag f-mag-1"></div>
+            <!-- Majalah 2 (Kanan) -->
+            <div class="featured-mag f-mag-2"></div>
+            <!-- Majalah 3 (Tengah - Depan) -->
+            <div class="featured-mag f-mag-3">
+              <p class="title">${c.title.split(' ')[0]}</p>
+              <p class="meta">${c.category.toUpperCase()} · ${c.year}</p>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // === KARTU BIASA (Grid) ===
       function cardHTML(c, span) {
         const index = CATALOGS.indexOf(c);
-        const stage = c.featured
-          ? `<div class="card-stage">${coverHTML(c, 'back')}${coverHTML(c, 'front')}</div>`
-          : `<div class="card-stage">${coverHTML(c, 'front')}</div>`;
+        const stage = `<div class="card-stage">${coverHTML(c, 'front')}</div>`;
+        const pdfPill = c.pdf ? `<span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-[.18em] bg-white/15 backdrop-blur-sm">PDF</span>` : '';
         return `<button type="button" data-index="${index}" aria-label="Open ${c.title} catalog"
           class="catalog-card ${span} ${c.bg} group relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] cursor-pointer hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 transition-all duration-300">
           <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-white">
             <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em]">${c.category.toUpperCase()} · ${c.year}</span>
             <span class="block font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">${c.title}</span>
+            ${pdfPill}
           </span>
           ${stage}
         </button>`;
       }
 
-      // Kartu unggulan: pakai mockup aslimu kalau filenya ada
+      // Render Kartu Unggulan
       const star = CATALOGS.find((c) => c.featured);
       if (star) {
-        $('featured').innerHTML = cardHTML(star, '');
-        if (star.coverWide && star.cover) {
-          const img = new Image();
-          img.alt = '';
-          img.className = 'absolute left-6 sm:left-16 top-[136px] md:top-[176px] max-w-none w-[110%] md:w-[80%] transition duration-500 group-hover:translate-y-6';
-          img.onload = () => {
-            const card = $('featured').firstElementChild;
-            card.querySelector('.card-stage').replaceWith(img);
-          };
-          img.src = star.cover;
-        }
+        $('featured').innerHTML = featuredCardHTML(star);
       }
 
-      // Grid dengan ritme 5:3 lalu 3:5, sama seperti halaman utama
+      // ============================================================
+      // 3D RAK BUKU PUTAR KAYU (Three.js — 3-Axis X/Y/Z, Auto-Rotate, No Zoom, No Pan)
+      // ============================================================
+      (function initBookshelf3D() {
+        const container = $('bookshelf3dContainer');
+        if (!container || typeof THREE === 'undefined') return;
+
+        let scene, camera, renderer, pivotGroup, rotatingShelfGroup;
+        let targetShelfRotation = 0;
+        let currentShelfRotation = 0;
+
+        // 3-Axis Rotation State (X, Y, Z) — tanpa zoom & tanpa geser
+        let isDragging = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+        let targetRotX = 0.08;
+        let targetRotY = 0;
+        let targetRotZ = 0;
+        let currentRotX = 0.08;
+        let currentRotY = 0;
+        let currentRotZ = 0;
+
+        // Dark Mode Lowkey Decorative Lights
+        let darkLightGroup;
+        let darkWarmLight1, darkWarmLight2, darkTealRimLight;
+        let glowSprites = [];
+        let darkBlend = document.documentElement.classList.contains('dark') ? 1 : 0;
+        let targetDarkBlend = darkBlend;
+
+        // Gravity & Falling Books System (hanya beberapa buku terpilih)
+        const FLOOR_Y = -2.72;
+        const fallableBooks = [];
+        const shelfUpVec = new THREE.Vector3();
+        const shelfClosestTmp = new THREE.Vector3();
+        const pushDirTmp = new THREE.Vector3();
+        const worldPosTmp = new THREE.Vector3();
+        const worldQuatTmp = new THREE.Quaternion();
+        const flatQuatTmp = new THREE.Quaternion();
+        const flatEulerTmp = new THREE.Euler();
+
+        function createWoodTexture() {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#b97a45';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = 0; i < 450; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const width = 1 + Math.random() * 2.5;
+            const height = 40 + Math.random() * 180;
+            const alpha = 0.04 + Math.random() * 0.08;
+            ctx.fillStyle = Math.random() > 0.4 ? `rgba(92, 48, 18, ${alpha})` : `rgba(218, 165, 112, ${alpha})`;
+            ctx.fillRect(x, y, width, height);
+          }
+
+          ctx.strokeStyle = 'rgba(85, 42, 14, 0.07)';
+          ctx.lineWidth = 1.5;
+          for (let j = 0; j < 35; j++) {
+            ctx.beginPath();
+            const startX = (j / 35) * canvas.width;
+            ctx.moveTo(startX, 0);
+            for (let y = 0; y <= canvas.height; y += 32) {
+              const wave = Math.sin(y * 0.015 + j) * 6;
+              ctx.lineTo(startX + wave, y);
+            }
+            ctx.stroke();
+          }
+
+          const texture = new THREE.CanvasTexture(canvas);
+          texture.wrapS = THREE.RepeatWrapping;
+          texture.wrapT = THREE.RepeatWrapping;
+          return texture;
+        }
+
+        function createBookSpineTexture(baseColor, accentColor, hasLines) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 128;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = baseColor;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = 'rgba(0,0,0,0.03)';
+          for (let i = 0; i < 150; i++) {
+            ctx.fillRect(Math.random() * 128, Math.random() * 256, 2, 2);
+          }
+
+          if (hasLines) {
+            ctx.fillStyle = accentColor;
+            ctx.fillRect(16, 30, 96, 4);
+            ctx.fillRect(16, 42, 70, 3);
+            ctx.fillRect(16, 210, 96, 4);
+
+            ctx.strokeStyle = accentColor;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(24, 85, 80, 55);
+            ctx.fillRect(36, 102, 56, 3);
+            ctx.fillRect(42, 114, 44, 3);
+          }
+
+          return new THREE.CanvasTexture(canvas);
+        }
+
+        function createGlowTexture(innerColor, midColor) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 128;
+          canvas.height = 128;
+          const ctx = canvas.getContext('2d');
+          const grad = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+          grad.addColorStop(0, innerColor);
+          grad.addColorStop(0.28, midColor);
+          grad.addColorStop(0.65, 'rgba(255, 214, 153, 0.08)');
+          grad.addColorStop(1, 'rgba(255, 214, 153, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 128, 128);
+          return new THREE.CanvasTexture(canvas);
+        }
+
+        function createBeveledDisc(radius, thickness, material) {
+          const discGroup = new THREE.Group();
+          const mainGeo = new THREE.CylinderGeometry(radius, radius, thickness * 0.8, 64);
+          const mainMesh = new THREE.Mesh(mainGeo, material);
+          mainMesh.castShadow = true;
+          mainMesh.receiveShadow = true;
+          discGroup.add(mainMesh);
+
+          const bevelGeo = new THREE.CylinderGeometry(radius * 0.985, radius, thickness * 0.12, 64);
+          const topBevel = new THREE.Mesh(bevelGeo, material);
+          topBevel.position.y = thickness * 0.45;
+          discGroup.add(topBevel);
+
+          const botBevel = new THREE.Mesh(bevelGeo, material);
+          botBevel.rotation.x = Math.PI;
+          botBevel.position.y = -thickness * 0.45;
+          discGroup.add(botBevel);
+
+          return discGroup;
+        }
+
+        function buildTierDividers(tierGroup, radius, height, material) {
+          const innerR = radius * 0.90;
+          const thickness = 0.042;
+
+          const centerPostGeo = new THREE.BoxGeometry(thickness * 1.6, height, thickness * 1.6);
+          const centerPost = new THREE.Mesh(centerPostGeo, material);
+          centerPost.position.y = height / 2;
+          centerPost.castShadow = true;
+          centerPost.receiveShadow = true;
+          tierGroup.add(centerPost);
+
+          for (let i = 0; i < 4; i++) {
+            const wingGroup = new THREE.Group();
+            wingGroup.rotation.y = (i * Math.PI) / 2;
+
+            const wingLength = innerR - thickness * 0.5;
+            const railHeight = 0.09;
+            const stileWidth = 0.08;
+
+            const botRail = new THREE.Mesh(new THREE.BoxGeometry(wingLength, railHeight, thickness), material);
+            botRail.position.set(thickness * 0.5 + wingLength / 2, railHeight / 2, 0);
+            botRail.castShadow = true;
+            botRail.receiveShadow = true;
+            wingGroup.add(botRail);
+
+            const topRail = new THREE.Mesh(new THREE.BoxGeometry(wingLength, railHeight, thickness), material);
+            topRail.position.set(thickness * 0.5 + wingLength / 2, height - railHeight / 2, 0);
+            topRail.castShadow = true;
+            topRail.receiveShadow = true;
+            wingGroup.add(topRail);
+
+            const outerStile = new THREE.Mesh(new THREE.BoxGeometry(stileWidth, height - railHeight * 2, thickness), material);
+            outerStile.position.set(innerR - stileWidth / 2, height / 2, 0);
+            outerStile.castShadow = true;
+            outerStile.receiveShadow = true;
+            wingGroup.add(outerStile);
+
+            const midStile = new THREE.Mesh(new THREE.BoxGeometry(stileWidth * 0.75, height - railHeight * 2, thickness), material);
+            midStile.position.set(innerR * 0.52, height / 2, 0);
+            midStile.castShadow = true;
+            midStile.receiveShadow = true;
+            wingGroup.add(midStile);
+
+            tierGroup.add(wingGroup);
+          }
+        }
+
+        function buildCornerBookends(tierGroup, radius, height, material) {
+          const bookendHeight = height * 0.56;
+          const bookendWidth = 0.25;
+          const bookendThick = 0.036;
+          const distFromCenter = radius * 0.77;
+
+          const shape = new THREE.Shape();
+          const w = bookendWidth;
+          const h = bookendHeight;
+          const r = 0.035;
+
+          shape.moveTo(0, 0);
+          shape.lineTo(w - r, 0);
+          shape.quadraticCurveTo(w, 0, w, r);
+          shape.lineTo(w, h - r);
+          shape.quadraticCurveTo(w, h, w - r, h);
+          shape.lineTo(0, h);
+          shape.closePath();
+
+          const bookendGeo = new THREE.ExtrudeGeometry(shape, {
+            steps: 1,
+            depth: bookendThick,
+            bevelEnabled: true,
+            bevelThickness: 0.006,
+            bevelSize: 0.006,
+            bevelSegments: 3
+          });
+
+          for (let i = 0; i < 4; i++) {
+            const holderGroup = new THREE.Group();
+            holderGroup.rotation.y = (i * Math.PI) / 2;
+
+            const rightStopper = new THREE.Mesh(bookendGeo, material);
+            rightStopper.position.set(distFromCenter, 0, 0.021);
+            rightStopper.rotation.y = -Math.PI / 2;
+            rightStopper.castShadow = true;
+            rightStopper.receiveShadow = true;
+            holderGroup.add(rightStopper);
+
+            const leftStopper = new THREE.Mesh(bookendGeo, material);
+            leftStopper.position.set(distFromCenter, 0, -0.021 - bookendThick);
+            leftStopper.rotation.y = -Math.PI / 2;
+            leftStopper.castShadow = true;
+            leftStopper.receiveShadow = true;
+            holderGroup.add(leftStopper);
+
+            tierGroup.add(holderGroup);
+          }
+        }
+
+        function createSingleBook(thickness, height, depth, coverMat, pageMat) {
+          const bookGroup = new THREE.Group();
+
+          const pageGeo = new THREE.BoxGeometry(thickness * 0.86, height * 0.96, depth * 0.96);
+          const pageMesh = new THREE.Mesh(pageGeo, pageMat);
+          pageMesh.position.z = -depth * 0.01;
+          bookGroup.add(pageMesh);
+
+          const leftCoverGeo = new THREE.BoxGeometry(thickness * 0.08, height, depth);
+          const leftCover = new THREE.Mesh(leftCoverGeo, coverMat);
+          leftCover.position.x = -thickness * 0.46;
+          leftCover.castShadow = true;
+          leftCover.receiveShadow = true;
+          bookGroup.add(leftCover);
+
+          const rightCoverGeo = new THREE.BoxGeometry(thickness * 0.08, height, depth);
+          const rightCover = new THREE.Mesh(rightCoverGeo, coverMat);
+          rightCover.position.x = thickness * 0.46;
+          rightCover.castShadow = true;
+          rightCover.receiveShadow = true;
+          bookGroup.add(rightCover);
+
+          const spineGeo = new THREE.BoxGeometry(thickness, height, depth * 0.06);
+          const spine = new THREE.Mesh(spineGeo, coverMat);
+          spine.position.z = depth * 0.47;
+          spine.castShadow = true;
+          spine.receiveShadow = true;
+          bookGroup.add(spine);
+
+          return bookGroup;
+        }
+
+        function populateTierBooks(tierGroup, radius, tierHeight, bookMaterials, pageMaterial, tierIndex) {
+          const maxBookSpace = radius * 0.66;
+
+          for (let q = 0; q < 4; q++) {
+            const quadrantGroup = new THREE.Group();
+            quadrantGroup.rotation.y = (q * Math.PI) / 2;
+
+            let cursorX = 0.07;
+            let seed = (tierIndex + 1) * 17 + (q + 1) * 31;
+
+            while (cursorX < maxBookSpace - 0.05) {
+              seed = (seed * 9301 + 49297) % 233280;
+              const rnd1 = seed / 233280;
+              seed = (seed * 9301 + 49297) % 233280;
+              const rnd2 = seed / 233280;
+
+              const bookThick = 0.028 + rnd1 * 0.036;
+              if (cursorX + bookThick > maxBookSpace) break;
+
+              const bookHeight = tierHeight * (0.68 + rnd2 * 0.20);
+              const maxDepthAtX = Math.sqrt(Math.max(0.05, (radius * 0.86) ** 2 - (cursorX + bookThick) ** 2)) - 0.05;
+              const bookDepth = Math.min(0.46, Math.max(0.24, maxDepthAtX * (0.85 + rnd1 * 0.15)));
+
+              const matIdx = Math.floor((rnd1 + rnd2) * bookMaterials.length) % bookMaterials.length;
+              const bookMesh = createSingleBook(bookThick, bookHeight, bookDepth, bookMaterials[matIdx], pageMaterial);
+
+              bookMesh.position.set(cursorX + bookThick / 2, bookHeight / 2, 0.032 + bookDepth / 2);
+              quadrantGroup.add(bookMesh);
+
+              // Pilih hanya beberapa buku saja (sekitar 12 buku tersebar di tiap tingkat) yang punya efek gravitasi
+              if (fallableBooks.length < 14 && (tierIndex + q) % 2 === 0 && cursorX > maxBookSpace * 0.42 && cursorX < maxBookSpace * 0.62) {
+                fallableBooks.push({
+                  mesh: bookMesh,
+                  homeParent: quadrantGroup,
+                  homePos: bookMesh.position.clone(),
+                  homeQuat: bookMesh.quaternion.clone(),
+                  halfThick: Math.max(0.03, bookThick * 0.55),
+                  tiltThreshold: 0.34 + (fallableBooks.length % 5) * 0.08,
+                  state: 'shelf',
+                  vel: new THREE.Vector3(),
+                  angVel: new THREE.Vector3(),
+                  slideVelX: 0,
+                  slideVelZ: 0,
+                  spinVelY: 0,
+                  uprightTimer: 0
+                });
+              }
+
+              cursorX += bookThick + 0.002;
+            }
+
+            tierGroup.add(quadrantGroup);
+          }
+        }
+
+        function buildRotatingBookshelf() {
+          const masterGroup = new THREE.Group();
+          rotatingShelfGroup = new THREE.Group();
+          masterGroup.add(rotatingShelfGroup);
+
+          const woodTex = createWoodTexture();
+          const woodMaterial = new THREE.MeshStandardMaterial({
+            map: woodTex,
+            roughness: 0.45,
+            metalness: 0.05
+          });
+
+          // Palet warna buku editorial yang bervariasi, hangat, dan tidak norak
+          const bookColors = [
+            { cover: '#f2ede3', accent: '#a89f91' }, // Warm Ivory
+            { cover: '#4e7478', accent: '#a7ced1' }, // Slate Teal
+            { cover: '#b8735a', accent: '#e8d1c5' }, // Muted Terracotta
+            { cover: '#dfd5c3', accent: '#8c7f70' }, // Soft Sand
+            { cover: '#7e9684', accent: '#d8e3da' }, // Dusty Sage
+            { cover: '#3c566b', accent: '#95bbd4' }, // Muted Navy
+            { cover: '#c6a36b', accent: '#f3e7d0' }, // Warm Ochre
+            { cover: '#b58b88', accent: '#ead8d6' }, // Dusty Rose
+            { cover: '#4d5256', accent: '#b8bec2' }, // Charcoal Linen
+            { cover: '#9e9386', accent: '#e5dfd7' }  // Soft Taupe
+          ];
+
+          const bookMaterials = bookColors.map((c, idx) => new THREE.MeshStandardMaterial({
+            map: createBookSpineTexture(c.cover, c.accent, idx % 2 === 0),
+            roughness: 0.7,
+            metalness: 0.02
+          }));
+
+          const pageMaterial = new THREE.MeshStandardMaterial({
+            color: '#f2ede2',
+            roughness: 0.85
+          });
+
+          const numTiers = 6;
+          const shelfRadius = 1.05;
+          const plateThickness = 0.065;
+          const tierHeight = 0.76;
+
+          const bottomRingGeo = new THREE.CylinderGeometry(shelfRadius * 0.96, shelfRadius * 0.98, 0.06, 64);
+          const bottomRing = new THREE.Mesh(bottomRingGeo, woodMaterial);
+          bottomRing.position.y = 0.03;
+          bottomRing.castShadow = true;
+          bottomRing.receiveShadow = true;
+          masterGroup.add(bottomRing);
+
+          const swivelGapGeo = new THREE.CylinderGeometry(shelfRadius * 0.88, shelfRadius * 0.88, 0.03, 48);
+          const darkWoodMat = new THREE.MeshStandardMaterial({ color: '#6e4220', roughness: 0.6 });
+          const swivelGap = new THREE.Mesh(swivelGapGeo, darkWoodMat);
+          swivelGap.position.y = 0.07;
+          masterGroup.add(swivelGap);
+
+          let currentY = 0.085;
+          const firstPlate = createBeveledDisc(shelfRadius, plateThickness, woodMaterial);
+          firstPlate.position.y = currentY + plateThickness / 2;
+          rotatingShelfGroup.add(firstPlate);
+          currentY += plateThickness;
+
+          for (let tier = 0; tier < numTiers; tier++) {
+            const tierGroup = new THREE.Group();
+            tierGroup.position.y = currentY;
+            buildTierDividers(tierGroup, shelfRadius, tierHeight, woodMaterial);
+            buildCornerBookends(tierGroup, shelfRadius, tierHeight, woodMaterial);
+            populateTierBooks(tierGroup, shelfRadius, tierHeight, bookMaterials, pageMaterial, tier);
+            rotatingShelfGroup.add(tierGroup);
+            currentY += tierHeight;
+
+            const plate = createBeveledDisc(shelfRadius, plateThickness, woodMaterial);
+            plate.position.y = currentY + plateThickness / 2;
+            rotatingShelfGroup.add(plate);
+            currentY += plateThickness;
+          }
+
+          // Offset vertikal agar pivotGroup berputar tepat di titik tengah rak
+          masterGroup.position.y = -2.55;
+          return masterGroup;
+        }
+
+        function buildDarkModeLights() {
+          darkLightGroup = new THREE.Group();
+
+          // Warm lowkey micro-lights spiral melingkari rak buku (elegan & tidak norak)
+          const warmGlowTex = createGlowTexture('rgba(255, 240, 205, 0.95)', 'rgba(255, 198, 120, 0.45)');
+          const tealGlowTex = createGlowTexture('rgba(211, 231, 232, 0.85)', 'rgba(123, 182, 185, 0.35)');
+          const bulbGeo = new THREE.SphereGeometry(0.024, 12, 12);
+
+          const count = 18;
+          for (let i = 0; i < count; i++) {
+            const t = i / (count - 1);
+            const angle = t * Math.PI * 3.6 + 0.4;
+            const radius = 1.38 + Math.sin(t * Math.PI) * 0.24;
+            const y = -2.15 + t * 4.35;
+
+            const isTealAccent = i % 5 === 0;
+            const bulbMat = new THREE.MeshBasicMaterial({
+              color: isTealAccent ? '#a7ced1' : '#ffe3b3',
+              transparent: true,
+              opacity: 0
+            });
+            const bulb = new THREE.Mesh(bulbGeo, bulbMat);
+            bulb.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+            darkLightGroup.add(bulb);
+
+            const spriteMat = new THREE.SpriteMaterial({
+              map: isTealAccent ? tealGlowTex : warmGlowTex,
+              transparent: true,
+              opacity: 0,
+              depthWrite: false,
+              blending: THREE.AdditiveBlending
+            });
+            const sprite = new THREE.Sprite(spriteMat);
+            const baseScale = isTealAccent ? 0.34 : 0.42;
+            sprite.scale.set(baseScale, baseScale, 1);
+            sprite.position.copy(bulb.position);
+            darkLightGroup.add(sprite);
+
+            glowSprites.push({
+              bulbMat,
+              spriteMat,
+              sprite,
+              baseScale,
+              phase: i * 0.85,
+              baseY: y
+            });
+          }
+
+          // Cahaya hangat halus yang menyinari kayu & buku saat dark mode
+          darkWarmLight1 = new THREE.PointLight('#ffcf87', 0, 8, 1.8);
+          darkWarmLight1.position.set(2.2, 1.2, 2.4);
+          darkLightGroup.add(darkWarmLight1);
+
+          darkWarmLight2 = new THREE.PointLight('#ffd9a0', 0, 7, 1.8);
+          darkWarmLight2.position.set(-2.1, -1.0, 2.0);
+          darkLightGroup.add(darkWarmLight2);
+
+          // Rim light teal lembut sesuai palet website
+          darkTealRimLight = new THREE.PointLight('#7bb6b9', 0, 9, 1.6);
+          darkTealRimLight.position.set(-1.8, 2.2, -2.2);
+          darkLightGroup.add(darkTealRimLight);
+
+          return darkLightGroup;
+        }
+
+        const w = container.clientWidth || 480;
+        const h = container.clientHeight || 640;
+
+        scene = new THREE.Scene();
+
+        camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+        camera.position.set(0, 0.4, 9.2);
+        camera.lookAt(0, 0, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        container.appendChild(renderer.domElement);
+
+        const hemiLight = new THREE.HemisphereLight('#fffdf9', '#cbbba6', 0.85);
+        hemiLight.position.set(0, 10, 0);
+        scene.add(hemiLight);
+
+        const dirLight = new THREE.DirectionalLight('#fff6e8', 1.15);
+        dirLight.position.set(5.5, 8.5, 4.5);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        dirLight.shadow.camera.near = 0.5;
+        dirLight.shadow.camera.far = 26;
+        const d = 7.5;
+        dirLight.shadow.camera.left = -d;
+        dirLight.shadow.camera.right = d;
+        dirLight.shadow.camera.top = d;
+        dirLight.shadow.camera.bottom = -d;
+        dirLight.shadow.bias = -0.0004;
+        dirLight.shadow.radius = 4;
+        scene.add(dirLight);
+
+        const fillLight = new THREE.DirectionalLight('#eef4ff', 0.45);
+        fillLight.position.set(-5, 4, -3);
+        scene.add(fillLight);
+
+        pivotGroup = new THREE.Group();
+        pivotGroup.add(buildRotatingBookshelf());
+        pivotGroup.add(buildDarkModeLights());
+        scene.add(pivotGroup);
+
+        // Lantai transparan sebelum tepi bawah section (menangkap bayangan lembut tanpa terpotong)
+        const transparentFloor = new THREE.Mesh(
+          new THREE.PlaneGeometry(24, 24),
+          new THREE.ShadowMaterial({ opacity: 0.12 })
+        );
+        transparentFloor.rotation.x = -Math.PI / 2;
+        transparentFloor.position.y = FLOOR_Y;
+        transparentFloor.receiveShadow = true;
+        scene.add(transparentFloor);
+
+        // Interaksi Putar 3 Sumbu (X, Y, Z) — Tanpa Zoom & Tanpa Geser
+        // Drag biasa: putar sumbu Y (horizontal) & X (vertikal)
+        // Shift + Drag atau Klik Kanan + Drag: putar sumbu Z
+        container.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        container.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+          container.setPointerCapture(e.pointerId);
+        });
+
+        container.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - lastPointerX;
+          const dy = e.clientY - lastPointerY;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+
+          if (e.shiftKey || e.buttons === 2) {
+            targetRotZ += dx * 0.008;
+          } else {
+            targetRotY += dx * 0.008;
+            targetRotX += dy * 0.008;
+            // Sentuhan halus sumbu Z saat drag diagonal di tepi
+            const rect = container.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            targetRotZ += dy * nx * 0.006;
+          }
+        });
+
+        function endDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          if (container.hasPointerCapture(e.pointerId)) {
+            container.releasePointerCapture(e.pointerId);
+          }
+        }
+        container.addEventListener('pointerup', endDrag);
+        container.addEventListener('pointercancel', endDrag);
+
+        // Pantau perubahan Dark Mode pada <html>
+        const themeObserver = new MutationObserver(() => {
+          targetDarkBlend = document.documentElement.classList.contains('dark') ? 1 : 0;
+        });
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+        function onResize() {
+          const nw = container.clientWidth;
+          const nh = container.clientHeight;
+          if (!nw || !nh) return;
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        }
+        window.addEventListener('resize', onResize, false);
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const clock = new THREE.Clock();
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const dt = Math.min(clock.getDelta(), 0.05);
+          const elapsed = clock.elapsedTime;
+
+          // Auto-rotate halus pada rak buku
+          if (!prefersReducedMotion && !isDragging) {
+            targetShelfRotation += 0.0045;
+          }
+          if (rotatingShelfGroup) {
+            currentShelfRotation += (targetShelfRotation - currentShelfRotation) * 0.08;
+            rotatingShelfGroup.rotation.y = currentShelfRotation;
+          }
+
+          // Smooth easing rotasi 3 sumbu (X, Y, Z)
+          currentRotX += (targetRotX - currentRotX) * 0.1;
+          currentRotY += (targetRotY - currentRotY) * 0.1;
+          currentRotZ += (targetRotZ - currentRotZ) * 0.1;
+          pivotGroup.rotation.set(currentRotX, currentRotY, currentRotZ);
+          pivotGroup.updateMatrixWorld(true);
+
+          // Update Gravitasi Buku (jatuh saat rak dimiringkan / dibalik, mendarat di lantai transparan)
+          shelfUpVec.set(0, 1, 0).applyQuaternion(pivotGroup.quaternion);
+          const tiltAmount = 1 - shelfUpVec.y; // 0 = tegak, 1 = miring 90°, 2 = terbalik 180°
+
+          for (let i = 0; i < fallableBooks.length; i++) {
+            const b = fallableBooks[i];
+
+            if (b.state === 'shelf') {
+              if (tiltAmount > b.tiltThreshold) {
+                scene.attach(b.mesh);
+                b.state = 'falling';
+                b.uprightTimer = 0;
+                // Dorongan keluar kecil sesuai arah kemiringan
+                b.vel.set(
+                  shelfUpVec.x * 1.1 + (Math.random() - 0.5) * 0.6,
+                  -0.4 - Math.random() * 0.5,
+                  shelfUpVec.z * 1.1 + (Math.random() - 0.5) * 0.6
+                );
+                b.angVel.set(
+                  (Math.random() - 0.5) * 5,
+                  (Math.random() - 0.5) * 4,
+                  (Math.random() - 0.5) * 5
+                );
+              }
+            } else if (b.state === 'falling') {
+              b.vel.y -= 13.5 * dt;
+              b.mesh.position.addScaledVector(b.vel, dt);
+              b.mesh.rotation.x += b.angVel.x * dt;
+              b.mesh.rotation.y += b.angVel.y * dt;
+              b.mesh.rotation.z += b.angVel.z * dt;
+
+              // Batas horizontal agar buku tetap terlihat di dalam frame section
+              b.mesh.position.x = Math.max(-2.6, Math.min(2.6, b.mesh.position.x));
+              b.mesh.position.z = Math.max(-2.0, Math.min(2.4, b.mesh.position.z));
+
+              // Tumbukan dengan lantai transparan
+              const floorContactY = FLOOR_Y + b.halfThick;
+              if (b.mesh.position.y <= floorContactY) {
+                b.mesh.position.y = floorContactY;
+                if (Math.abs(b.vel.y) > 0.65) {
+                  b.vel.y = -b.vel.y * 0.28;
+                  b.vel.x *= 0.7;
+                  b.vel.z *= 0.7;
+                  b.angVel.multiplyScalar(0.6);
+                } else {
+                  b.vel.set(0, 0, 0);
+                  b.angVel.set(0, 0, 0);
+                  b.state = 'landed';
+                }
+              }
+            } else if (b.state === 'landed') {
+              // Deteksi tumbukan dengan bodi silinder 3D rak buku (tergeser realistis saat tersentuh rak)
+              const proj = Math.max(-2.55, Math.min(2.55, b.mesh.position.dot(shelfUpVec)));
+              shelfClosestTmp.copy(shelfUpVec).multiplyScalar(proj);
+              pushDirTmp.subVectors(b.mesh.position, shelfClosestTmp);
+              const dist = pushDirTmp.length();
+              const minDist = 1.28; // radius rak (1.05) + margin buku (0.23)
+
+              if (dist < minDist) {
+                const overlap = minDist - dist;
+                let nx = pushDirTmp.x;
+                let nz = pushDirTmp.z;
+                const horizLen = Math.hypot(nx, nz);
+                if (horizLen > 0.001) {
+                  nx /= horizLen;
+                  nz /= horizLen;
+                } else {
+                  nx = Math.cos(i * 1.7);
+                  nz = Math.sin(i * 1.7);
+                }
+                // Dorong keluar + beri momentum geser dan putaran halus
+                b.mesh.position.x += nx * overlap * 0.55;
+                b.mesh.position.z += nz * overlap * 0.55;
+                b.slideVelX += nx * (0.9 + overlap * 4.2);
+                b.slideVelZ += nz * (0.9 + overlap * 4.2);
+                b.spinVelY += (nx * 0.6 - nz * 0.6) * (0.8 + overlap * 3.0);
+              }
+
+              // Terapkan geseran & gesekan lantai
+              if (Math.abs(b.slideVelX) > 0.002 || Math.abs(b.slideVelZ) > 0.002) {
+                b.mesh.position.x += b.slideVelX * dt;
+                b.mesh.position.z += b.slideVelZ * dt;
+                b.slideVelX *= 0.88;
+                b.slideVelZ *= 0.88;
+              }
+              if (Math.abs(b.spinVelY) > 0.002) {
+                b.mesh.rotation.y += b.spinVelY * dt;
+                b.spinVelY *= 0.88;
+              }
+
+              // Jaga agar buku tetap di dalam area lantai yang terlihat
+              b.mesh.position.x = Math.max(-2.9, Math.min(2.9, b.mesh.position.x));
+              b.mesh.position.z = Math.max(-2.2, Math.min(2.6, b.mesh.position.z));
+              b.mesh.position.y = FLOOR_Y + b.halfThick;
+
+              // Ratakan posisi buku agar rebah rapi di atas lantai transparan
+              flatEulerTmp.set(0, b.mesh.rotation.y, Math.PI / 2);
+              flatQuatTmp.setFromEuler(flatEulerTmp);
+              b.mesh.quaternion.slerp(flatQuatTmp, 0.14);
+
+              // Jika rak dikembalikan tegak, buku perlahan kembali ke rak
+              if (tiltAmount < 0.16 && !isDragging) {
+                b.uprightTimer += dt;
+                if (b.uprightTimer > 0.9) {
+                  b.slideVelX = 0;
+                  b.slideVelZ = 0;
+                  b.spinVelY = 0;
+                  b.state = 'returning';
+                }
+              } else {
+                b.uprightTimer = 0;
+              }
+            } else if (b.state === 'returning') {
+              b.homeParent.updateMatrixWorld(true);
+              worldPosTmp.copy(b.homePos).applyMatrix4(b.homeParent.matrixWorld);
+              b.homeParent.getWorldQuaternion(worldQuatTmp).multiply(b.homeQuat);
+
+              b.mesh.position.lerp(worldPosTmp, 0.1);
+              b.mesh.quaternion.slerp(worldQuatTmp, 0.1);
+
+              if (b.mesh.position.distanceTo(worldPosTmp) < 0.04) {
+                b.homeParent.attach(b.mesh);
+                b.mesh.position.copy(b.homePos);
+                b.mesh.quaternion.copy(b.homeQuat);
+                b.state = 'shelf';
+              }
+            }
+          }
+
+          // Transisi halus pencahayaan Light <-> Dark Mode
+          darkBlend += (targetDarkBlend - darkBlend) * 0.06;
+          hemiLight.intensity = 0.85 - darkBlend * 0.48;
+          dirLight.intensity = 1.15 - darkBlend * 0.65;
+          fillLight.intensity = 0.45 - darkBlend * 0.25;
+
+          if (darkLightGroup) {
+            darkLightGroup.rotation.y = elapsed * 0.18;
+            darkWarmLight1.intensity = darkBlend * 1.15;
+            darkWarmLight2.intensity = darkBlend * 0.75;
+            darkTealRimLight.intensity = darkBlend * 0.9;
+
+            for (let i = 0; i < glowSprites.length; i++) {
+              const g = glowSprites[i];
+              const pulse = 0.78 + Math.sin(elapsed * 1.6 + g.phase) * 0.22;
+              g.bulbMat.opacity = darkBlend * 0.92 * pulse;
+              g.spriteMat.opacity = darkBlend * 0.78 * pulse;
+              const sc = g.baseScale * (0.9 + pulse * 0.18);
+              g.sprite.scale.set(sc, sc, 1);
+              g.sprite.position.y = g.baseY + Math.sin(elapsed * 0.9 + g.phase) * 0.03;
+            }
+          }
+
+          renderer.render(scene, camera);
+        }
+        animate();
+      })();
+
+      // ============================================================
+      // SCROLL OBSERVER
+      // ============================================================
+      const collectionSection = $('collectionSection');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              collectionSection.classList.add('in-view');
+            }
+          });
+        }, { threshold: 0.16 });
+        io.observe(collectionSection);
+      } else {
+        collectionSection.classList.add('in-view');
+      }
+
+      // ============================================================
+      // GRID & FILTER
+      // ============================================================
+      let activeFilter = 'All';
+
+      function renderFilters() {
+        const categories = ['All', ...new Set(CATALOGS.filter((c) => !c.featured).map((c) => c.category))];
+        $('filters').innerHTML = categories.map((name) =>
+          `<button type="button" class="filter-btn" data-filter="${name}" aria-pressed="${name === activeFilter}">${name}</button>`
+        ).join('');
+      }
+
       function renderGrid(filter) {
+        activeFilter = filter;
         const list = CATALOGS.filter((c) => !c.featured && (filter === 'All' || c.category === filter));
         const spans = ['md:col-span-5', 'md:col-span-3', 'md:col-span-3', 'md:col-span-5'];
         $('grid').innerHTML = list.map((c, i) => {
           const alone = i === list.length - 1 && i % 2 === 0;
           return cardHTML(c, alone ? 'md:col-span-8' : spans[i % 4]);
         }).join('');
+        hydratePdfCovers($('grid'));
       }
 
-      const categories = ['All', ...new Set(CATALOGS.filter((c) => !c.featured).map((c) => c.category))];
-      $('filters').innerHTML = categories.map((name, i) =>
-        `<button type="button" class="filter-btn" data-filter="${name}" aria-pressed="${i === 0}">${name}</button>`).join('');
       $('filters').addEventListener('click', (e) => {
-        const btn = e.target.closest('button'); if (!btn) return;
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
         $('filters').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
-        renderGrid(btn.dataset.filter);
+        renderGrid(activeFilter);
       });
+
+      renderFilters();
       renderGrid('All');
 
-      // ---------- Preview / flip halaman ----------
+      // ============================================================
+      // FLIPBOOK / PDF PREVIEW VIEWER
+      // ============================================================
       const viewer = $('viewer');
-      let current = null, view = 0;
+      let current = null, view = 0, currentPdfDoc = null;
 
-      // Setiap "view": sampul, lalu halaman berpasangan
       function viewsOf(c) {
+        if (currentPdfDoc) {
+          const total = currentPdfDoc.numPages;
+          const views = [{ cover: true, pageNum: 1 }];
+          for (let p = 2; p <= total; p += 2) {
+            const pair = [{ pageNum: p, no: p }];
+            if (p + 1 <= total) pair.push({ pageNum: p + 1, no: p + 1 });
+            views.push({ items: pair });
+          }
+          return views;
+        }
         const pages = c.pages.length ? c.pages : [null, null, null, null, null, null];
         const views = [{ cover: true }];
         for (let i = 0; i < pages.length; i += 2) {
@@ -789,7 +1248,25 @@ tailwind.config = {
         return views;
       }
 
+      async function renderPdfIntoContainer(container, pageNum) {
+        if (!currentPdfDoc) return;
+        const page = await currentPdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.6 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        container.innerHTML = '';
+        container.appendChild(canvas);
+      }
+
       function pageHTML(c, p, side) {
+        if (p.pageNum) {
+          return `<div class="page ${side}" data-pdf-page="${p.pageNum}">
+            <div class="w-full h-full flex items-center justify-center text-xs font-semibold tracking-widest text-muted">RENDERING PAGE ${p.no}...</div>
+            <span class="no" style="${side}:10%">${p.no}</span>
+          </div>`;
+        }
         if (p.src) return `<div class="page ${side}"><img src="${p.src}" alt="${c.title}, page ${p.no}"></div>`;
         const block = side === 'left'
           ? `<div class="ph" style="top:8%;height:52%;background:${c.paper}"></div>
@@ -803,22 +1280,38 @@ tailwind.config = {
         return `<div class="page ${side}" role="img" aria-label="Sample page ${p.no}">${block}<span class="no" style="${side}:10%">${p.no}</span></div>`;
       }
 
-      function draw() {
-        const views = viewsOf(current), v = views[view];
+      async function draw() {
+        const views = viewsOf(current);
+        const v = views[view];
         const sheet = $('vSheet');
-        sheet.classList.toggle('spread', !v.cover);
+        sheet.classList.toggle('spread', !v.cover && v.items.length > 1);
+
         if (v.cover) {
-          // gambar mockup lebar ditampilkan utuh jika tersedia
           sheet.innerHTML = coverHTML(current);
-          if (current.coverWide && current.cover) {
+          hydratePdfCovers(sheet);
+          if (!current.pdf && current.coverWide && current.cover) {
             const probe = new Image();
-            probe.onload = () => { if (view === 0 && current.cover === probe.dataset.path) sheet.innerHTML = `<img src="${current.cover}" alt="${current.title} cover">`; };
-            probe.dataset.path = current.cover; probe.src = current.cover;
+            probe.onload = () => {
+              if (view === 0 && current.cover === probe.dataset.path) {
+                sheet.innerHTML = `<img src="${current.cover}" alt="${current.title} cover">`;
+              }
+            };
+            probe.dataset.path = current.cover;
+            probe.src = current.cover;
           }
         } else {
           sheet.innerHTML = v.items.map((p, i) => pageHTML(current, p, i === 0 ? 'left' : 'right')).join('');
+          if (currentPdfDoc) {
+            sheet.querySelectorAll('[data-pdf-page]').forEach((el) => {
+              renderPdfIntoContainer(el, parseInt(el.dataset.pdfPage, 10));
+            });
+          }
         }
-        $('vCount').textContent = v.cover ? 'Cover' : `Page ${v.items.map((p) => p.no).join('–')}`;
+
+        const totalLabel = currentPdfDoc ? ` of ${currentPdfDoc.numPages}` : '';
+        $('vCount').textContent = v.cover
+          ? `Cover${currentPdfDoc ? ` (${currentPdfDoc.numPages}p)` : ''}`
+          : `Page ${v.items.map((p) => p.no).join('–')}${totalLabel}`;
         $('vPrev').disabled = view === 0;
         $('vNext').disabled = view === views.length - 1;
       }
@@ -826,17 +1319,42 @@ tailwind.config = {
       function go(step) {
         const next = view + step;
         if (next < 0 || next >= viewsOf(current).length) return;
-        view = next; draw();
+        view = next;
+        draw();
       }
 
-      document.querySelector('main').addEventListener('click', (e) => {
-        const card = e.target.closest('.catalog-card'); if (!card) return;
-        current = CATALOGS[card.dataset.index]; view = 0;
+      async function openCatalog(index) {
+        current = CATALOGS[index];
+        if (!current) return;
+        view = 0;
+        currentPdfDoc = null;
         $('vKicker').textContent = `${current.category.toUpperCase()} · ${current.year}`;
         $('vTitle').textContent = current.title;
         $('vDesc').textContent = current.desc;
-        draw(); viewer.showModal();
+
+        const dlBtn = $('vDownload');
+        if (current.pdf) {
+          dlBtn.href = current.pdf;
+          dlBtn.download = `${current.title}.pdf`;
+          dlBtn.classList.remove('hidden');
+        } else {
+          dlBtn.classList.add('hidden');
+        }
+
+        viewer.showModal();
+        if (current.pdf) {
+          $('vSheet').innerHTML = `<div class="text-sm font-semibold tracking-widest text-muted py-16 text-center">LOADING PDF...</div>`;
+          currentPdfDoc = await getPdfDoc(current.pdf);
+        }
+        draw();
+      }
+
+      document.querySelector('main').addEventListener('click', (e) => {
+        const trigger = e.target.closest('.catalog-card');
+        if (!trigger) return;
+        openCatalog(parseInt(trigger.dataset.index, 10));
       });
+
       $('vPrev').addEventListener('click', () => go(-1));
       $('vNext').addEventListener('click', () => go(1));
       $('vClose').addEventListener('click', () => viewer.close());
@@ -850,7 +1368,7 @@ tailwind.config = {
 
   <script>
     // --- CUSTOM SMOOTH SCROLL ---
-    (function() {
+    (function () {
       let targetY = window.scrollY; let currentY = window.scrollY;
       let isAnimating = false; let rafId = null; let isTouching = false;
       const EASE = 0.11; const MAX_WHEEL_DELTA = 300;
@@ -868,7 +1386,7 @@ tailwind.config = {
       function startAnimation() {
         if (!isAnimating) { isAnimating = true; rafId = requestAnimationFrame(animateScroll); }
       }
-      window.addEventListener('wheel', function(e) {
+      window.addEventListener('wheel', function (e) {
         if (e.ctrlKey || e.metaKey) return; if (isTouching) return;
         if (document.querySelector('dialog[open]')) return;
         let el = e.target;
@@ -883,14 +1401,14 @@ tailwind.config = {
         delta = Math.max(-MAX_WHEEL_DELTA, Math.min(MAX_WHEEL_DELTA, delta));
         targetY = clamp(targetY + delta); startAnimation();
       }, { passive: false });
-      window.addEventListener('touchstart', function() {
+      window.addEventListener('touchstart', function () {
         isTouching = true; if (rafId) cancelAnimationFrame(rafId);
         isAnimating = false; rafId = null; targetY = window.scrollY; currentY = window.scrollY;
       }, { passive: true });
-      window.addEventListener('touchend', function() {
+      window.addEventListener('touchend', function () {
         isTouching = false; targetY = window.scrollY; currentY = window.scrollY;
       }, { passive: true });
-      window.addEventListener('keydown', function(e) {
+      window.addEventListener('keydown', function (e) {
         const scrollKeys = ['PageDown', 'PageUp', ' ', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
         if (!scrollKeys.includes(e.key)) return;
         if (document.querySelector('dialog[open]') || (e.key === ' ' && e.target.closest('button'))) return;
@@ -905,10 +1423,10 @@ tailwind.config = {
         else if (e.key === 'Home') delta = -maxScroll(); else if (e.key === 'End') delta = maxScroll();
         targetY = clamp(targetY + delta); startAnimation();
       }, { passive: false });
-      window.addEventListener('scroll', function() {
+      window.addEventListener('scroll', function () {
         if (!isAnimating && !isTouching) { targetY = window.scrollY; currentY = window.scrollY; }
       }, { passive: true });
-      document.addEventListener('click', function(e) {
+      document.addEventListener('click', function (e) {
         const link = e.target.closest('a[href^="#"]');
         if (!link) return; const href = link.getAttribute('href');
         if (!href || href === '#') return; const targetEl = document.querySelector(href);
@@ -916,11 +1434,11 @@ tailwind.config = {
         const rect = targetEl.getBoundingClientRect();
         targetY = clamp(window.scrollY + rect.top); startAnimation();
       });
-      window.addEventListener('resize', function() { targetY = clamp(targetY); });
+      window.addEventListener('resize', function () { targetY = clamp(targetY); });
     })();
 
     // --- Navbar Scroll Behavior ---
-    (function() {
+    (function () {
       const nav = document.getElementById('floatingNav');
       function handleScroll() {
         if (window.scrollY > 20) nav.classList.add('scrolled');
@@ -931,7 +1449,7 @@ tailwind.config = {
     })();
 
     // --- Ruler Theme Switcher Logic ---
-    (function() {
+    (function () {
       const container = document.getElementById('ruler-container');
       const track = document.getElementById('ticks-track');
       const knob = document.getElementById('knob');
@@ -1052,13 +1570,13 @@ tailwind.config = {
       container.addEventListener('mouseleave', onMouseLeaveTrack);
     })();
 
-    // --- Welcoming Animation Cleanup (memastikan website diam & statis setelah animasi selesai) ---
-    (function() {
-      window.addEventListener('load', function() {
-        setTimeout(function() {
+    // --- Welcoming Animation Cleanup ---
+    (function () {
+      window.addEventListener('load', function () {
+        setTimeout(function () {
           const curtain = document.querySelector('.welcome-curtain');
           if (curtain) curtain.remove();
-          document.querySelectorAll('.welcome-line, .welcome-sub, .welcome-content, .floating-nav, .hero-blur-shapes').forEach(function(el) {
+          document.querySelectorAll('.welcome-line, .welcome-sub, .welcome-content, .floating-nav, .hero-blur-shapes').forEach(function (el) {
             el.style.animation = 'none';
             el.style.transform = '';
             el.style.opacity = '';
@@ -1070,4 +1588,5 @@ tailwind.config = {
   </script>
 
 </body>
+
 </html>

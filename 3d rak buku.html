@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rak Buku Putar Kayu 3D - Three.js</title>
+    <!-- Tailwind CSS untuk tata letak antarmuka modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Three.js & OrbitControls dari CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background-color: #f5f2ed;
+            user-select: none;
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden">
+
+    <!-- Panel Informasi & Judul di Kiri Atas -->
+    <div class="absolute top-4 left-4 z-10 max-w-xs sm:max-w-sm bg-white/85 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-amber-900/10 transition-all">
+        <div class="flex items-center gap-2.5 mb-1">
+            <span class="w-3 h-3 rounded-full bg-amber-600 animate-pulse"></span>
+            <h1 class="text-base sm:text-lg font-bold text-stone-800">Rak Buku Putar Kayu 3D</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Geser layar untuk memutar sudut pandang, cubit/scroll untuk zoom, atau gunakan tombol di bawah untuk memutar rak buku secara langsung.
+        </p>
+    </div>
+
+    <!-- Kontrol Interaktif di Bawah Tengah -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-amber-900/15 w-[92%] max-w-lg">
+        <!-- Tombol Putar Kiri -->
+        <button id="btn-spin-left" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 active:scale-95 text-white text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+            </svg>
+            Putar Kiri
+        </button>
+
+        <!-- Tombol Auto-Rotate -->
+        <button id="btn-auto-rotate" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 active:scale-95 text-amber-900 text-xs sm:text-sm font-semibold transition border border-amber-300 cursor-pointer">
+            <svg id="icon-play-pause" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="text-auto-rotate">Jeda Putar</span>
+        </button>
+
+        <!-- Tombol Putar Kanan -->
+        <button id="btn-spin-right" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 active:scale-95 text-white text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer">
+            Putar Kanan
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6" />
+            </svg>
+        </button>
+
+        <!-- Tombol Reset Kamera -->
+        <button id="btn-reset" title="Reset Posisi Kamera" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-700 transition border border-stone-300 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Kontainer Canvas 3D -->
+    <div id="canvas-container" class="w-full h-full"></div>
+
+    <script>
+        /**
+         * Variabel Global Scene, Camera, Renderer, dan Objek Rak Buku
+         */
+        let scene, camera, renderer, controls;
+        let rotatingShelfGroup; // Grup utama rak buku yang berputar di atas alas
+        let isAutoRotating = true;
+        let targetShelfRotation = 0; // Rotasi tambahan dari tombol kontrol
+        let currentShelfRotation = 0;
+
+        /**
+         * Membuat Tekstur Serat Kayu Prosedural menggunakan HTML5 Canvas
+         * Agar tampilan kayu terlihat hangat, natural, dan tanpa perlu memuat file gambar eksternal.
+         */
+        function createWoodTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // Warna dasar kayu oak hangat / madu seperti di gambar
+            ctx.fillStyle = '#b97a45';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Menambahkan garis serat kayu halus
+            for (let i = 0; i < 450; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const width = 1 + Math.random() * 2.5;
+                const height = 40 + Math.random() * 180;
+                const alpha = 0.04 + Math.random() * 0.08;
+
+                ctx.fillStyle = Math.random() > 0.4 ? `rgba(92, 48, 18, ${alpha})` : `rgba(218, 165, 112, ${alpha})`;
+                ctx.fillRect(x, y, width, height);
+            }
+
+            // Efek gelombang serat kayu lembut
+            ctx.strokeStyle = 'rgba(85, 42, 14, 0.07)';
+            ctx.lineWidth = 1.5;
+            for (let j = 0; j < 35; j++) {
+                ctx.beginPath();
+                let startX = (j / 35) * canvas.width;
+                ctx.moveTo(startX, 0);
+                for (let y = 0; y <= canvas.height; y += 32) {
+                    const wave = Math.sin(y * 0.015 + j) * 6;
+                    ctx.lineTo(startX + wave, y);
+                }
+                ctx.stroke();
+            }
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.RepeatWrapping;
+            return texture;
+        }
+
+        /**
+         * Membuat Tekstur Sampul & Punggung Buku Estetik (Krem, Putih Gading, Cokelat Muda, Abu Hangat)
+         */
+        function createBookSpineTexture(baseColor, accentColor, hasLines) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            // Warna dasar sampul
+            ctx.fillStyle = baseColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Tekstur kertas/kain halus pada sampul
+            ctx.fillStyle = 'rgba(0,0,0,0.03)';
+            for (let i = 0; i < 150; i++) {
+                ctx.fillRect(Math.random() * 128, Math.random() * 256, 2, 2);
+            }
+
+            // Garis dekoratif tipografi / label klasik di punggung buku
+            if (hasLines) {
+                ctx.fillStyle = accentColor;
+                ctx.fillRect(16, 30, 96, 4);
+                ctx.fillRect(16, 42, 70, 3);
+                ctx.fillRect(16, 210, 96, 4);
+
+                // Kotak label kecil di tengah punggung buku
+                ctx.strokeStyle = accentColor;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(24, 85, 80, 55);
+                ctx.fillRect(36, 102, 56, 3);
+                ctx.fillRect(42, 114, 44, 3);
+            }
+
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        /**
+         * Membangun Keseluruhan Struktur Rak Buku Putar 6 Tingkat + Buku-buku
+         */
+        function buildRotatingBookshelf() {
+            const masterGroup = new THREE.Group();
+            rotatingShelfGroup = new THREE.Group();
+            masterGroup.add(rotatingShelfGroup);
+
+            const woodTex = createWoodTexture();
+            const woodMaterial = new THREE.MeshStandardMaterial({
+                map: woodTex,
+                roughness: 0.45,
+                metalness: 0.05
+            });
+
+            // Palet warna buku sesuai gambar referensi (nuansa netral hangat, putih gading, krem, taupe, cokelat lembut)
+            const bookColors = [
+                { cover: '#f4f1ea', accent: '#a89f91' }, // Putih gading
+                { cover: '#e8e2d5', accent: '#8c7f70' }, // Krem klasik
+                { cover: '#dcd6c8', accent: '#7a7267' }, // Beige hangat
+                { cover: '#f7f5f0', accent: '#b5ada0' }, // Putih bersih
+                { cover: '#cfc6b8', accent: '#6e6559' }, // Taupe lembut
+                { cover: '#e3d7c6', accent: '#96836b' }, // Pasir
+                { cover: '#ebe7df', accent: '#9e978c' }  // Off-white
+            ];
+
+            // Pre-generate variasi material buku untuk performa optimal
+            const bookMaterials = bookColors.map((c, idx) => {
+                return new THREE.MeshStandardMaterial({
+                    map: createBookSpineTexture(c.cover, c.accent, idx % 2 === 0),
+                    roughness: 0.7,
+                    metalness: 0.02
+                });
+            });
+
+            // Material sisi halaman kertas buku
+            const pageMaterial = new THREE.MeshStandardMaterial({
+                color: '#f2ede2',
+                roughness: 0.85
+            });
+
+            // Dimensi Rak Buku
+            const numTiers = 6;          // 6 tingkat susun persis seperti di foto
+            const shelfRadius = 1.05;    // Jari-jari piringan kayu bundar
+            const plateThickness = 0.065;// Ketebalan tiap piringan kayu
+            const tierHeight = 0.76;     // Tinggi ruang tiap tingkat buku
+            const baseHeight = 0.14;     // Tinggi alas putar paling bawah
+
+            // 1. ALAS PUTAR STATIS DI LANTAI (Swivel Base)
+            const bottomRingGeo = new THREE.CylinderGeometry(shelfRadius * 0.96, shelfRadius * 0.98, 0.06, 64);
+            const bottomRing = new THREE.Mesh(bottomRingGeo, woodMaterial);
+            bottomRing.position.y = 0.03;
+            bottomRing.castShadow = true;
+            bottomRing.receiveShadow = true;
+            masterGroup.add(bottomRing);
+
+            // Celah cincin putar (lazy susan gap)
+            const swivelGapGeo = new THREE.CylinderGeometry(shelfRadius * 0.88, shelfRadius * 0.88, 0.03, 48);
+            const darkWoodMat = new THREE.MeshStandardMaterial({ color: '#6e4220', roughness: 0.6 });
+            const swivelGap = new THREE.Mesh(swivelGapGeo, darkWoodMat);
+            swivelGap.position.y = 0.07;
+            masterGroup.add(swivelGap);
+
+            // 2. PIRINGAN DASAR RAK BERPUTAR
+            let currentY = 0.085;
+            const firstPlate = createBeveledDisc(shelfRadius, plateThickness, woodMaterial);
+            firstPlate.position.y = currentY + plateThickness / 2;
+            rotatingShelfGroup.add(firstPlate);
+            currentY += plateThickness;
+
+            // 3. MEMBANGUN 6 TINGKAT RAK BUKU
+            for (let tier = 0; tier < numTiers; tier++) {
+                const tierGroup = new THREE.Group();
+                tierGroup.position.y = currentY;
+
+                // A. Sekat Silang Tengah (4 Kuadran) dengan Detail Lubang Persegi Panjang Vertikal
+                buildTierDividers(tierGroup, shelfRadius, tierHeight, woodMaterial);
+
+                // B. Penahan Buku Sudut (Bookend) yang Tampak di Bagian Depan Tiap Sekat
+                buildCornerBookends(tierGroup, shelfRadius, tierHeight, woodMaterial);
+
+                // C. Mengisi Buku-Buku di Keempat Kuadran
+                populateTierBooks(tierGroup, shelfRadius, tierHeight, bookMaterials, pageMaterial, tier);
+
+                rotatingShelfGroup.add(tierGroup);
+                currentY += tierHeight;
+
+                // D. Piringan Kayu Bundar Pembatas Atas Tiap Tingkat
+                const plate = createBeveledDisc(shelfRadius, plateThickness, woodMaterial);
+                plate.position.y = currentY + plateThickness / 2;
+                rotatingShelfGroup.add(plate);
+                currentY += plateThickness;
+            }
+
+            // Pusatkan vertikal sedikit atau letakkan tepat di lantai y=0
+            return masterGroup;
+        }
+
+        /**
+         * Membuat piringan kayu bundar dengan tepi sedikit membulat (beveled) agar terlihat realistis
+         */
+        function createBeveledDisc(radius, thickness, material) {
+            const discGroup = new THREE.Group();
+            const mainGeo = new THREE.CylinderGeometry(radius, radius, thickness * 0.8, 64);
+            const mainMesh = new THREE.Mesh(mainGeo, material);
+            mainMesh.castShadow = true;
+            mainMesh.receiveShadow = true;
+            discGroup.add(mainMesh);
+
+            // Bevel atas & bawah
+            const bevelGeo = new THREE.CylinderGeometry(radius * 0.985, radius, thickness * 0.12, 64);
+            const topBevel = new THREE.Mesh(bevelGeo, material);
+            topBevel.position.y = thickness * 0.45;
+            discGroup.add(topBevel);
+
+            const botBevel = new THREE.Mesh(bevelGeo, material);
+            botBevel.rotation.x = Math.PI;
+            botBevel.position.y = -thickness * 0.45;
+            discGroup.add(botBevel);
+
+            return discGroup;
+        }
+
+        /**
+         * Membangun Sekat Tengah Silang (+) dengan Celah Jendela Vertikal seperti pada Gambar Referensi
+         */
+        function buildTierDividers(tierGroup, radius, height, material) {
+            const innerR = radius * 0.90;
+            const thickness = 0.042;
+
+            // Tiang poros tengah
+            const centerPostGeo = new THREE.BoxGeometry(thickness * 1.6, height, thickness * 1.6);
+            const centerPost = new THREE.Mesh(centerPostGeo, material);
+            centerPost.position.y = height / 2;
+            centerPost.castShadow = true;
+            centerPost.receiveShadow = true;
+            tierGroup.add(centerPost);
+
+            // 4 Sayap Sekat Silang dengan desain berbingkai (ada lubang persegi panjang di tengah papan sekat)
+            for (let i = 0; i < 4; i++) {
+                const wingGroup = new THREE.Group();
+                wingGroup.rotation.y = (i * Math.PI) / 2;
+
+                const wingLength = innerR - thickness * 0.5;
+                const railHeight = 0.09; // Bingkai horizontal atas & bawah
+                const stileWidth = 0.08; // Tiang pinggir luar sekat
+
+                // Ambang bawah sekat
+                const botRail = new THREE.Mesh(
+                    new THREE.BoxGeometry(wingLength, railHeight, thickness),
+                    material
+                );
+                botRail.position.set(thickness * 0.5 + wingLength / 2, railHeight / 2, 0);
+                botRail.castShadow = true;
+                botRail.receiveShadow = true;
+                wingGroup.add(botRail);
+
+                // Ambang atas sekat
+                const topRail = new THREE.Mesh(
+                    new THREE.BoxGeometry(wingLength, railHeight, thickness),
+                    material
+                );
+                topRail.position.set(thickness * 0.5 + wingLength / 2, height - railHeight / 2, 0);
+                topRail.castShadow = true;
+                topRail.receiveShadow = true;
+                wingGroup.add(topRail);
+
+                // Tiang luar sekat (sisi tepi piringan)
+                const outerStile = new THREE.Mesh(
+                    new THREE.BoxGeometry(stileWidth, height - railHeight * 2, thickness),
+                    material
+                );
+                outerStile.position.set(innerR - stileWidth / 2, height / 2, 0);
+                outerStile.castShadow = true;
+                outerStile.receiveShadow = true;
+                wingGroup.add(outerStile);
+
+                // Tiang tengah tipis pemisah dua lubang jendela kayu (sesuai detail di foto!)
+                const midStile = new THREE.Mesh(
+                    new THREE.BoxGeometry(stileWidth * 0.75, height - railHeight * 2, thickness),
+                    material
+                );
+                midStile.position.set(innerR * 0.52, height / 2, 0);
+                midStile.castShadow = true;
+                midStile.receiveShadow = true;
+                wingGroup.add(midStile);
+
+                tierGroup.add(wingGroup);
+            }
+        }
+
+        /**
+         * Membangun Papan Penahan Buku Sudut (Bookend) berbentuk papan tegak sudut membulat di ujung luar tiap sekat
+         * Ini adalah ciri khas visual paling menonjol pada gambar referensi!
+         */
+        function buildCornerBookends(tierGroup, radius, height, material) {
+            const bookendHeight = height * 0.56;
+            const bookendWidth = 0.25;
+            const bookendThick = 0.036;
+            const distFromCenter = radius * 0.77;
+
+            // Bentuk papan penahan sudut dengan ujung atas melengkung halus
+            const shape = new THREE.Shape();
+            const w = bookendWidth;
+            const h = bookendHeight;
+            const r = 0.035; // Radius sudut membulat
+
+            shape.moveTo(0, 0);
+            shape.lineTo(w - r, 0);
+            shape.quadraticCurveTo(w, 0, w, r);
+            shape.lineTo(w, h - r);
+            shape.quadraticCurveTo(w, h, w - r, h);
+            shape.lineTo(0, h);
+            shape.closePath();
+
+            const extrudeSettings = {
+                steps: 1,
+                depth: bookendThick,
+                bevelEnabled: true,
+                bevelThickness: 0.006,
+                bevelSize: 0.006,
+                bevelSegments: 3
+            };
+
+            const bookendGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+
+            for (let i = 0; i < 4; i++) {
+                const holderGroup = new THREE.Group();
+                holderGroup.rotation.y = (i * Math.PI) / 2;
+
+                // Penahan sisi kanan sekat
+                const rightStopper = new THREE.Mesh(bookendGeo, material);
+                rightStopper.position.set(distFromCenter, 0, 0.021);
+                rightStopper.rotation.y = -Math.PI / 2;
+                rightStopper.castShadow = true;
+                rightStopper.receiveShadow = true;
+                holderGroup.add(rightStopper);
+
+                // Penahan sisi kiri sekat
+                const leftStopper = new THREE.Mesh(bookendGeo, material);
+                leftStopper.position.set(distFromCenter, 0, -0.021 - bookendThick);
+                leftStopper.rotation.y = -Math.PI / 2;
+                leftStopper.castShadow = true;
+                leftStopper.receiveShadow = true;
+                holderGroup.add(leftStopper);
+
+                tierGroup.add(holderGroup);
+            }
+        }
+
+        /**
+         * Mengisi Keempat Kuadran dengan Deretan Buku Beragam Ukuran & Ketebalan
+         */
+        function populateTierBooks(tierGroup, radius, tierHeight, bookMaterials, pageMaterial, tierIndex) {
+            const maxBookSpace = radius * 0.66; // Ruang dari poros tengah hingga sebelum penahan buku
+
+            for (let q = 0; q < 4; q++) {
+                const quadrantGroup = new THREE.Group();
+                quadrantGroup.rotation.y = (q * Math.PI) / 2;
+
+                // Setiap kuadran memiliki 2 baris buku yang bersandar pada dua dinding sekat tegak lurus
+                // Baris 1: Berjajar sepanjang sumbu X (bersandar pada dinding Z+)
+                let cursorX = 0.07;
+                let seed = (tierIndex + 1) * 17 + (q + 1) * 31;
+
+                while (cursorX < maxBookSpace - 0.05) {
+                    seed = (seed * 9301 + 49297) % 233280;
+                    const rnd1 = seed / 233280;
+                    seed = (seed * 9301 + 49297) % 233280;
+                    const rnd2 = seed / 233280;
+
+                    const bookThick = 0.028 + rnd1 * 0.036; // Ketebalan buku bervariasi
+                    if (cursorX + bookThick > maxBookSpace) break;
+
+                    // Tinggi buku bervariasi alami (68% hingga 88% dari tinggi rak)
+                    const bookHeight = tierHeight * (0.68 + rnd2 * 0.20);
+                    // Kedalaman buku menyesuaikan lengkungan lingkaran rak agar tidak keluar piringan
+                    const maxDepthAtX = Math.sqrt(Math.max(0.05, (radius * 0.86) ** 2 - (cursorX + bookThick) ** 2)) - 0.05;
+                    const bookDepth = Math.min(0.46, Math.max(0.24, maxDepthAtX * (0.85 + rnd1 * 0.15)));
+
+                    const matIdx = Math.floor((rnd1 + rnd2) * bookMaterials.length) % bookMaterials.length;
+                    const bookMesh = createSingleBook(bookThick, bookHeight, bookDepth, bookMaterials[matIdx], pageMaterial);
+
+                    // Posisikan buku berdiri rapi bersandar pada dinding sekat Z
+                    bookMesh.position.set(
+                        cursorX + bookThick / 2,
+                        bookHeight / 2,
+                        0.032 + bookDepth / 2
+                    );
+
+                    quadrantGroup.add(bookMesh);
+                    cursorX += bookThick + 0.002; // Celah tipis antar buku
+                }
+
+                // Sedikit buku miring/tambahan di sudut luar yang tersisa jika ruang mencukupi
+                tierGroup.add(quadrantGroup);
+            }
+        }
+
+        /**
+         * Membuat 1 Objek Buku Detail (Sampul Depan/Belakang/Punggung + Blok Kertas Halaman di Dalam)
+         */
+        function createSingleBook(thickness, height, depth, coverMat, pageMat) {
+            const bookGroup = new THREE.Group();
+
+            // Blok halaman kertas (sedikit lebih kecil dari sampul hardcover)
+            const pageGeo = new THREE.BoxGeometry(thickness * 0.86, height * 0.96, depth * 0.96);
+            const pageMesh = new THREE.Mesh(pageGeo, pageMat);
+            pageMesh.position.z = -depth * 0.01;
+            bookGroup.add(pageMesh);
+
+            // Sampul kiri
+            const leftCoverGeo = new THREE.BoxGeometry(thickness * 0.08, height, depth);
+            const leftCover = new THREE.Mesh(leftCoverGeo, coverMat);
+            leftCover.position.x = -thickness * 0.46;
+            leftCover.castShadow = true;
+            leftCover.receiveShadow = true;
+            bookGroup.add(leftCover);
+
+            // Sampul kanan
+            const rightCoverGeo = new THREE.BoxGeometry(thickness * 0.08, height, depth);
+            const rightCover = new THREE.Mesh(rightCoverGeo, coverMat);
+            rightCover.position.x = thickness * 0.46;
+            rightCover.castShadow = true;
+            rightCover.receiveShadow = true;
+            bookGroup.add(rightCover);
+
+            // Punggung buku (menghadap keluar rak)
+            const spineGeo = new THREE.BoxGeometry(thickness, height, depth * 0.06);
+            const spine = new THREE.Mesh(spineGeo, coverMat);
+            spine.position.z = depth * 0.47;
+            spine.castShadow = true;
+            spine.receiveShadow = true;
+            bookGroup.add(spine);
+
+            return bookGroup;
+        }
+
+        /**
+         * Membangun Latar Ruangan Minimalis Hangat (Lantai Kayu & Dinding Krem Lembut)
+         * Agar pencahayaan dan bayangan rak buku terlihat menyatu & realistis.
+         */
+        function buildRoomEnvironment() {
+            const roomGroup = new THREE.Group();
+
+            // Lantai kayu terang
+            const floorGeo = new THREE.CircleGeometry(14, 64);
+            const floorMat = new THREE.MeshStandardMaterial({
+                color: '#d8cbb8',
+                roughness: 0.75,
+                metalness: 0.05
+            });
+            const floor = new THREE.Mesh(floorGeo, floorMat);
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            roomGroup.add(floor);
+
+            // Bayangan kontak halus tepat di bawah alas rak buku
+            const shadowCanvas = document.createElement('canvas');
+            shadowCanvas.width = 256;
+            shadowCanvas.height = 256;
+            const sCtx = shadowCanvas.getContext('2d');
+            const grad = sCtx.createRadialGradient(128, 128, 20, 128, 128, 120);
+            grad.addColorStop(0, 'rgba(40, 25, 10, 0.45)');
+            grad.addColorStop(0.6, 'rgba(40, 25, 10, 0.15)');
+            grad.addColorStop(1, 'rgba(40, 25, 10, 0)');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, 256, 256);
+
+            const contactShadowGeo = new THREE.PlaneGeometry(3.2, 3.2);
+            const contactShadowMat = new THREE.MeshBasicMaterial({
+                map: new THREE.CanvasTexture(shadowCanvas),
+                transparent: true,
+                depthWrite: false
+            });
+            const contactShadow = new THREE.Mesh(contactShadowGeo, contactShadowMat);
+            contactShadow.rotation.x = -Math.PI / 2;
+            contactShadow.position.y = 0.002;
+            roomGroup.add(contactShadow);
+
+            scene.add(roomGroup);
+        }
+
+        /**
+         * Inisialisasi Scene, Kamera, Pencahayaan, Kontrol, dan Event Listener
+         */
+        function init() {
+            const container = document.getElementById('canvas-container');
+
+            // 1. Scene & Kabut Latar Lembut
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color('#f4efe8');
+            scene.fog = new THREE.Fog('#f4efe8', 10, 24);
+
+            // 2. Kamera Perspektif
+            camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(3.8, 3.3, 4.8);
+
+            // 3. Renderer dengan Shadow Map & Tone Mapping Sinematik
+            renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+            container.appendChild(renderer.domElement);
+
+            // 4. OrbitControls untuk Memutar & Zoom Kamera Secara Halus (Mouse & Sentuhan)
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.target.set(0, 2.55, 0); // Fokus ke bagian tengah tinggi rak buku
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.06;
+            controls.minDistance = 2.4;
+            controls.maxDistance = 11.5;
+            controls.maxPolarAngle = Math.PI / 2 - 0.03; // Mencegah kamera tembus ke bawah lantai
+            controls.update();
+
+            // 5. Pencahayaan Ruangan Natural (Cahaya Jendela Samping + Ambient Hangat)
+            const hemiLight = new THREE.HemisphereLight('#fffdf9', '#cbbba6', 0.85);
+            hemiLight.position.set(0, 10, 0);
+            scene.add(hemiLight);
+
+            // Cahaya utama dari arah jendela (kanan atas depan)
+            const dirLight = new THREE.DirectionalLight('#fff6e8', 1.15);
+            dirLight.position.set(5.5, 7.5, 4.5);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 2048;
+            dirLight.shadow.mapSize.height = 2048;
+            dirLight.shadow.camera.near = 1;
+            dirLight.shadow.camera.far = 20;
+            const d = 3.8;
+            dirLight.shadow.camera.left = -d;
+            dirLight.shadow.camera.right = d;
+            dirLight.shadow.camera.top = 6;
+            dirLight.shadow.camera.bottom = -1;
+            dirLight.shadow.bias = -0.0005;
+            scene.add(dirLight);
+
+            // Cahaya pengisi lembut dari kiri agar sisi bayangan tetap jelas
+            const fillLight = new THREE.DirectionalLight('#eef4ff', 0.45);
+            fillLight.position.set(-5, 4, -3);
+            scene.add(fillLight);
+
+            // 6. Tambahkan Lingkungan & Rak Buku 3D
+            buildRoomEnvironment();
+            const bookshelf = buildRotatingBookshelf();
+            scene.add(bookshelf);
+
+            // 7. Setup Tombol Interaksi UI
+            setupUIControls();
+
+            // 8. Responsif saat Ukuran Layar Berubah
+            window.addEventListener('resize', onWindowResize, false);
+        }
+
+        /**
+         * Menghubungkan Tombol UI dengan Animasi Putaran Rak Buku
+         */
+        function setupUIControls() {
+            const btnLeft = document.getElementById('btn-spin-left');
+            const btnRight = document.getElementById('btn-spin-right');
+            const btnAuto = document.getElementById('btn-auto-rotate');
+            const textAuto = document.getElementById('text-auto-rotate');
+            const iconAuto = document.getElementById('icon-play-pause');
+            const btnReset = document.getElementById('btn-reset');
+
+            // Putar rak 90 derajat ke kiri
+            btnLeft.addEventListener('click', () => {
+                targetShelfRotation -= Math.PI / 2;
+            });
+
+            // Putar rak 90 derajat ke kanan
+            btnRight.addEventListener('click', () => {
+                targetShelfRotation += Math.PI / 2;
+            });
+
+            // Toggle putar otomatis
+            btnAuto.addEventListener('click', () => {
+                isAutoRotating = !isAutoRotating;
+                if (isAutoRotating) {
+                    textAuto.textContent = 'Jeda Putar';
+                    iconAuto.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />';
+                } else {
+                    textAuto.textContent = 'Putar Otomatis';
+                    iconAuto.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />';
+                }
+            });
+
+            // Reset posisi kamera ke sudut awal
+            btnReset.addEventListener('click', () => {
+                camera.position.set(3.8, 3.3, 4.8);
+                controls.target.set(0, 2.55, 0);
+                controls.update();
+            });
+        }
+
+        /**
+         * Menyesuaikan aspek rasio kamera & renderer saat jendela diubah ukurannya
+         */
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        /**
+         * Loop Animasi Utama (60 FPS)
+         */
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Putar rak buku secara perlahan di atas alas putarnya jika mode otomatis aktif
+            if (isAutoRotating) {
+                targetShelfRotation += 0.0045;
+            }
+
+            // Interpolasi halus (easing) untuk rotasi rak buku
+            if (rotatingShelfGroup) {
+                currentShelfRotation += (targetShelfRotation - currentShelfRotation) * 0.08;
+                rotatingShelfGroup.rotation.y = currentShelfRotation;
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // Jalankan aplikasi setelah seluruh halaman siap
+        window.onload = function () {
+            init();
+            animate();
+        };
+    </script>
+</body>
+</html>
