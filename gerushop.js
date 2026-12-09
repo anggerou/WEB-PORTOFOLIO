@@ -1,0 +1,228 @@
+(function () {
+  /* ---------- DATA PRODUK ---------- */
+  var CATS = ['Karpet Mobil', 'Interior', 'Eksterior', 'Pelindung', 'Elektronik'];
+  var COLORS = { 'Karpet Mobil': ['#3c6e71', '#284b63'], 'Interior': ['#6099be', '#284b63'], 'Eksterior': ['#7bb6b9', '#3c6e71'], 'Pelindung': ['#95bbd4', '#3e7397'], 'Elektronik': ['#a7ced1', '#30595b'] };
+  var RAW = [
+    ['Karpet Mobil 7D Full Cover SUV', 'Karpet Mobil', 474000, 1000000, 5.0, 320],
+    ['Karpet Mobil Premium MPV 3 Baris', 'Karpet Mobil', 2574000, 6000000, 5.0, 19],
+    ['Karpet Mobil Custom Sedan', 'Karpet Mobil', 2174000, 6000000, 4.9, 12],
+    ['Karpet Bagasi Anti Air', 'Karpet Mobil', 274000, 580000, 4.7, 130],
+    ['Karpet Lumpur Mud Guard Set', 'Eksterior', 154000, 360000, 4.9, 480],
+    ['Mud Guard Depan Belakang', 'Eksterior', 104000, 260000, 4.9, 210],
+    ['Spoiler Belakang Glossy Black', 'Eksterior', 1274000, 2600000, 5.0, 6],
+    ['Lampu Grill Tengah LED', 'Eksterior', 1374000, 2800000, 5.0, 4],
+    ['Cover Spion Chrome', 'Eksterior', 174000, 256000, 5.0, 31],
+    ['Muffler Cutter Stainless', 'Eksterior', 159000, 400000, 4.5, 15],
+    ['Door Sill Plate Lampu LED', 'Eksterior', 354000, 760000, 4.7, 44],
+    ['Lis List Front Bumper', 'Eksterior', 174000, 256000, 5.0, 9],
+    ['Lower Center Console Multitray', 'Interior', 274000, 600000, 5.0, 25],
+    ['Backseat Folding Table', 'Interior', 1274000, 2600000, 5.0, 19],
+    ['Silicone Tailgate Storage 4 Pcs', 'Interior', 774000, 1500000, 5.0, 8],
+    ['Dashboard Pad Silicone', 'Interior', 154000, 360000, 5.0, 150],
+    ['Cup Holder Silicone Anti Slip', 'Interior', 154000, 360000, 5.0, 160],
+    ['Seat Gap Filler Multifungsi', 'Interior', 304000, 680000, 5.0, 38],
+    ['Adjustable Headrest Pillow', 'Interior', 874000, 1166000, 5.0, 33],
+    ['Storage Elite Series', 'Interior', 104000, 260000, 5.0, 260],
+    ['Car Back Seat Trash Bag Hanger', 'Interior', 144000, 338000, 5.0, 270],
+    ['Armrest Cushion Konsol', 'Interior', 274000, 600000, 5.0, 13],
+    ['Center Console Box Multitray', 'Interior', 94000, 154000, 4.9, 520],
+    ['Door Lock Absorber Series 003', 'Pelindung', 74000, 200000, 5.0, 130],
+    ['Absorber Series Anti Bising', 'Pelindung', 74000, 200000, 4.9, 110],
+    ['Engine Heat Insulation Aluminium', 'Pelindung', 674000, 1480000, 5.0, 14],
+    ['Crank Guard Aluminium', 'Pelindung', 1274000, 2600000, 5.0, 10],
+    ['Cross Bar Kaki Pelindung', 'Pelindung', 2174000, 4490000, 5.0, 3],
+    ['Hood Damper Penahan Kap Mesin', 'Pelindung', 654000, 1360000, 5.0, 11],
+    ['Outer Handle Premium', 'Pelindung', 220700, 245700, 5.0, 3],
+    ['Rear Door Sill Protector', 'Pelindung', 344000, 740000, 5.0, 10],
+    ['Auto Headlamp Otomatis', 'Elektronik', 674000, 1400000, 5.0, 8],
+    ['Dashcam Full HD Depan Belakang', 'Elektronik', 599000, 1200000, 4.8, 90],
+    ['Charger Mobil Fast Charging 65W', 'Elektronik', 89000, 180000, 4.9, 700],
+    ['Holder HP Magnetik Dashboard', 'Elektronik', 69000, 150000, 4.8, 410],
+    ['Sensor Parkir Belakang 4 Titik', 'Elektronik', 249000, 520000, 4.7, 52],
+    ['Kamera Mundur Night Vision', 'Elektronik', 329000, 690000, 4.8, 61],
+    ['Compressor Ban Portable', 'Elektronik', 289000, 600000, 4.9, 140],
+    ['Lampu Kabin Ambient LED', 'Elektronik', 119000, 260000, 4.6, 98],
+    ['Jump Starter Mini 12V', 'Elektronik', 459000, 900000, 4.9, 77],
+    ['Sunshade Windshield Lipat', 'Pelindung', 79000, 160000, 4.8, 340],
+    ['Cover Mobil Anti UV Outdoor', 'Pelindung', 399000, 800000, 4.8, 66],
+    ['Sarung Jok Kulit Sintetis Set', 'Interior', 1299000, 2600000, 4.9, 27]
+  ];
+  var PRODUCTS = RAW.map(function (r, i) {
+    return { id: i, name: 'Gerushop - ' + r[0], cat: r[1], price: r[2], old: r[3], rate: r[4], sold: r[5], order: i,
+      disc: Math.round((1 - r[2] / r[3]) * 100) };
+  });
+
+  function art(p) {
+    var c = COLORS[p.cat], k = p.id % 4, s = '';
+    s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>';
+    s += '<rect width="200" height="200" fill="url(#g)"/>';
+    s += '<circle cx="' + (40 + k * 30) + '" cy="50" r="46" fill="#fff" opacity=".1"/>';
+    s += '<rect x="34" y="92" width="132" height="44" rx="14" fill="#fff" opacity=".92"/>';
+    s += '<path d="M54 92l16-26h58l18 26z" fill="#fff" opacity=".75"/>';
+    s += '<circle cx="66" cy="140" r="14" fill="#0c1617"/><circle cx="134" cy="140" r="14" fill="#0c1617"/>';
+    s += '<circle cx="66" cy="140" r="6" fill="#d3e7e8"/><circle cx="134" cy="140" r="6" fill="#d3e7e8"/>';
+    s += '<text x="100" y="184" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff" opacity=".9">' + p.cat.toUpperCase() + '</text></svg>';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(s);
+  }
+  function rp(n) { return 'Rp' + n.toLocaleString('id-ID'); }
+
+  /* ---------- STATE & RENDER ---------- */
+  var state = { cat: 'Semua Produk', q: '', sort: 'new', pp: 12, page: 1 };
+  var cart = 0;
+  var grid = document.getElementById('grid'), pages = document.getElementById('pages'), empty = document.getElementById('empty');
+  var etalase = document.getElementById('etalase');
+
+  function buildEtalase() {
+    var items = ['Semua Produk'].concat(CATS);
+    etalase.innerHTML = '';
+    items.forEach(function (c) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.textContent = c; if (c === state.cat) b.className = 'active';
+      b.onclick = function () { state.cat = c; state.page = 1; buildEtalase(); render(); };
+      li.appendChild(b); etalase.appendChild(li);
+    });
+    document.getElementById('etalaseCount').textContent = '(' + PRODUCTS.length + ')';
+  }
+
+  function render() {
+    var list = PRODUCTS.filter(function (p) {
+      return (state.cat === 'Semua Produk' || p.cat === state.cat) && p.name.toLowerCase().indexOf(state.q) > -1;
+    });
+    var s = state.sort;
+    list.sort(function (a, b) {
+      if (s === 'sold') return b.sold - a.sold;
+      if (s === 'low') return a.price - b.price;
+      if (s === 'high') return b.price - a.price;
+      return b.order - a.order;
+    });
+    var total = Math.max(1, Math.ceil(list.length / state.pp));
+    if (state.page > total) state.page = total;
+    var start = (state.page - 1) * state.pp;
+    var slice = list.slice(start, start + state.pp);
+    grid.innerHTML = '';
+    slice.forEach(function (p) {
+      var el = document.createElement('article');
+      el.className = 'product';
+      el.innerHTML =
+        '<div class="p-img"><span class="badge">' + p.disc + '%</span><img loading="lazy" alt="" src="' + art(p) + '"></div>' +
+        '<div class="p-body"><h3 class="p-name" style="font-weight:500;margin:0">' + p.name + '</h3>' +
+        '<div><span class="p-price">' + rp(p.price) + '</span><span class="p-old">' + rp(p.old) + '</span></div>' +
+        '<div class="p-meta"><span class="star">★</span> ' + p.rate.toFixed(1) + ' • ' + (p.sold >= 100 ? Math.floor(p.sold / 10) * 10 + '+' : p.sold) + ' terjual</div>' +
+        '<button class="add">+ Keranjang</button></div>';
+      el.querySelector('.add').onclick = function () {
+        cart++; document.getElementById('cartCount').textContent = cart; toast('Ditambahkan ke keranjang');
+      };
+      grid.appendChild(el);
+    });
+    empty.classList.toggle('hidden', list.length > 0);
+    pages.innerHTML = '';
+    if (total > 1) for (var i = 1; i <= total; i++) (function (n) {
+      var b = document.createElement('button'); b.textContent = n; if (n === state.page) b.className = 'active';
+      b.onclick = function () { state.page = n; render(); document.getElementById('produk').scrollIntoView(); };
+      pages.appendChild(b);
+    })(i);
+  }
+
+  var tt;
+  function toast(m) {
+    var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 1600);
+  }
+
+  document.getElementById('search').addEventListener('input', function (e) { state.q = e.target.value.toLowerCase().trim(); state.page = 1; render(); });
+  document.getElementById('sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+  document.querySelectorAll('.pp-btn').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('.pp-btn').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active'); state.pp = +b.dataset.pp; state.page = 1; render();
+    };
+  });
+  var fb = document.getElementById('followBtn');
+  fb.onclick = function () { var on = fb.classList.toggle('on'); fb.textContent = on ? 'Mengikuti' : 'Follow'; };
+  document.getElementById('cartBtn').onclick = function () { toast(cart + ' item di keranjang'); };
+
+  buildEtalase(); render();
+
+  /* ---------- NAV ---------- */
+  var nav = document.getElementById('floatingNav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 20); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  window.addEventListener('load', function () {
+    setTimeout(function () { var c = document.querySelector('.welcome-curtain'); if (c) c.remove(); }, 2200);
+  });
+
+  /* ---------- SLIDER DAY / NIGHT ---------- */
+  (function () {
+    var container = document.getElementById('ruler-container'), track = document.getElementById('ticks-track'),
+      knob = document.getElementById('knob'), html = document.documentElement;
+    var N = 24, ticks = [], step = 0, minX = 0, maxX = 0, pad = 40, curX = 0, drag = false, raf = null, auto = null, manual = false, last = null;
+    function night(i) { return i < 6 || i >= 18; }
+    function layout() {
+      var w = container.offsetWidth; step = (w - pad * 2) / (N - 1); minX = pad; maxX = w - pad;
+      ticks.forEach(function (t, i) { t.style.left = (minX + i * step) + 'px'; });
+      place(curX, false);
+    }
+    for (var i = 0; i < N; i++) {
+      var t = document.createElement('div'); t.className = 'tick'; t.style.opacity = night(i) ? '.5' : '1';
+      track.appendChild(t); ticks.push(t);
+    }
+    function idx() { return Math.max(0, Math.min(Math.round((curX - minX) / step), N - 1)); }
+    function place(x, anim) {
+      curX = Math.max(minX, Math.min(x, maxX));
+      knob.style.transition = anim ? 'transform .25s cubic-bezier(.34,1.3,.64,1)' : 'none';
+      knob.style.transform = 'translate3d(' + curX + 'px,0,0)';
+      var n = idx();
+      ticks.forEach(function (t, i) { t.style.transform = 'translateX(-50%) scaleY(' + (i === n ? 2 : 1) + ')'; });
+      var d = night(n);
+      if (d !== last) { html.classList.toggle('dark', d); last = d; }
+      knob.setAttribute('aria-valuenow', n);
+    }
+    function wibHour() {
+      try {
+        var h = parseInt(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Jakarta' }).format(new Date()), 10);
+        return isNaN(h) ? 12 : (h === 24 ? 0 : h);
+      } catch (e) { return new Date().getHours(); }
+    }
+    function sync() { if (!manual) place(minX + Math.min(wibHour(), N - 1) * step, true); }
+    function stopAuto() { clearInterval(auto); manual = true; }
+    setTimeout(function () { layout(); place(minX + Math.min(wibHour(), N - 1) * step, false); auto = setInterval(sync, 60000); }, 10);
+    window.addEventListener('resize', function () { var n = idx(); layout(); place(minX + n * step, false); });
+    function px(e) { return Math.max(minX, Math.min(e.clientX - track.getBoundingClientRect().left, maxX)); }
+    knob.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      stopAuto(); drag = true; document.body.classList.add('dragging'); knob.setPointerCapture(e.pointerId); place(px(e), false);
+    });
+    knob.addEventListener('pointermove', function (e) {
+      if (!drag) return; if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { place(px(e), false); });
+    });
+    function up(e) {
+      if (!drag) return; drag = false; if (raf) cancelAnimationFrame(raf);
+      document.body.classList.remove('dragging');
+      if (knob.hasPointerCapture(e.pointerId)) knob.releasePointerCapture(e.pointerId);
+      place(minX + idx() * step, true);
+    }
+    knob.addEventListener('pointerup', up); knob.addEventListener('pointercancel', up);
+    knob.addEventListener('keydown', function (e) {
+      var n = idx(), m = true;
+      if (e.key === 'ArrowLeft') n = Math.max(0, n - 1);
+      else if (e.key === 'ArrowRight') n = Math.min(N - 1, n + 1);
+      else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = N - 1; else m = false;
+      if (m) { e.preventDefault(); stopAuto(); place(minX + n * step, true); }
+    });
+    container.addEventListener('mousemove', function (e) {
+      if (drag) return;
+      var mx = e.clientX - track.getBoundingClientRect().left, k = idx(), sg = step * 1.5, cut = sg * 3.2;
+      ticks.forEach(function (t, i) {
+        if (i === k) return;
+        var d = Math.abs(mx - (minX + i * step));
+        if (d > cut) { if (t.dataset.h === '1') { t.style.transform = 'translateX(-50%) scaleY(1)'; t.dataset.h = '0'; } return; }
+        t.style.transform = 'translateX(-50%) scaleY(' + (1 + 1.2 * Math.exp(-(d * d) / (2 * sg * sg))).toFixed(3) + ')'; t.dataset.h = '1';
+      });
+    });
+    container.addEventListener('mouseleave', function () {
+      var k = idx();
+      ticks.forEach(function (t, i) { if (i !== k && t.dataset.h === '1') { t.style.transform = 'translateX(-50%) scaleY(1)'; t.dataset.h = '0'; } });
+    });
+  })();
+})();

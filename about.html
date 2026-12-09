@@ -362,105 +362,6 @@
   </footer>
 
   <script>
-    /* ============================================================
-       1) CUSTOM SMOOTH SCROLL (WHEEL / TRACKPAD / KEYBOARD)
-       ============================================================ */
-    (function () {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) return;
-
-      const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-      if (isTouch && window.innerWidth < 1024) return;
-
-      const html = document.documentElement;
-      html.classList.add('smooth-scroll-active');
-
-      const SMOOTHNESS = 0.10;
-      const MULTIPLIER = 1.0;
-
-      let targetScroll = window.scrollY;
-      let currentScroll = window.scrollY;
-      let rafId = null;
-      let isAnimating = false;
-
-      function maxScroll() {
-        return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      }
-
-      function normalizeWheel(e) {
-        let delta = e.deltaY;
-        if (e.deltaMode === 1) delta *= 16;
-        else if (e.deltaMode === 2) delta *= window.innerHeight;
-        return delta;
-      }
-
-      function animate() {
-        const diff = targetScroll - currentScroll;
-        if (Math.abs(diff) < 0.5) {
-          currentScroll = targetScroll;
-          window.scrollTo(0, currentScroll);
-          isAnimating = false;
-          rafId = null;
-          return;
-        }
-        currentScroll += diff * SMOOTHNESS;
-        window.scrollTo(0, currentScroll);
-        rafId = requestAnimationFrame(animate);
-      }
-
-      function startAnimation() {
-        if (!isAnimating) {
-          isAnimating = true;
-          rafId = requestAnimationFrame(animate);
-        }
-      }
-
-      function onWheel(e) {
-        e.preventDefault();
-        const delta = normalizeWheel(e) * MULTIPLIER;
-        const max = maxScroll();
-        targetScroll = Math.max(0, Math.min(targetScroll + delta, max));
-        startAnimation();
-      }
-
-      window.addEventListener('wheel', onWheel, { passive: false });
-
-      window.addEventListener('scroll', function () {
-        if (!isAnimating) {
-          targetScroll = window.scrollY;
-          currentScroll = window.scrollY;
-        }
-      }, { passive: true });
-
-      window.addEventListener('resize', function () {
-        targetScroll = Math.min(targetScroll, maxScroll());
-        currentScroll = Math.min(currentScroll, maxScroll());
-      });
-
-      window.addEventListener('keydown', function (e) {
-        const tag = (e.target.tagName || '').toLowerCase();
-        if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
-        if (e.target === document.getElementById('knob')) return;
-
-        const max = maxScroll();
-        let delta = 0;
-
-        switch (e.key) {
-          case 'PageDown': delta = window.innerHeight * 0.9; break;
-          case 'PageUp': delta = -window.innerHeight * 0.9; break;
-          case ' ': delta = e.shiftKey ? -window.innerHeight * 0.9 : window.innerHeight * 0.9; break;
-          case 'ArrowDown': delta = 60; break;
-          case 'ArrowUp': delta = -60; break;
-          case 'Home': targetScroll = 0; e.preventDefault(); startAnimation(); return;
-          case 'End': targetScroll = max; e.preventDefault(); startAnimation(); return;
-          default: return;
-        }
-
-        e.preventDefault();
-        targetScroll = Math.max(0, Math.min(targetScroll + delta, max));
-        startAnimation();
-      });
-    })();
 
     /* ============================================================
        2) NAV SCROLL STATE
@@ -573,8 +474,7 @@
         knob.style.transform = `translate3d(${currentX}px, 0, 0)`;
         const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
         ticks.forEach((tick, i) => {
-          if (i === nearestIndex) tick.style.height = '40px';
-          else tick.style.height = `${tick.dataset.baseHeight}px`;
+          tick.style.transform = `translateX(-50%) scaleY(${i === nearestIndex ? 2 : 1})`;
         });
         const isNight = isNightIndex(nearestIndex);
         if (isNight !== lastThemeState) {
@@ -696,14 +596,21 @@
         const mouseX = e.clientX - rect.left;
         const knobIndex = Math.round((currentX - minX) / step);
         const sigma = step * 1.5;
-        const maxAdd = 24;
+        const maxScaleAdd = 24 / 20;
+        const cutoff = sigma * 3.2;
         ticks.forEach((tick, i) => {
           if (i === knobIndex) return;
-          const tickX = minX + (i * step);
-          const distance = Math.abs(mouseX - tickX);
+          const distance = Math.abs(mouseX - (minX + i * step));
+          if (distance > cutoff) {
+            if (tick.dataset.hovered === '1') {
+              tick.style.transform = 'translateX(-50%) scaleY(1)';
+              tick.dataset.hovered = '0';
+            }
+            return;
+          }
           const effect = Math.exp(-(distance * distance) / (2 * sigma * sigma));
-          const baseHeight = parseInt(tick.dataset.baseHeight);
-          tick.style.height = `${baseHeight + (maxAdd * effect)}px`;
+          tick.style.transform = `translateX(-50%) scaleY(${(1 + maxScaleAdd * effect).toFixed(3)})`;
+          tick.dataset.hovered = '1';
         });
       }
 
@@ -712,7 +619,10 @@
         const knobIndex = Math.round((currentX - minX) / step);
         ticks.forEach((tick, i) => {
           if (i === knobIndex) return;
-          tick.style.height = `${tick.dataset.baseHeight}px`;
+          if (tick.dataset.hovered === '1') {
+            tick.style.transform = 'translateX(-50%) scaleY(1)';
+            tick.dataset.hovered = '0';
+          }
         });
       }
 

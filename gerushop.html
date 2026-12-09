@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerushop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="gerushop.css" />
+</head>
+
+<body>
+  <div class="welcome-curtain" aria-hidden="true"></div>
+
+  <nav class="floating-nav" id="floatingNav">
+    <a href="index.html" class="nav-item active">Work <span class="badge">/</span></a>
+    <a href="about.html" class="nav-item">About</a>
+    <a href="#" class="nav-item">Play</a>
+    <a href="#" class="nav-item">Notes</a>
+    <a href="#" class="nav-item">Contact</a>
+  </nav>
+
+  <header class="hero-blend" id="beranda">
+    <div class="hero-blur-shapes">
+      <div class="hero-shape shape-1"></div>
+      <div class="hero-shape shape-2"></div>
+      <div class="hero-shape shape-3"></div>
+      <div class="hero-shape shape-4"></div>
+      <div class="hero-shape shape-5"></div>
+    </div>
+    <div class="hero-sky-base"></div>
+    <div class="hero-soft-overlay"></div>
+    <div class="hero-bottom-fade"></div>
+    <div class="hero-inner">
+      <h1 class="hero-title">
+        <span class="welcome-line welcome-line-1">Selamat datang</span><br />
+        <span class="welcome-line welcome-line-2">di Gerushop.</span>
+      </h1>
+      <p class="hero-sub welcome-sub">Aksesoris &amp; upgrade mobil untuk bikin perjalanan makin nyaman, praktis, dan
+        stylish.</p>
+      <a href="#produk" class="cta welcome-sub">Mulai belanja</a>
+    </div>
+  </header>
+
+  <main class="welcome-content wrap">
+    <section class="store-card" id="toko">
+      <div class="store-logo">G</div>
+      <div class="store-info">
+        <h2>Gerushop <span class="official">Official Store</span></h2>
+        <div class="store-actions">
+          <button class="btn btn-primary" id="followBtn">Follow</button>
+          <a class="btn btn-ghost" href="#kontak">Chat Penjual</a>
+          <button class="btn btn-ghost" id="cartBtn" aria-label="Keranjang">Keranjang <span class="cart-count"
+              id="cartCount">0</span></button>
+        </div>
+      </div>
+      <div class="store-rating"><b>★ 4.9</b> (34 rb) • 77 rb terjual<small>Rating &amp; Ulasan</small></div>
+    </section>
+
+    <section class="shop" id="produk">
+      <aside class="sidebar">
+        <div class="side-card voucher">
+          <p class="side-title">Voucher</p>
+          <div class="voucher-ticket"><small>Diskon</small><b>3%</b><small>min. pembelian Rp200rb</small></div>
+        </div>
+        <div class="side-card">
+          <p class="side-title">Etalase Toko <span id="etalaseCount"></span></p>
+          <ul class="etalase" id="etalase"></ul>
+        </div>
+      </aside>
+
+      <div class="catalog">
+        <div class="catalog-head">
+          <h2 class="section-title">Semua Produk</h2>
+          <div class="tools">
+            <input type="search" id="search" placeholder="Cari barang di sini" aria-label="Cari produk" />
+            <label>Urutkan
+              <select id="sort">
+                <option value="new">Terbaru</option>
+                <option value="sold">Terlaris</option>
+                <option value="low">Harga terendah</option>
+                <option value="high">Harga tertinggi</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty hidden" id="empty">Produk tidak ditemukan.</p>
+        <div class="pager">
+          <span>Jumlah produk per halaman</span>
+          <button data-pp="12" class="pp-btn active">12</button>
+          <button data-pp="24" class="pp-btn">24</button>
+          <button data-pp="48" class="pp-btn">48</button>
+        </div>
+        <div class="pages" id="pages"></div>
+      </div>
+    </section>
+
+    <section class="reviews" id="ulasan">
+      <h2 class="big-title">Kata mereka.</h2>
+      <div class="review-grid">
+        <article class="review">
+          <p>★★★★★</p>
+          <blockquote>Karpetnya pas banget di mobilku, pengiriman cepat dan packing rapi.</blockquote><cite>Rina,
+            Tangerang</cite>
+        </article>
+        <article class="review">
+          <p>★★★★★</p>
+          <blockquote>Harga bersahabat, kualitas melebihi ekspektasi. Pasti beli lagi.</blockquote><cite>Dimas,
+            Jakarta</cite>
+        </article>
+        <article class="review">
+          <p>★★★★☆</p>
+          <blockquote>Admin ramah dan responsif, bantu pilih ukuran yang sesuai.</blockquote><cite>Bayu, Bekasi</cite>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="tentang">
+      <h2 class="big-title">Tentang Gerushop.</h2>
+      <p>Gerushop adalah toko aksesoris dan upgrade mobil yang buka sejak September 2022. Kami menyediakan produk
+        berkualitas dengan harga jujur, cicilan 0% dan bebas ongkir untuk area tertentu, supaya belanja online terasa
+        nyaman dan hemat.</p>
+    </section>
+  </main>
+
+  <footer class="footer" id="kontak">
+    <div class="foot-row">
+      <p>© 2026 Gerushop • Tangerang</p>
+      <div class="foot-cols">
+        <div>
+          <p class="foot-h">Beli</p>
+          <ul>
+            <li><a href="#produk">Semua Produk</a></li>
+            <li><a href="#">Cara Pemesanan</a></li>
+            <li><a href="#">Bebas Ongkir</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-h">Elsewhere</p>
+          <ul>
+            <li><a href="https://www.instagram.com/anggeruuuu">Instagram</a></li>
+            <li><a href="https://wa.me/+6285156767710">WhatsApp</a></li>
+            <li><a href="mailto:angger.shimo@gmail.com">Email</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ruler" id="ruler-container">
+      <div id="knob" role="slider" aria-label="Pengatur tema" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"
+        tabindex="0" class="theme-knob">
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" />
+          <path
+            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </div>
+      <div id="ticks-track" class="ticks-track"></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="gerushop.js"></script>
+</body>
+
+</html>
