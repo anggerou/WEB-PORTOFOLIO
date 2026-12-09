@@ -317,33 +317,43 @@
   </footer>
 
   <script>
+    // --- CUSTOM SMOOTH SCROLL (Zero-reflow & 60/120Hz delta-time normalized) ---
     (function () {
       let targetY = window.scrollY; let currentY = window.scrollY;
       let isAnimating = false; let rafId = null; let isTouching = false;
-      const EASE = 0.11; const MAX_WHEEL_DELTA = 300;
-      const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
-      function clamp(v) { return Math.max(0, Math.min(v, maxScroll())); }
-      function animateScroll() {
+      let lastTime = 0;
+      const EASE = 0.12; const MAX_WHEEL_DELTA = 300;
+      let cachedMaxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      function clamp(v) { return Math.max(0, Math.min(v, cachedMaxScroll)); }
+      function animateScroll(now) {
+        const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+        lastTime = now;
+        const factor = 1 - Math.pow(1 - EASE, dt * 60);
         const diff = targetY - currentY;
-        if (Math.abs(diff) < 0.5) { currentY = targetY; window.scrollTo(0, Math.round(currentY)); isAnimating = false; rafId = null; return; }
-        currentY += diff * EASE; window.scrollTo(0, Math.round(currentY)); rafId = requestAnimationFrame(animateScroll);
-      }
-      function startAnimation() { if (!isAnimating) { isAnimating = true; rafId = requestAnimationFrame(animateScroll); } }
-      window.addEventListener('wheel', function (e) {
-        if (e.ctrlKey || e.metaKey) return; if (isTouching) return;
-        let el = e.target;
-        while (el && el !== document.body && el !== document.documentElement) {
-          const style = window.getComputedStyle(el);
-          if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && el.scrollHeight > el.clientHeight) return;
-          el = el.parentElement;
+        if (Math.abs(diff) < 0.4) {
+          currentY = targetY;
+          window.scrollTo(0, currentY);
+          isAnimating = false; rafId = null; lastTime = 0;
+          return;
         }
+        currentY += diff * factor;
+        window.scrollTo(0, currentY);
+        rafId = requestAnimationFrame(animateScroll);
+      }
+      function startAnimation() {
+        cachedMaxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (!isAnimating) { isAnimating = true; lastTime = 0; rafId = requestAnimationFrame(animateScroll); }
+      }
+      window.addEventListener('wheel', function (e) {
+        if (e.ctrlKey || e.metaKey || isTouching) return;
         e.preventDefault();
         let delta = e.deltaY;
         if (e.deltaMode === 1) delta *= 16; else if (e.deltaMode === 2) delta *= window.innerHeight;
         delta = Math.max(-MAX_WHEEL_DELTA, Math.min(MAX_WHEEL_DELTA, delta));
-        targetY = clamp(targetY + delta); startAnimation();
+        targetY = clamp(targetY + delta);
+        startAnimation();
       }, { passive: false });
-      window.addEventListener('touchstart', function () { isTouching = true; if (rafId) cancelAnimationFrame(rafId); isAnimating = false; rafId = null; targetY = window.scrollY; currentY = window.scrollY; }, { passive: true });
+      window.addEventListener('touchstart', function () { isTouching = true; if (rafId) cancelAnimationFrame(rafId); isAnimating = false; rafId = null; lastTime = 0; targetY = window.scrollY; currentY = window.scrollY; }, { passive: true });
       window.addEventListener('touchend', function () { isTouching = false; targetY = window.scrollY; currentY = window.scrollY; }, { passive: true });
       window.addEventListener('keydown', function (e) {
         const scrollKeys = ['PageDown', 'PageUp', ' ', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
@@ -356,7 +366,7 @@
         if (e.key === 'PageDown') delta = vh * 0.9; else if (e.key === 'PageUp') delta = -vh * 0.9;
         else if (e.key === ' ') delta = e.shiftKey ? -vh * 0.9 : vh * 0.9;
         else if (e.key === 'ArrowDown') delta = 100; else if (e.key === 'ArrowUp') delta = -100;
-        else if (e.key === 'Home') delta = -maxScroll(); else if (e.key === 'End') delta = maxScroll();
+        else if (e.key === 'Home') delta = -cachedMaxScroll; else if (e.key === 'End') delta = cachedMaxScroll;
         targetY = clamp(targetY + delta); startAnimation();
       }, { passive: false });
       window.addEventListener('scroll', function () { if (!isAnimating && !isTouching) { targetY = window.scrollY; currentY = window.scrollY; } }, { passive: true });
@@ -367,7 +377,10 @@
         e.preventDefault(); const rect = targetEl.getBoundingClientRect();
         targetY = clamp(window.scrollY + rect.top); startAnimation();
       });
-      window.addEventListener('resize', function () { targetY = clamp(targetY); });
+      window.addEventListener('resize', function () {
+        cachedMaxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = clamp(targetY);
+      }, { passive: true });
     })();
 
     (function () {
@@ -506,7 +519,6 @@
       const PP_RESPECT_REDUCED_MOTION = false;
 
       const PER_ROW = 3;
-      const TOTAL_ROWS = 8;
 
       // Fungsi Fallback dipindahkan ke atas agar tidak error ReferenceError
       function fallbackItems() {
@@ -534,14 +546,8 @@
 
       function buildRows(items) {
         const rows = [];
-        let cursor = 0;
-        for (let r = 0; r < TOTAL_ROWS; r++) {
-          const cells = [];
-          for (let k = 0; k < PER_ROW; k++) {
-            cells.push(items[cursor % items.length]);
-            cursor++;
-          }
-          rows.push({ cells: cells });
+        for (let i = 0; i + PER_ROW <= items.length; i += PER_ROW) {
+          rows.push({ cells: items.slice(i, i + PER_ROW) });
         }
         return rows;
       }
@@ -596,8 +602,7 @@
         }
         const rows = buildRows(loaded);
 
-        let H = 0;
-        let S = 0;
+        let maxPos = 0;
 
         function layout() {
           track.querySelectorAll(".pp-set").forEach(function (el) { el.remove(); });
@@ -605,42 +610,42 @@
           setA.className = "pp-set";
           rows.forEach(function (r) { setA.appendChild(rowElement(r)); });
           track.appendChild(setA);
-          let guard = 0;
-          while (setA.offsetHeight < viewport.clientHeight && guard++ < 10) {
-            rows.forEach(function (r) { setA.appendChild(rowElement(r)); });
-          }
-          const setB = setA.cloneNode(true);
-          setB.setAttribute("aria-hidden", "true");
-          track.appendChild(setB);
-          H = profile.offsetHeight;
-          S = setA.offsetHeight;
+          maxPos = Math.max(0, profile.offsetHeight + setA.offsetHeight - viewport.clientHeight);
         }
 
         let running = false;
+        let hasScrolledOnce = false;
         let raf = 0;
         let pos = 0;
         let seg = null;
 
         function apply() { track.style.transform = "translate3d(0," + (-pos).toFixed(2) + "px,0)"; }
-        function visibleHeight() { const vis = card.getBoundingClientRect().bottom - viewport.getBoundingClientRect().top; return Math.max(120, Math.min(viewport.clientHeight, vis)); }
-        function planSwipe(from, delay) {
-          const vh = visibleHeight();
-          const nudge = Math.random() < 0.25;
-          seg = { start: performance.now() + delay, from: from, dist: vh * (nudge ? rand(0.3, 0.5) : rand(0.7, 1.05)), dur: (nudge ? rand(550, 750) : rand(900, 1300)) / PP_TEMPO };
-        }
         function frame(now) {
-          if (!running) return;
+          if (!running || !seg) return;
           if (now >= seg.start) {
             const t = Math.min(1, (now - seg.start) / seg.dur);
             pos = seg.from + seg.dist * ease(t);
-            if (pos >= H + S) { pos -= S; seg.from -= S; }
             apply();
-            if (t === 1) planSwipe(pos, rand(500, 1100) / PP_TEMPO);
+            if (t === 1) {
+              running = false;
+              hasScrolledOnce = true;
+              return;
+            }
           }
           raf = requestAnimationFrame(frame);
         }
-        function start() { if (running) return; running = true; pos = 0; planSwipe(0, 350 / PP_TEMPO); raf = requestAnimationFrame(frame); }
-        function stop() { running = false; cancelAnimationFrame(raf); pos = 0; track.style.transform = ""; }
+        function start() {
+          if (running || hasScrolledOnce || maxPos <= 0) return;
+          running = true;
+          pos = 0;
+          apply();
+          seg = { start: performance.now() + 250 / PP_TEMPO, from: 0, dist: maxPos, dur: Math.min(3500, Math.max(1400, maxPos * 2.5)) / PP_TEMPO };
+          raf = requestAnimationFrame(frame);
+        }
+        function stop() {
+          running = false;
+          cancelAnimationFrame(raf);
+        }
 
         layout();
         startFn = start;

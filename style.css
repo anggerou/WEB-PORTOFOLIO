@@ -86,6 +86,12 @@ body.page-about {
   contain: layout style;
 }
 
+.page-home main > section,
+.page-home footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 a,
 button,
 .nav-item,
