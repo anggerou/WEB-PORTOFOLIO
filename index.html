@@ -91,7 +91,8 @@
         </div>
         <div
           class="rounded-[1vw] absolute left-6 sm:left-16 top-40 transform group-hover:translate-y-6 transition duration-500 -right-20 bottom-0">
-          <img src="assets/Asset Catalog_1.png" alt="Corporate Design Catalogs" loading="lazy">
+          <img src="assets/Asset Catalog_1_opt.png" alt="Corporate Design Catalogs" width="1400" height="685"
+            loading="lazy" decoding="async">
         </div>
       </a>
       <a href="#"
@@ -108,16 +109,19 @@
     </section>
 
     <section class="mt-6 sm:mt-20 grid gap-6 sm:gap-16 md:grid-cols-[3fr_5fr]">
-      <a href="#"
+      <a href="marketplace.html"
         class="hover:-translate-y-1 ease-in-out group hover:shadow-2xl hover:shadow-black/10 transition-all duration-300 relative block h-[320px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] bg-card-plugin">
-        <div class="absolute right-6 sm:right-16 top-6 sm:top-10 text-right">
+        <div class="absolute right-6 sm:right-16 top-6 sm:top-10 text-right z-10">
           <p class="text-[10px] sm:text-sm font-semibold tracking-[.25em] text-white">E-COMMERCE</p>
           <p class="font-display text-3xl sm:text-5xl font-bold leading-none tracking-tight text-white">Marketplace
             Design</p>
         </div>
         <div
           class="absolute left-6 sm:left-32 top-40 transform group-hover:translate-y-6 transition duration-500 -right-96 bottom-0">
-          <img src="https://www.seanhalpin.xyz/hp/figma.png" alt="Figma Plugins" loading="lazy">
+          <div class="mp-preview-shell">
+            <iframe src="marketplace.html" title="Marketplace Design Preview" class="mp-preview-iframe" loading="lazy"
+              tabindex="-1" aria-hidden="true"></iframe>
+          </div>
         </div>
       </a>
 
@@ -486,13 +490,23 @@
         "Asset-39.avif",
         "Asset-40.avif",
         "Asset-42.avif",
+        "Asset 25.avif",
+        "Asset 26.avif",
+        "Asset 27.avif",
+        "Asset 28.avif",
+        "Asset 29.avif",
+        "Asset 30.avif",
+        "Asset 31.avif",
+        "Asset 32.avif",
+        "Asset 33.avif",
+        "Asset 34.avif",
       ];
 
       const PP_TEMPO = 1;
       const PP_RESPECT_REDUCED_MOTION = false;
 
       const PER_ROW = 3;
-      const TOTAL_ROWS = 30;
+      const TOTAL_ROWS = 8;
 
       // Fungsi Fallback dipindahkan ke atas agar tidak error ReferenceError
       function fallbackItems() {
@@ -542,6 +556,7 @@
           img.src = c.src;
           img.alt = "";
           img.draggable = false;
+          img.loading = "lazy";
           img.decoding = "async";
           cell.appendChild(img);
           row.appendChild(cell);
@@ -653,7 +668,19 @@
         }).observe(stage);
       }
 
-      init();
+      // Tunda pemuatan gambar Personal Project sampai card mendekati viewport agar initial load tidak lag
+      const ppCardEl = document.querySelector(".pp-card");
+      if (ppCardEl && "IntersectionObserver" in window) {
+        const ppIo = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            ppIo.disconnect();
+            init();
+          }
+        }, { rootMargin: "300px" });
+        ppIo.observe(ppCardEl);
+      } else {
+        init();
+      }
     })();
   </script>
 

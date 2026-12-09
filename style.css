@@ -131,83 +131,80 @@ img {
   position: absolute;
   pointer-events: none;
   z-index: 1;
-  border-radius: 30%;
-  filter: blur(70px);
-  -webkit-filter: blur(70px);
+  border-radius: 50%;
   will-change: transform;
-  transition: opacity 0.5s ease, background-color 0.5s ease;
-  mix-blend-mode: normal;
-  opacity: 0.45;
+  transition: opacity 0.5s ease;
+  opacity: 0.65;
+  contain: layout style paint;
 }
 
 .dark .hero-shape {
-  opacity: 0.35;
-  mix-blend-mode: screen;
+  opacity: 0.45;
 }
 
 .shape-1 {
-  width: 45vw;
-  height: 45vw;
-  background: #a7ced1;
-  top: -10%;
-  left: -10%;
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle, rgba(167, 206, 209, 0.85) 0%, rgba(167, 206, 209, 0.35) 45%, transparent 72%);
+  top: -15%;
+  left: -15%;
   animation: shapeFloat1 14s ease-in-out infinite;
 }
 
 .shape-2 {
-  width: 38vw;
-  height: 38vw;
-  background: #d3e7e8;
-  top: 20%;
-  right: -12%;
+  width: 48vw;
+  height: 48vw;
+  background: radial-gradient(circle, rgba(211, 231, 232, 0.85) 0%, rgba(211, 231, 232, 0.35) 45%, transparent 72%);
+  top: 15%;
+  right: -15%;
   animation: shapeFloat2 17s ease-in-out infinite;
 }
 
 .shape-3 {
-  width: 35vw;
-  height: 35vw;
-  background: #e8f0ec;
-  bottom: -15%;
-  left: 25%;
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, rgba(232, 240, 236, 0.85) 0%, rgba(232, 240, 236, 0.35) 45%, transparent 72%);
+  bottom: -20%;
+  left: 20%;
   animation: shapeFloat3 15s ease-in-out infinite;
 }
 
 .shape-4 {
-  width: 30vw;
-  height: 30vw;
-  background: #95bbd4;
-  top: 35%;
-  left: 40%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(149, 187, 212, 0.75) 0%, rgba(149, 187, 212, 0.3) 45%, transparent 72%);
+  top: 30%;
+  left: 35%;
   animation: shapeFloat4 19s ease-in-out infinite;
 }
 
 .shape-5 {
-  width: 28vw;
-  height: 28vw;
-  background: #7bb6b9;
-  top: 5%;
-  left: 55%;
+  width: 38vw;
+  height: 38vw;
+  background: radial-gradient(circle, rgba(123, 182, 185, 0.75) 0%, rgba(123, 182, 185, 0.3) 45%, transparent 72%);
+  top: 0%;
+  left: 50%;
   animation: shapeFloat5 16s ease-in-out infinite;
 }
 
 .dark .shape-1 {
-  background: #3c6e71;
+  background: radial-gradient(circle, rgba(60, 110, 113, 0.8) 0%, rgba(60, 110, 113, 0.3) 45%, transparent 72%);
 }
 
 .dark .shape-2 {
-  background: #284b63;
+  background: radial-gradient(circle, rgba(40, 75, 99, 0.8) 0%, rgba(40, 75, 99, 0.3) 45%, transparent 72%);
 }
 
 .dark .shape-3 {
-  background: #6099be;
+  background: radial-gradient(circle, rgba(96, 153, 190, 0.75) 0%, rgba(96, 153, 190, 0.25) 45%, transparent 72%);
 }
 
 .dark .shape-4 {
-  background: #a7ced1;
+  background: radial-gradient(circle, rgba(167, 206, 209, 0.65) 0%, rgba(167, 206, 209, 0.2) 45%, transparent 72%);
 }
 
 .dark .shape-5 {
-  background: #7bb6b9;
+  background: radial-gradient(circle, rgba(123, 182, 185, 0.7) 0%, rgba(123, 182, 185, 0.25) 45%, transparent 72%);
 }
 
 @keyframes shapeFloat1 {
@@ -629,42 +626,36 @@ body.dragging .theme-knob {
 @keyframes welcomeTitleLine {
   0% {
     opacity: 0;
-    transform: translate3d(0, 48px, 0);
-    filter: blur(14px);
+    transform: translate3d(0, 40px, 0);
   }
 
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0px);
   }
 }
 
 @keyframes welcomeTitleLine1 {
   0% {
     opacity: 0;
-    transform: translate3d(0, 48px, 0);
-    filter: blur(14px);
+    transform: translate3d(0, 40px, 0);
   }
 
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0px);
   }
 }
 
 @keyframes welcomeTitleLine2 {
   0% {
     opacity: 0;
-    transform: translate3d(0, 48px, 0);
-    filter: blur(14px);
+    transform: translate3d(0, 40px, 0);
   }
 
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0px);
   }
 }
 
@@ -1009,6 +1000,37 @@ body.dragging .theme-knob {
   content-visibility: visible;
   -webkit-user-drag: none;
   user-select: none;
+}
+
+/* ============================================================
+   MARKETPLACE DESIGN CARD PREVIEW (INDEX)
+   ============================================================ */
+.mp-preview-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px 0 0 0;
+  overflow: hidden;
+  background: #f5f5f5;
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  contain: strict;
+}
+
+.mp-preview-iframe {
+  width: 1120px;
+  height: 900px;
+  border: 0;
+  display: block;
+  transform: scale(0.42);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .mp-preview-iframe {
+    transform: scale(0.6);
+  }
 }
 
 /* ============================================================
