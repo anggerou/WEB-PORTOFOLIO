@@ -11,6 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="gerushop.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body>
@@ -48,7 +49,7 @@
 
   <main class="welcome-content wrap">
     <section class="store-card" id="toko">
-      <div class="store-logo">G</div>
+      <img src="assets/logogerushop.png" class="h-24 aspect-square" alt="Logo" />
       <div class="store-info">
         <h2>Gerushop <span class="official">Official Store</span></h2>
         <div class="store-actions">
@@ -168,6 +169,31 @@
       <div id="ticks-track" class="ticks-track"></div>
     </div>
   </footer>
+
+  <div class="p-modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="p-modal-card">
+      <button type="button" class="p-modal-close" id="pmClose" aria-label="Tutup detail produk">✕</button>
+      <div class="p-modal-media">
+        <span class="badge" id="pmDisc"></span>
+        <img id="pmImg" src="" alt="" />
+        <div class="p-modal-thumbs" id="pmThumbs"></div>
+      </div>
+      <div class="p-modal-body">
+        <span class="p-modal-cat" id="pmCat"></span>
+        <h2 class="p-modal-title" id="pmTitle"></h2>
+        <div class="p-modal-meta" id="pmMeta"></div>
+        <div class="p-modal-price-row">
+          <span class="p-modal-price" id="pmPrice"></span>
+          <span class="p-modal-old" id="pmOld"></span>
+        </div>
+        <p class="p-modal-desc" id="pmDesc"></p>
+        <ul class="p-modal-specs" id="pmSpecs"></ul>
+        <div class="p-modal-actions">
+          <button type="button" class="p-modal-add" id="pmAdd">+ Tambah ke Keranjang</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
   <script src="gerushop.js"></script>

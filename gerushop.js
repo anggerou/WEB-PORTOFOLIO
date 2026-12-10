@@ -47,20 +47,181 @@
     ['Cover Mobil Anti UV Outdoor', 'Pelindung', 399000, 800000, 4.8, 66],
     ['Sarung Jok Kulit Sintetis Set', 'Interior', 1299000, 2600000, 4.9, 27]
   ];
-  var PRODUCTS = RAW.map(function (r, i) {
-    return { id: i, name: 'Gerushop - ' + r[0], cat: r[1], price: r[2], old: r[3], rate: r[4], sold: r[5], order: i,
-      disc: Math.round((1 - r[2] / r[3]) * 100) };
-  });
+  var FOLDER_PRODUCTS = [
+    {
+      name: 'Otoproject - Car Big Cup Holder Adjustable',
+      cat: 'Interior',
+      price: 185000,
+      old: 350000,
+      rate: 4.9,
+      sold: 240,
+      desc: 'Cup holder mobil adjustable yang dapat menampung botol minum berukuran besar, tumbler, hingga mug dengan mekanisme pengunci stabil agar tidak tumpah saat berkendara.',
+      slides: [
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 1.png',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 2.png',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 3.png',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 4.png',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 5.png'
+      ]
+    },
+    {
+      name: 'Otoproject - Car Console Storage',
+      cat: 'Interior',
+      price: 274000,
+      old: 550000,
+      rate: 5.0,
+      sold: 180,
+      desc: 'Organizer konsol tengah mobil dengan sekat rapi untuk menyimpan smartphone, kartu tol, kunci, dan barang kecil lainnya agar kabin selalu tertata.',
+      slides: [
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 1.png',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 2.png',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 3.png',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 4.png',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 5.png'
+      ]
+    },
+    {
+      name: 'Otoproject - Car Eyeglasses Card Holder',
+      cat: 'Interior',
+      price: 89000,
+      old: 175000,
+      rate: 4.9,
+      sold: 410,
+      desc: 'Klip penjepit kacamata dan kartu (e-toll/parkir) yang dipasang di sun visor mobil. Praktis dijangkau dengan satu tangan tanpa menghalangi pandangan.',
+      slides: [
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 1.png',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 2.png',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 3.png',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 4.png',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 5.png'
+      ]
+    },
+    {
+      name: 'Otoproject - Car Seat Gap Filler Multifunction',
+      cat: 'Interior',
+      price: 304000,
+      old: 680000,
+      rate: 5.0,
+      sold: 320,
+      desc: 'Penutup celah antara jok dan konsol tengah yang dilengkapi slot penyimpanan multifungsi serta lubang kabel charger, mencegah barang jatuh ke kolong jok.',
+      slides: [
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 1.png',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 2.png',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 3.png',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 4.png',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 5.png',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 6.png',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 7.png'
+      ]
+    },
+    {
+      name: 'Otoproject - Center Console Armrest',
+      cat: 'Interior',
+      price: 425000,
+      old: 850000,
+      rate: 4.9,
+      sold: 145,
+      desc: 'Sandaran tangan konsol tengah berlapis kulit sintetis empuk dengan ruang penyimpanan tambahan di dalamnya, memberikan kenyamanan ekstra saat perjalanan jauh.',
+      slides: [
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (1).png',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (2).png',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (3).png',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (4).png',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (5).png',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (6).png'
+      ]
+    },
+    {
+      name: 'Otoproject - Chery Q Rear Trunk Organizer',
+      cat: 'Interior',
+      price: 495000,
+      old: 950000,
+      rate: 5.0,
+      sold: 78,
+      desc: 'Kotak penyimpanan bagasi belakang yang kokoh dan dapat dilipat, menjaga barang belanjaan, perlengkapan darurat, dan peralatan mobil tetap rapi di bagasi.',
+      slides: [
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 1.png',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 2.png',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 3.png',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 4.png',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 5.png',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 6.png',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 7.png'
+      ]
+    },
+    {
+      name: 'Otoproject - Memorize Suction Cup Phone Holder',
+      cat: 'Elektronik',
+      price: 169000,
+      old: 340000,
+      rate: 4.9,
+      sold: 510,
+      desc: 'Phone holder dashboard/kaca dengan suction cup daya rekat kuat dan lengan fleksibel 360 derajat, mengunci smartphone otomatis dengan stabil di jalan bergelombang.',
+      slides: [
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 1.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 2.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 3.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 4.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 5.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 6.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 7.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 8.png',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 9.png'
+      ]
+    }
+  ];
 
-  function art(p) {
+  var PRODUCTS = FOLDER_PRODUCTS.map(function (fp, i) {
+    return {
+      id: i,
+      name: fp.name,
+      cat: fp.cat,
+      price: fp.price,
+      old: fp.old,
+      rate: fp.rate,
+      sold: fp.sold,
+      order: i,
+      disc: Math.round((1 - fp.price / fp.old) * 100),
+      desc: fp.desc,
+      slides: fp.slides
+    };
+  }).concat(RAW.slice(FOLDER_PRODUCTS.length).map(function (r, idx) {
+    var i = idx + FOLDER_PRODUCTS.length;
+    return {
+      id: i,
+      name: 'Gerushop - ' + r[0],
+      cat: r[1],
+      price: r[2],
+      old: r[3],
+      rate: r[4],
+      sold: r[5],
+      order: i,
+      disc: Math.round((1 - r[2] / r[3]) * 100),
+      desc: '',
+      slides: null
+    };
+  }));
+
+  function art(p, slide) {
+    if (p.slides && p.slides.length) {
+      var sIdx = (slide || 0) % p.slides.length;
+      return encodeURI(p.slides[sIdx]);
+    }
     var c = COLORS[p.cat], k = p.id % 4, s = '';
+    if (slide === 1) {
+      s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[0] + '"/></linearGradient></defs>';
+      s += '<rect width="200" height="200" fill="url(#g2)"/>';
+      s += '<circle cx="' + (150 - k * 25) + '" cy="150" r="54" fill="#fff" opacity=".12"/>';
+      s += '<rect x="28" y="42" width="144" height="88" rx="16" fill="#fff" opacity=".94"/>';
+      s += '<rect x="44" y="60" width="64" height="12" rx="6" fill="' + c[0] + '" opacity=".85"/>';
+      s += '<rect x="44" y="80" width="112" height="10" rx="5" fill="' + c[1] + '" opacity=".35"/>';
+      s += '<rect x="44" y="98" width="84" height="10" rx="5" fill="' + c[1] + '" opacity=".25"/>';
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(s + '</svg>');
+    }
     s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>';
     s += '<rect width="200" height="200" fill="url(#g)"/>';
     s += '<circle cx="' + (40 + k * 30) + '" cy="50" r="46" fill="#fff" opacity=".1"/>';
     s += '<rect x="34" y="92" width="132" height="44" rx="14" fill="#fff" opacity=".92"/>';
-    s += '<path d="M54 92l16-26h58l18 26z" fill="#fff" opacity=".75"/>';
-    s += '<circle cx="66" cy="140" r="14" fill="#0c1617"/><circle cx="134" cy="140" r="14" fill="#0c1617"/>';
-    s += '<circle cx="66" cy="140" r="6" fill="#d3e7e8"/><circle cx="134" cy="140" r="6" fill="#d3e7e8"/>';
     s += '<text x="100" y="184" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff" opacity=".9">' + p.cat.toUpperCase() + '</text></svg>';
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(s);
   }
@@ -93,7 +254,7 @@
       if (s === 'sold') return b.sold - a.sold;
       if (s === 'low') return a.price - b.price;
       if (s === 'high') return b.price - a.price;
-      return b.order - a.order;
+      return a.order - b.order;
     });
     var total = Math.max(1, Math.ceil(list.length / state.pp));
     if (state.page > total) state.page = total;
@@ -104,14 +265,16 @@
       var el = document.createElement('article');
       el.className = 'product';
       el.innerHTML =
-        '<div class="p-img"><span class="badge">' + p.disc + '%</span><img loading="lazy" alt="" src="' + art(p) + '"></div>' +
+        '<div class="p-img"><span class="badge">' + p.disc + '%</span><div class="p-slider"><img loading="lazy" alt="" src="' + art(p, 0) + '"><img loading="lazy" alt="" src="' + art(p, 1) + '"></div></div>' +
         '<div class="p-body"><h3 class="p-name" style="font-weight:500;margin:0">' + p.name + '</h3>' +
         '<div><span class="p-price">' + rp(p.price) + '</span><span class="p-old">' + rp(p.old) + '</span></div>' +
         '<div class="p-meta"><span class="star">★</span> ' + p.rate.toFixed(1) + ' • ' + (p.sold >= 100 ? Math.floor(p.sold / 10) * 10 + '+' : p.sold) + ' terjual</div>' +
         '<button class="add">+ Keranjang</button></div>';
-      el.querySelector('.add').onclick = function () {
+      el.querySelector('.add').onclick = function (e) {
+        e.stopPropagation();
         cart++; document.getElementById('cartCount').textContent = cart; toast('Ditambahkan ke keranjang');
       };
+      el.onclick = function () { openProductModal(p); };
       grid.appendChild(el);
     });
     empty.classList.toggle('hidden', list.length > 0);
@@ -150,6 +313,74 @@
   window.addEventListener('load', function () {
     setTimeout(function () { var c = document.querySelector('.welcome-curtain'); if (c) c.remove(); }, 2200);
   });
+
+  /* ---------- PRODUCT DETAIL MODAL ---------- */
+  var modal = document.getElementById('productModal');
+  var pmImg = document.getElementById('pmImg');
+  var pmThumbs = document.getElementById('pmThumbs');
+  var pmAdd = document.getElementById('pmAdd');
+  var activeProduct = null;
+
+  var CAT_DESC = {
+    'Karpet Mobil': 'Dirancang presisi mengikuti kontur lantai mobil agar kabin tetap bersih, kedap, dan mudah dibersihkan dari debu maupun cairan.',
+    'Interior': 'Aksesori interior ergonomis dengan material premium untuk menambah kenyamanan, kerapian penyimpanan, dan estetika kabin.',
+    'Eksterior': 'Komponen eksterior dengan finishing rapi dan tahan cuaca untuk mempertegas tampilan sporty sekaligus melindungi bodi kendaraan.',
+    'Pelindung': 'Material pelindung berdaya tahan tinggi untuk menjaga komponen vital mobil dari benturan ringan, panas, dan goresan harian.',
+    'Elektronik': 'Perangkat elektronik otomotif modern yang praktis dipasang (plug & play) untuk menunjang keamanan dan kenyamanan berkendara.'
+  };
+
+  function openProductModal(p) {
+    activeProduct = p;
+    var img0 = art(p, 0);
+    var img1 = art(p, 1);
+    document.getElementById('pmDisc').textContent = p.disc + '%';
+    document.getElementById('pmCat').textContent = p.cat;
+    document.getElementById('pmTitle').textContent = p.name;
+    document.getElementById('pmMeta').innerHTML = '<span class="star">★</span> ' + p.rate.toFixed(1) + ' • ' + (p.sold >= 100 ? Math.floor(p.sold / 10) * 10 + '+' : p.sold) + ' terjual • Stok tersedia';
+    document.getElementById('pmPrice').textContent = rp(p.price);
+    document.getElementById('pmOld').textContent = rp(p.old);
+    document.getElementById('pmDesc').textContent = p.desc || (p.name + ' — ' + (CAT_DESC[p.cat] || 'Produk aksesoris otomotif pilihan dengan kualitas terbaik dan desain presisi.'));
+    document.getElementById('pmSpecs').innerHTML =
+      '<li>Material berkualitas tinggi &amp; presisi OEM fit</li>' +
+      '<li>Pemasangan mudah tanpa modifikasi berlebih</li>' +
+      '<li>Garansi toko resmi &amp; pengiriman aman seluruh Indonesia</li>';
+
+    pmImg.src = img0;
+    pmThumbs.innerHTML = '';
+    var modalSlides = (p.slides && p.slides.length) ? p.slides.map(function (s) { return encodeURI(s); }) : [img0, img1];
+    modalSlides.forEach(function (src, i) {
+      var t = document.createElement('img');
+      t.src = src;
+      t.alt = p.name + ' slide ' + (i + 1);
+      if (i === 0) t.className = 'active';
+      t.onclick = function () {
+        pmImg.src = src;
+        pmThumbs.querySelectorAll('img').forEach(function (el) { el.classList.remove('active'); });
+        t.classList.add('active');
+      };
+      pmThumbs.appendChild(t);
+    });
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('pmClose').onclick = closeProductModal;
+  modal.onclick = function (e) { if (e.target === modal) closeProductModal(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeProductModal(); });
+  pmAdd.onclick = function () {
+    if (!activeProduct) return;
+    cart++;
+    document.getElementById('cartCount').textContent = cart;
+    toast('Ditambahkan ke keranjang');
+  };
 
   /* ---------- SLIDER DAY / NIGHT ---------- */
   (function () {
