@@ -359,25 +359,14 @@
         </div>`;
       }
 
-      // === KARTU UNGGULAN (Tampilan Visual Tumpukan Majalah Besar) ===
+      // === KARTU UNGGULAN (Header Image) ===
       function featuredCardHTML(c) {
         return `<div class="relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] ${c.bg}" aria-hidden="true">
-          <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-white">
+          <img src="assets/headercatalog.webp" alt="${c.title}" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy" decoding="async" />
+          <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-[#2b4a4d]">
             <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em]">${c.category.toUpperCase()} · ${c.year}</span>
             <span class="block font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">${c.title}</span>
           </span>
-          
-          <div class="featured-stage">
-            <!-- Majalah 1 (Kiri) -->
-            <div class="featured-mag f-mag-1"></div>
-            <!-- Majalah 2 (Kanan) -->
-            <div class="featured-mag f-mag-2"></div>
-            <!-- Majalah 3 (Tengah - Depan) -->
-            <div class="featured-mag f-mag-3">
-              <p class="title">${c.title.split(' ')[0]}</p>
-              <p class="meta">${c.category.toUpperCase()} · ${c.year}</p>
-            </div>
-          </div>
         </div>`;
       }
 

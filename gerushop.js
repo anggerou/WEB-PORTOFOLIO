@@ -57,11 +57,11 @@
       sold: 240,
       desc: 'Cup holder mobil adjustable yang dapat menampung botol minum berukuran besar, tumbler, hingga mug dengan mekanisme pengunci stabil agar tidak tumpah saat berkendara.',
       slides: [
-        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 1.png',
-        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 2.png',
-        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 3.png',
-        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 4.png',
-        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 5.png'
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 1.webp',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 2.webp',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 3.webp',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 4.webp',
+        'assets/marketplace/CAR BIG CUP HOLDER ADJUSTABLE/SLIDE 5.webp'
       ]
     },
     {
@@ -73,11 +73,11 @@
       sold: 180,
       desc: 'Organizer konsol tengah mobil dengan sekat rapi untuk menyimpan smartphone, kartu tol, kunci, dan barang kecil lainnya agar kabin selalu tertata.',
       slides: [
-        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 1.png',
-        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 2.png',
-        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 3.png',
-        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 4.png',
-        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 5.png'
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 1.webp',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 2.webp',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 3.webp',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 4.webp',
+        'assets/marketplace/CAR CONSOLE STORAGE/SLIDE 5.webp'
       ]
     },
     {
@@ -89,11 +89,11 @@
       sold: 410,
       desc: 'Klip penjepit kacamata dan kartu (e-toll/parkir) yang dipasang di sun visor mobil. Praktis dijangkau dengan satu tangan tanpa menghalangi pandangan.',
       slides: [
-        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 1.png',
-        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 2.png',
-        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 3.png',
-        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 4.png',
-        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 5.png'
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 1.webp',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 2.webp',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 3.webp',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 4.webp',
+        'assets/marketplace/CAR EYEGLASSES CARD HOLDER/SLIDE 5.webp'
       ]
     },
     {
@@ -105,13 +105,13 @@
       sold: 320,
       desc: 'Penutup celah antara jok dan konsol tengah yang dilengkapi slot penyimpanan multifungsi serta lubang kabel charger, mencegah barang jatuh ke kolong jok.',
       slides: [
-        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 1.png',
-        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 2.png',
-        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 3.png',
-        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 4.png',
-        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 5.png',
-        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 6.png',
-        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 7.png'
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 1.webp',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 2.webp',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 3.webp',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 4.webp',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 5.webp',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 6.webp',
+        'assets/marketplace/CAR SEAT GAP FILLER MULTIFUNCTION/SLIDE 7.webp'
       ]
     },
     {
@@ -123,12 +123,12 @@
       sold: 145,
       desc: 'Sandaran tangan konsol tengah berlapis kulit sintetis empuk dengan ruang penyimpanan tambahan di dalamnya, memberikan kenyamanan ekstra saat perjalanan jauh.',
       slides: [
-        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (1).png',
-        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (2).png',
-        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (3).png',
-        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (4).png',
-        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (5).png',
-        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (6).png'
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (1).webp',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (2).webp',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (3).webp',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (4).webp',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (5).webp',
+        'assets/marketplace/CENTER CONSOLE ARMREST/SLIDE (6).webp'
       ]
     },
     {
@@ -140,13 +140,13 @@
       sold: 78,
       desc: 'Kotak penyimpanan bagasi belakang yang kokoh dan dapat dilipat, menjaga barang belanjaan, perlengkapan darurat, dan peralatan mobil tetap rapi di bagasi.',
       slides: [
-        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 1.png',
-        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 2.png',
-        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 3.png',
-        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 4.png',
-        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 5.png',
-        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 6.png',
-        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 7.png'
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 1.webp',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 2.webp',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 3.webp',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 4.webp',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 5.webp',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 6.webp',
+        'assets/marketplace/CHERY Q - REAR TRUNK ORGANIZER/SLIDE 7.webp'
       ]
     },
     {
@@ -158,15 +158,61 @@
       sold: 510,
       desc: 'Phone holder dashboard/kaca dengan suction cup daya rekat kuat dan lengan fleksibel 360 derajat, mengunci smartphone otomatis dengan stabil di jalan bergelombang.',
       slides: [
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 1.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 2.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 3.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 4.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 5.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 6.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 7.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 8.png',
-        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 9.png'
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 1.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 2.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 3.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 4.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 5.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 6.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 7.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 8.webp',
+        'assets/marketplace/MEMORIZE SUCTION CUP PHONE HOLDER/SLIDE 9.webp'
+      ]
+    },
+    {
+      name: 'Otoproject - Chery Q Rear Door Sill (RDS)',
+      cat: 'Pelindung',
+      price: 345000,
+      old: 690000,
+      rate: 5.0,
+      sold: 64,
+      desc: 'Pelindung ambang pintu belakang (Rear Door Sill) khusus Chery Q yang melindungi area pijakan pintu dari goresan sepatu dan benturan barang keluar-masuk kabin.',
+      slides: [
+        'assets/marketplace/CHERY Q - RDS/SLIDE 1.webp',
+        'assets/marketplace/CHERY Q - RDS/SLIDE 2.webp',
+        'assets/marketplace/CHERY Q - RDS/SLIDE 3.webp',
+        'assets/marketplace/CHERY Q - RDS/SLIDE 4.webp'
+      ]
+    },
+    {
+      name: 'Otoproject - Hilux Fog Lamp LED',
+      cat: 'Eksterior',
+      price: 1250000,
+      old: 2450000,
+      rate: 4.9,
+      sold: 92,
+      desc: 'Lampu kabut (Fog Lamp) LED presisi untuk Toyota Hilux dengan pencahayaan terang dan fokus, membantu visibilitas berkendara saat hujan deras maupun kabut tebal.',
+      slides: [
+        'assets/marketplace/HILUX - FOG LAMP/SLIDE 1.webp',
+        'assets/marketplace/HILUX - FOG LAMP/SLIDE 2.webp',
+        'assets/marketplace/HILUX - FOG LAMP/SLIDE 3.webp'
+      ]
+    },
+    {
+      name: 'Otoproject - iCar V23 Retractable Mirror',
+      cat: 'Eksterior',
+      price: 1850000,
+      old: 3600000,
+      rate: 5.0,
+      sold: 38,
+      desc: 'Spion lipat otomatis (Retractable Mirror) khusus iCar V23 dengan motor halus dan presisi OEM fit, memudahkan saat parkir di ruang sempit.',
+      slides: [
+        'assets/marketplace/ICAR V23 - RETRACTABLE MIRROR/SLIDE 7.webp',
+        'assets/marketplace/ICAR V23 - RETRACTABLE MIRROR/SLIDE 8.webp',
+        'assets/marketplace/ICAR V23 - RETRACTABLE MIRROR/SLIDE 9.webp',
+        'assets/marketplace/ICAR V23 - RETRACTABLE MIRROR/SLIDE 10.webp',
+        'assets/marketplace/ICAR V23 - RETRACTABLE MIRROR/SLIDE 11.webp',
+        'assets/marketplace/ICAR V23 - RETRACTABLE MIRROR/SLIDE 12.webp'
       ]
     }
   ];

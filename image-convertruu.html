@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Convertru</title>
+
+  <!-- Google Fonts: Bricolage Grotesque & Instrument Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
+              500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
+            },
+            stormy_teal: {
+              DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
+              500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
+            },
+            alabaster_grey: {
+              DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
+              500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
+            },
+            yale_blue: {
+              DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
+              500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
+            },
+            cream: '#f7f7f7',
+            lime: '#a7ced1',
+            forest: '#284b63',
+            ink: '#353535',
+            muted: '#5e5e5e',
+            lilac: '#7bb6b9',
+            mint: '#a7ced1',
+            lavender: '#d3e7e8',
+            line: '#e8e8e8',
+            teal: '#3c6e71',
+            darkbg: '#0c1617',
+            darktext: '#d3e7e8',
+            darkmuted: '#7bb6b9',
+            darkcard: '#101e27',
+            'theme-knob-light': '#284b63',
+            'theme-tick-active-light': '#284b63',
+            'theme-icon-light': '#f7f7f7',
+            'theme-knob-dark': '#7bb6b9',
+            'theme-tick-active-dark': '#7bb6b9',
+            'theme-icon-dark': '#0c1617',
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 30px 60px -20px rgba(40,75,99,.18)',
+            darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Library Eksternal: heic2any & JSZip -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    body {
+      background-color: #f7f7f7;
+      color: #0b0b0b;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    html.dark body {
+      background-color: #0b0b0b;
+      color: #f7f7f7;
+    }
+
+    a, button, input, select, .nav-item, .theme-knob, .tick {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ============================================================
+       SUBTLE TOP ATMOSPHERIC GLOW
+       ============================================================ */
+    .top-atmosphere {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-atmosphere-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, #d3e7e8 0%, #e8f0ec 38%, #f7f7f7 100%);
+      opacity: 0.72;
+      transition: background 0.5s ease, opacity 0.5s ease;
+    }
+
+    html.dark .top-atmosphere-bg {
+      background: linear-gradient(180deg, #0c1617 0%, #101e27 45%, #0b0b0b 100%);
+      opacity: 0.95;
+    }
+
+    /* ============================================================
+       FLOATING GLASSMORPHIC NAVBAR (SAMA PERSIS DENGAN PORTOFOLIO)
+       ============================================================ */
+    @keyframes navIn {
+      from {
+        opacity: 0;
+        transform: translate3d(-50%, -24px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .floating-nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #e8e8e8;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
+      white-space: nowrap;
+      animation: navIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav {
+        gap: 4px;
+        padding: 6px 8px;
+        font-size: 15px;
+      }
+    }
+
+    html.dark .floating-nav {
+      color: #f7f7f7;
+      background: rgba(11, 11, 11, 0.65);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+    }
+
+    .floating-nav .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item {
+        gap: 8px;
+        padding: 7px 18px;
+      }
+    }
+
+    .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: #3c6e71;
+    }
+
+    html.dark .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #7bb6b9;
+    }
+
+    .floating-nav .nav-item.active {
+      background: #ffffff;
+      color: #0b0b0b;
+      box-shadow: 0 2px 8px rgba(40, 75, 99, 0.06);
+    }
+
+    html.dark .floating-nav .nav-item.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #f7f7f7;
+    }
+
+    .floating-nav .nav-item .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.5);
+      margin-left: 1px;
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item .badge {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+        margin-left: 2px;
+      }
+    }
+
+    html.dark .floating-nav .nav-item .badge {
+      border-color: rgba(232, 232, 232, 0.2);
+      color: #f7f7f7;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .floating-nav.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 8px 32px rgba(40, 75, 99, 0.08);
+      padding: 6px 8px;
+      top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav.scrolled {
+        padding: 8px 10px;
+      }
+    }
+
+    html.dark .floating-nav.scrolled {
+      background: rgba(11, 11, 11, 0.95);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .floating-nav.scrolled .nav-item {
+      padding: 7px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav.scrolled .nav-item {
+        padding: 9px 24px;
+      }
+    }
+
+    .floating-nav.scrolled .nav-item.active {
+      background: #f7f7f7;
+      color: #353535;
+    }
+
+    html.dark .floating-nav.scrolled .nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #a7ced1;
+    }
+
+    /* ============================================================
+       CUSTOM RANGE SLIDER & CHECKERBOARD PREVIEW
+       ============================================================ */
+    input[type="range"].brand-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e8e8e8;
+      outline: none;
+      transition: background 0.3s ease;
+    }
+
+    html.dark input[type="range"].brand-slider {
+      background: #182c2d;
+    }
+
+    input[type="range"].brand-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #284b63;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(40, 75, 99, 0.35);
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+
+    html.dark input[type="range"].brand-slider::-webkit-slider-thumb {
+      background: #7bb6b9;
+      border-color: #0c1617;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    input[type="range"].brand-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].brand-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #284b63;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(40, 75, 99, 0.35);
+    }
+
+    html.dark input[type="range"].brand-slider::-moz-range-thumb {
+      background: #7bb6b9;
+      border-color: #0c1617;
+    }
+
+    .checkerboard {
+      background-image:
+        linear-gradient(45deg, #e8e8e8 25%, transparent 25%),
+        linear-gradient(-45deg, #e8e8e8 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e8e8e8 75%),
+        linear-gradient(-45deg, transparent 75%, #e8e8e8 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+
+    html.dark .checkerboard {
+      background-image:
+        linear-gradient(45deg, #182c2d 25%, transparent 25%),
+        linear-gradient(-45deg, #182c2d 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #182c2d 75%),
+        linear-gradient(-45deg, transparent 75%, #182c2d 75%);
+    }
+
+    /* ============================================================
+       THEME RULER SWITCHER (FOOTER — SAMA PERSIS DENGAN PORTOFOLIO)
+       ============================================================ */
+    .tick {
+      width: 2px;
+      border-radius: 2px;
+      position: absolute;
+      bottom: 0;
+      transform-origin: bottom center;
+      transform: translateX(-50%) scaleY(1);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
+      will-change: transform;
+    }
+
+    .theme-knob {
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.15);
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin-left: -25px;
+      will-change: transform;
+      touch-action: none;
+      transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
+    }
+
+    html.dark .theme-knob {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dragging {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grabbing !important;
+    }
+
+    body.dragging .theme-knob {
+      transition: background-color 0.3s ease !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .floating-nav {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Floating Glassmorphic Navbar (sama seperti index.html) -->
+  <nav class="floating-nav" id="floatingNav" aria-label="Navigasi utama">
+    <a href="index.html" class="nav-item active">Work <span class="badge hidden sm:inline-flex">/</span></a>
+    <a href="about.html" class="nav-item">About</a>
+    <a href="#" class="nav-item">Play</a>
+    <a href="#" class="nav-item">Notes</a>
+    <a href="#" class="nav-item">Contact</a>
+  </nav>
+
+  <!-- Minimalist Header dengan Subtle Atmospheric Glow -->
+  <header id="unggah" class="top-atmosphere pt-28 sm:pt-36 pb-8 sm:pb-12 scroll-mt-24">
+    <div class="top-atmosphere-bg" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto max-w-[1050px] px-5 sm:px-8 text-center">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-teal dark:text-lilac mb-3 transition-colors duration-500">
+        100% LOKAL DI BROWSER · TANPA UNGGAH SERVER
+      </p>
+      <h1 class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.04em] leading-[1.02] text-[44px] sm:text-[72px] lg:text-[88px] transition-colors duration-500">
+        Image Converter.
+      </h1>
+      <p class="mx-auto mt-4 sm:mt-6 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">
+        Ubah format PNG, JPEG, WebP, HEIC/HEIF, SVG, hingga BMP dalam sekali tarik. Cepat, privat, dan menjaga ketajaman visual.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-grow mx-auto w-full max-w-[1050px] px-5 sm:px-8 space-y-6 sm:space-y-8">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-full max-w-md px-4 pointer-events-none"></div>
+
+    <!-- 1. Area Drag & Drop / Upload -->
+    <section aria-label="Area unggah gambar">
+      <div
+        id="dropZone"
+        role="button"
+        tabindex="0"
+        aria-label="Pilih atau seret gambar ke sini"
+        class="group relative rounded-[28px] sm:rounded-[36px] border-2 border-dashed border-line dark:border-white/15 hover:border-forest dark:hover:border-lilac bg-white/85 dark:bg-[#151515]/90 p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 shadow-sm hover:shadow-card dark:hover:shadow-darkcard"
+      >
+        <input type="file" id="fileInput" multiple accept="image/*,.heic,.heif" class="hidden" />
+
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+          </svg>
+        </div>
+
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-ink dark:text-cream tracking-tight">
+          Seret &amp; lepas gambar di sini, atau <span class="text-forest dark:text-lilac underline decoration-2 underline-offset-4">pilih file</span>
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-muted dark:text-darkmuted max-w-lg mx-auto">
+          Mendukung konversi batch untuk <strong>PNG, JPEG, WebP, HEIC/HEIF, SVG, BMP, dan GIF</strong>. Anda juga bisa menempel gambar langsung dengan <kbd class="px-1.5 py-0.5 text-xs rounded-md bg-alabaster_grey-900 dark:bg-white/10 border border-line dark:border-white/15 font-sans">Ctrl + V</kbd>.
+        </p>
+
+        <!-- Format Badges -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">PNG → WebP</span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">PNG → JPEG</span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">HEIC → PNG / JPG</span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">WebP → PNG</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Kartu Pengaturan Konversi -->
+    <section
+      id="pengaturan"
+      aria-labelledby="settingsHeading"
+      class="scroll-mt-24 rounded-[28px] sm:rounded-[36px] bg-white dark:bg-[#151515] border border-line dark:border-white/15 p-6 sm:p-8 shadow-sm transition-colors duration-500"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-line dark:border-white/10">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-teal dark:text-lilac">KONFIGURASI OUTPUT</p>
+          <h3 id="settingsHeading" class="font-display font-bold text-xl sm:text-2xl text-forest dark:text-lime mt-0.5">
+            Pengaturan Konversi
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="resetSettingsBtn"
+          class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-darkmuted hover:text-forest dark:hover:text-lime bg-alabaster_grey-900 dark:bg-white/5 border border-line dark:border-white/10 transition-colors"
+        >
+          Reset Bawaan
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Format Tujuan (Segmented Pills) -->
+        <div>
+          <span class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">Format Tujuan</span>
+          <div id="formatPills" role="group" aria-label="Pilih format tujuan" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-alabaster_grey-900 dark:bg-[#0c1617] border border-line dark:border-white/10">
+            <button
+              type="button"
+              data-format="image/webp"
+              aria-pressed="true"
+              class="fmt-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm"
+            >
+              WebP
+            </button>
+            <button
+              type="button"
+              data-format="image/jpeg"
+              aria-pressed="false"
+              class="fmt-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream"
+            >
+              JPEG
+            </button>
+            <button
+              type="button"
+              data-format="image/png"
+              aria-pressed="false"
+              class="fmt-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream"
+            >
+              PNG
+            </button>
+          </div>
+          <p id="formatDesc" class="text-xs text-muted dark:text-darkmuted mt-2">
+            Ukuran file sangat ringan dengan kualitas tajam &amp; mendukung transparansi.
+          </p>
+        </div>
+
+        <!-- Kualitas Kompresi -->
+        <div id="qualityContainer" class="transition-opacity duration-300">
+          <div class="flex items-center justify-between mb-2.5">
+            <label for="qualitySlider" class="text-sm font-semibold text-ink dark:text-cream">
+              Kualitas Kompresi
+            </label>
+            <span id="qualityValue" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">
+              88%
+            </span>
+          </div>
+          <div class="pt-2 pb-1">
+            <input type="range" id="qualitySlider" min="1" max="100" value="88" class="brand-slider" />
+          </div>
+          <p id="qualityHint" class="text-xs text-muted dark:text-darkmuted mt-2">
+            Direkomendasikan 80%–90% untuk keseimbangan ukuran dan detail gambar.
+          </p>
+        </div>
+
+        <!-- Warna Latar Belakang Transparansi (Aktif untuk JPEG) -->
+        <div id="bgColorContainer" class="opacity-45 pointer-events-none transition-opacity duration-300">
+          <span class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">
+            Latar Belakang Area Transparan
+          </span>
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              data-bg="#ffffff"
+              class="bg-preset-btn flex-1 py-2.5 px-3 rounded-xl border-2 border-forest dark:border-lilac bg-white text-ink text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-all"
+            >
+              <span class="w-3.5 h-3.5 rounded-full border border-alabaster_grey bg-white"></span>
+              Putih
+            </button>
+            <button
+              type="button"
+              data-bg="#0b0b0b"
+              class="bg-preset-btn flex-1 py-2.5 px-3 rounded-xl border border-line dark:border-white/15 bg-[#0b0b0b] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all"
+            >
+              <span class="w-3.5 h-3.5 rounded-full border border-white/30 bg-[#0b0b0b]"></span>
+              Hitam
+            </button>
+            <label class="relative w-11 h-10 rounded-xl overflow-hidden border border-line dark:border-white/20 shrink-0 cursor-pointer" title="Pilih warna latar kustom">
+              <input type="color" id="customBgColor" value="#ffffff" class="absolute -inset-2 w-16 h-16 cursor-pointer" />
+            </label>
+          </div>
+          <p class="text-xs text-muted dark:text-darkmuted mt-2">
+            Otomatis mengisi area transparan (PNG/WebP/SVG) saat diekspor ke JPEG.
+          </p>
+        </div>
+
+        <!-- Ubah Dimensi Maksimal (Resize Opsional) -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <label for="enableResize" class="text-sm font-semibold text-ink dark:text-cream cursor-pointer select-none">
+              Ubah Dimensi Maksimal (Resize)
+            </label>
+            <input
+              type="checkbox"
+              id="enableResize"
+              class="w-4 h-4 rounded border-line text-forest focus:ring-forest dark:accent-lilac cursor-pointer"
+            />
+          </div>
+          <div id="resizeInputs" class="grid grid-cols-2 gap-2.5 opacity-45 pointer-events-none transition-opacity duration-300">
+            <input
+              type="number"
+              id="resizeWidth"
+              placeholder="Lebar maks (px)"
+              min="1"
+              max="12000"
+              class="w-full rounded-xl border border-line dark:border-white/15 bg-alabaster_grey-900 dark:bg-[#0c1617] px-3.5 py-2.5 text-sm text-ink dark:text-cream placeholder:text-muted/70 focus:outline-none focus:border-forest dark:focus:border-lilac transition-colors"
+            />
+            <input
+              type="number"
+              id="resizeHeight"
+              placeholder="Tinggi maks (px)"
+              min="1"
+              max="12000"
+              class="w-full rounded-xl border border-line dark:border-white/15 bg-alabaster_grey-900 dark:bg-[#0c1617] px-3.5 py-2.5 text-sm text-ink dark:text-cream placeholder:text-muted/70 focus:outline-none focus:border-forest dark:focus:border-lilac transition-colors"
+            />
+          </div>
+          <p class="text-xs text-muted dark:text-darkmuted mt-2">
+            Isi salah satu atau keduanya; rasio aspek gambar tetap terjaga otomatis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Antrean & Daftar Hasil Konversi -->
+    <section id="antrean" aria-labelledby="queueHeading" class="hidden scroll-mt-24 space-y-4">
+      <!-- Toolbar Aksi Massal -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[24px] sm:rounded-[28px] bg-white dark:bg-[#151515] border border-line dark:border-white/15 p-4 sm:px-6 sm:py-4 shadow-sm">
+        <div class="flex items-center gap-3">
+          <h3 id="queueHeading" class="font-display font-bold text-lg text-ink dark:text-cream">Antrean File</h3>
+          <span id="fileCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">
+            0 File
+          </span>
+          <button
+            type="button"
+            id="clearAllBtn"
+            class="text-xs sm:text-sm font-medium text-muted hover:text-rose-600 dark:text-darkmuted dark:hover:text-rose-400 px-2.5 py-1 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+          >
+            Hapus Semua
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            id="convertAllBtn"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-forest hover:bg-yale_blue-600 dark:bg-lilac dark:hover:bg-mint text-cream dark:text-darkbg font-semibold text-sm transition-all shadow-sm active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Konversi Semua</span>
+          </button>
+
+          <button
+            type="button"
+            id="downloadZipBtn"
+            disabled
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-teal hover:bg-stormy_teal-600 dark:bg-stormy_teal-600 dark:hover:bg-stormy_teal-700 disabled:bg-alabaster_grey-700 dark:disabled:bg-white/10 disabled:text-muted dark:disabled:text-white/30 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all shadow-sm active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Unduh Semua (.ZIP)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- List Kartu File -->
+      <div id="fileListContainer" class="grid grid-cols-1 gap-3"></div>
+    </section>
+
+    <!-- 4. Ringkasan Singkat Privasi & Kemampuan -->
+    <section id="tentang" class="scroll-mt-24 pt-6 sm:pt-10">
+      <div class="rounded-[28px] sm:rounded-[36px] bg-alabaster_grey-900 dark:bg-darkcard border border-line dark:border-white/10 p-6 sm:p-10 transition-colors duration-500">
+        <div class="grid sm:grid-cols-3 gap-6 sm:gap-8">
+          <div>
+            <p class="font-display font-bold text-xl text-stormy_teal-600 dark:text-lilac mb-2">01</p>
+            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Privasi Terjaga</h4>
+            <p class="text-sm text-muted dark:text-darkmuted leading-relaxed">
+              Seluruh proses decoding dan rendering dilakukan langsung oleh browser Anda. File tidak pernah dikirim ke server mana pun.
+            </p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl text-stormy_teal-600 dark:text-lilac mb-2">02</p>
+            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Dukungan HEIC &amp; Batch</h4>
+            <p class="text-sm text-muted dark:text-darkmuted leading-relaxed">
+              Konversi foto HEIC/HEIF dari perangkat Apple maupun puluhan aset PNG/SVG sekaligus, lalu unduh praktis dalam satu arsip ZIP.
+            </p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl text-stormy_teal-600 dark:text-lilac mb-2">03</p>
+            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Kendali Visual Presisi</h4>
+            <p class="text-sm text-muted dark:text-darkmuted leading-relaxed">
+              Atur tingkat kompresi WebP/JPEG, ganti warna latar transparansi, serta sesuaikan dimensi piksel tanpa merusak proporsi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer dengan Interactive 24-Tick Day/Night Ruler Slider -->
+  <footer class="mx-auto w-full max-w-[1050px] px-6 pt-20 sm:pt-28 pb-16 text-base sm:text-lg font-medium text-muted dark:text-darkmuted transition-colors duration-500">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between mb-12">
+      <p>© 2026 Angger • <span class="text-forest dark:text-lime font-semibold">Image Converter</span></p>
+      <p class="text-xs sm:text-sm text-muted dark:text-darkmuted">
+        Geser penggaris waktu di bawah untuk beralih tema Siang / Malam
+      </p>
+    </div>
+
+    <!-- 24-Hour Interactive Ruler Theme Switcher -->
+    <div class="relative w-full max-w-[1050px] mx-auto h-[100px]" id="ruler-container">
+      <div
+        id="knob"
+        role="slider"
+        aria-label="Pengatur tema siang dan malam"
+        aria-valuemin="0"
+        aria-valuemax="23"
+        aria-valuenow="12"
+        tabindex="0"
+        class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob"
+        style="transform: translate3d(0px, 0, 0);"
+      >
+        <!-- Sun Icon (Light Mode) -->
+        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+
+        <!-- Moon Icon (Dark Mode) -->
+        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </div>
+
+      <div id="ticks-track" class="absolute inset-0 pointer-events-none" style="top: 60px;"></div>
+    </div>
+  </footer>
+
+  <!-- Script Aplikasi & Interaksi Tema -->
+  <script>
+    /* ============================================================
+       1) FLOATING NAVBAR SCROLL & ACTIVE PILL STATE
+       ============================================================ */
+    (function () {
+      const nav = document.getElementById('floatingNav');
+      const navItems = nav.querySelectorAll('.nav-item');
+      let ticking = false;
+
+      function updateScrollUI() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        if (scrollY > 20) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          requestAnimationFrame(updateScrollUI);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      navItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          navItems.forEach((n) => n.classList.remove('active'));
+          item.classList.add('active');
+        });
+      });
+
+      updateScrollUI();
+    })();
+
+    /* ============================================================
+       2) 24-TICK DAY / NIGHT RULER SLIDER (IDENTIK DENGAN PORTOFOLIO)
+       ============================================================ */
+    (function () {
+      const container = document.getElementById('ruler-container');
+      const track = document.getElementById('ticks-track');
+      const knob = document.getElementById('knob');
+      const html = document.documentElement;
+
+      const numTicks = 24;
+      const ticks = [];
+      let step = 0;
+      let minX = 0;
+      let maxX = 0;
+      const padding = 40;
+
+      let currentX = 0;
+      let isDragging = false;
+      let rafId = null;
+      let autoUpdateInterval = null;
+      let isManualMode = false;
+      let lastThemeState = null;
+
+      function isNightIndex(index) {
+        return index < 6 || index >= 18;
+      }
+
+      function updateLayout() {
+        const containerWidth = container.offsetWidth;
+        step = (containerWidth - (padding * 2)) / (numTicks - 1);
+        minX = padding;
+        maxX = containerWidth - padding;
+
+        ticks.forEach((tick, i) => {
+          const x = minX + (i * step);
+          tick.style.left = `${x}px`;
+        });
+
+        applyKnobPosition(currentX, false);
+      }
+
+      for (let i = 0; i < numTicks; i++) {
+        const tick = document.createElement('div');
+        tick.className = 'tick bg-theme-tick-active-light dark:bg-theme-tick-active-dark';
+        tick.style.opacity = isNightIndex(i) ? '0.5' : '1';
+        tick.style.height = '20px';
+        tick.dataset.baseHeight = 20;
+        track.appendChild(tick);
+        ticks.push(tick);
+      }
+
+      function applyKnobPosition(x, animate = true) {
+        currentX = Math.max(minX, Math.min(x, maxX));
+        knob.style.transition = animate ? 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)' : 'none';
+        knob.style.transform = `translate3d(${currentX}px, 0, 0)`;
+
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        ticks.forEach((tick, i) => {
+          tick.style.transform = `translateX(-50%) scaleY(${i === nearestIndex ? 2 : 1})`;
+        });
+
+        const isNight = isNightIndex(nearestIndex);
+        if (isNight !== lastThemeState) {
+          setTheme(isNight);
+          lastThemeState = isNight;
+        }
+        knob.setAttribute('aria-valuenow', nearestIndex);
+      }
+
+      function setTheme(isDark) {
+        if (isDark) html.classList.add('dark');
+        else html.classList.remove('dark');
+      }
+
+      function getWIBHour() {
+        try {
+          const formatter = new Intl.DateTimeFormat('en-GB', {
+            hour: 'numeric',
+            hour12: false,
+            timeZone: 'Asia/Jakarta',
+          });
+          const hour = parseInt(formatter.format(new Date()), 10);
+          return isNaN(hour) ? 12 : (hour === 24 ? 0 : hour);
+        } catch (e) {
+          return new Date().getHours();
+        }
+      }
+
+      function syncToWIB() {
+        if (isManualMode) return;
+        const hour = getWIBHour();
+        const targetIndex = Math.max(0, Math.min(hour, numTicks - 1));
+        applyKnobPosition(minX + (targetIndex * step), true);
+      }
+
+      function startAutoUpdate() {
+        if (autoUpdateInterval) clearInterval(autoUpdateInterval);
+        autoUpdateInterval = setInterval(syncToWIB, 60000);
+      }
+
+      function stopAutoUpdate() {
+        if (autoUpdateInterval) {
+          clearInterval(autoUpdateInterval);
+          autoUpdateInterval = null;
+        }
+        isManualMode = true;
+      }
+
+      setTimeout(() => {
+        updateLayout();
+        const hour = getWIBHour();
+        const initialIndex = Math.max(0, Math.min(hour, numTicks - 1));
+        applyKnobPosition(minX + (initialIndex * step), false);
+        startAutoUpdate();
+        setTimeout(() => {
+          knob.style.transition = 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)';
+        }, 50);
+      }, 10);
+
+      window.addEventListener('resize', () => {
+        const currentIndex = Math.round((currentX - minX) / step) || 0;
+        updateLayout();
+        applyKnobPosition(minX + (currentIndex * step), false);
+      });
+
+      function onPointerDown(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        stopAutoUpdate();
+        isDragging = true;
+        document.body.classList.add('dragging');
+        knob.setPointerCapture(e.pointerId);
+        const trackRect = track.getBoundingClientRect();
+        applyKnobPosition(Math.max(minX, Math.min(e.clientX - trackRect.left, maxX)), false);
+      }
+
+      function onPointerMove(e) {
+        if (!isDragging) return;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const trackRect = track.getBoundingClientRect();
+          applyKnobPosition(Math.max(minX, Math.min(e.clientX - trackRect.left, maxX)), false);
+        });
+      }
+
+      function onPointerUp(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        document.body.classList.remove('dragging');
+        if (knob.hasPointerCapture(e.pointerId)) knob.releasePointerCapture(e.pointerId);
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        const targetX = minX + (nearestIndex * step);
+        void knob.offsetWidth;
+        applyKnobPosition(targetX, true);
+        currentX = targetX;
+      }
+
+      function onKeyDown(e) {
+        let nearestIndex = Math.round((currentX - minX) / step);
+        let moved = false;
+        if (e.key === 'ArrowLeft') { nearestIndex = Math.max(0, nearestIndex - 1); moved = true; }
+        else if (e.key === 'ArrowRight') { nearestIndex = Math.min(numTicks - 1, nearestIndex + 1); moved = true; }
+        else if (e.key === 'Home') { nearestIndex = 0; moved = true; }
+        else if (e.key === 'End') { nearestIndex = numTicks - 1; moved = true; }
+
+        if (moved) {
+          e.preventDefault();
+          stopAutoUpdate();
+          applyKnobPosition(minX + (nearestIndex * step), true);
+        }
+      }
+
+      function onMouseMoveTrack(e) {
+        if (isDragging) return;
+        const rect = track.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const knobIndex = Math.round((currentX - minX) / step);
+        const sigma = step * 1.5;
+        const maxScaleAdd = 24 / 20;
+        const cutoff = sigma * 3.2;
+
+        ticks.forEach((tick, i) => {
+          if (i === knobIndex) return;
+          const distance = Math.abs(mouseX - (minX + i * step));
+          if (distance > cutoff) {
+            if (tick.dataset.hovered === '1') {
+              tick.style.transform = 'translateX(-50%) scaleY(1)';
+              tick.dataset.hovered = '0';
+            }
+            return;
+          }
+          const effect = Math.exp(-(distance * distance) / (2 * sigma * sigma));
+          tick.style.transform = `translateX(-50%) scaleY(${(1 + maxScaleAdd * effect).toFixed(3)})`;
+          tick.dataset.hovered = '1';
+        });
+      }
+
+      function onMouseLeaveTrack() {
+        if (isDragging) return;
+        const knobIndex = Math.round((currentX - minX) / step);
+        ticks.forEach((tick, i) => {
+          if (i !== knobIndex && tick.dataset.hovered === '1') {
+            tick.style.transform = 'translateX(-50%) scaleY(1)';
+            tick.dataset.hovered = '0';
+          }
+        });
+      }
+
+      knob.addEventListener('pointerdown', onPointerDown);
+      knob.addEventListener('pointermove', onPointerMove);
+      knob.addEventListener('pointerup', onPointerUp);
+      knob.addEventListener('pointercancel', onPointerUp);
+      knob.addEventListener('keydown', onKeyDown);
+      container.addEventListener('mousemove', onMouseMoveTrack);
+      container.addEventListener('mouseleave', onMouseLeaveTrack);
+    })();
+
+    /* ============================================================
+       3) LOGIKA KONVERTER GAMBAR (100% SISI KLIEN)
+       ============================================================ */
+    (function () {
+      const state = {
+        files: [],
+        targetFormat: 'image/webp',
+        quality: 0.88,
+        bgColor: '#ffffff',
+        enableResize: false,
+        resizeWidth: null,
+        resizeHeight: null,
+        isProcessingBatch: false,
+      };
+
+      const els = {
+        dropZone: document.getElementById('dropZone'),
+        fileInput: document.getElementById('fileInput'),
+        formatPills: document.querySelectorAll('.fmt-pill'),
+        formatDesc: document.getElementById('formatDesc'),
+        qualityContainer: document.getElementById('qualityContainer'),
+        qualitySlider: document.getElementById('qualitySlider'),
+        qualityValue: document.getElementById('qualityValue'),
+        qualityHint: document.getElementById('qualityHint'),
+        bgColorContainer: document.getElementById('bgColorContainer'),
+        bgPresetBtns: document.querySelectorAll('.bg-preset-btn'),
+        customBgColor: document.getElementById('customBgColor'),
+        enableResize: document.getElementById('enableResize'),
+        resizeInputs: document.getElementById('resizeInputs'),
+        resizeWidth: document.getElementById('resizeWidth'),
+        resizeHeight: document.getElementById('resizeHeight'),
+        resetSettingsBtn: document.getElementById('resetSettingsBtn'),
+        queueSection: document.getElementById('antrean'),
+        navQueuePill: document.getElementById('navQueuePill'),
+        fileCountBadge: document.getElementById('fileCountBadge'),
+        clearAllBtn: document.getElementById('clearAllBtn'),
+        convertAllBtn: document.getElementById('convertAllBtn'),
+        downloadZipBtn: document.getElementById('downloadZipBtn'),
+        fileListContainer: document.getElementById('fileListContainer'),
+        toastContainer: document.getElementById('toastContainer'),
+      };
+
+      const FORMAT_DESCRIPTIONS = {
+        'image/webp': 'Ukuran file sangat ringan dengan kualitas tajam & mendukung transparansi.',
+        'image/jpeg': 'Kompatibilitas universal untuk semua perangkat, dokumen, dan media sosial.',
+        'image/png': 'Kompresi lossless (tanpa penurunan kualitas) dengan transparansi penuh.',
+      };
+
+      function showToast(message, type = 'info') {
+        const toast = document.createElement('div');
+        const styles = {
+          info: 'bg-forest text-cream dark:bg-lilac dark:text-darkbg',
+          success: 'bg-teal text-white dark:bg-mint dark:text-darkbg',
+          warning: 'bg-amber-600 text-white',
+          error: 'bg-rose-600 text-white',
+        };
+
+        toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-3 opacity-0 ${styles[type] || styles.info}`;
+        toast.innerHTML = `
+          <span>${message}</span>
+          <button type="button" aria-label="Tutup notifikasi" class="opacity-75 hover:opacity-100 ml-1" onclick="this.parentElement.remove()">✕</button>
+        `;
+
+        els.toastContainer.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-3', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-3');
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      }
+
+      function formatBytes(bytes, decimals = 2) {
+        if (bytes === 0) return '0 B';
+        const k = 1024;
+        const dm = decimals < 0 ? 0 : decimals;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+      }
+
+      function getExtensionFromMime(mime) {
+        const map = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
+        return map[mime] || 'webp';
+      }
+
+      function replaceExtension(filename, newExt) {
+        const lastDot = filename.lastIndexOf('.');
+        const base = lastDot !== -1 ? filename.substring(0, lastDot) : filename;
+        return `${base}.${newExt}`;
+      }
+
+      function isHeicFile(file) {
+        const name = file.name.toLowerCase();
+        const type = (file.type || '').toLowerCase();
+        return name.endsWith('.heic') || name.endsWith('.heif') || type === 'image/heic' || type === 'image/heif';
+      }
+
+      function updateSettingsUI() {
+        const fmt = state.targetFormat;
+
+        els.formatPills.forEach((pill) => {
+          const active = pill.dataset.format === fmt;
+          pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            pill.className = 'fmt-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm';
+          } else {
+            pill.className = 'fmt-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream';
+          }
+        });
+
+        els.formatDesc.textContent = FORMAT_DESCRIPTIONS[fmt] || '';
+
+        if (fmt === 'image/png') {
+          els.qualityContainer.classList.add('opacity-45', 'pointer-events-none');
+          els.qualityHint.textContent = 'Format PNG bersifat lossless (kualitas otomatis 100%).';
+        } else {
+          els.qualityContainer.classList.remove('opacity-45', 'pointer-events-none');
+          els.qualityHint.textContent = 'Direkomendasikan 80%–90% untuk keseimbangan ukuran dan detail gambar.';
+        }
+
+        if (fmt === 'image/jpeg') {
+          els.bgColorContainer.classList.remove('opacity-45', 'pointer-events-none');
+        } else {
+          els.bgColorContainer.classList.add('opacity-45', 'pointer-events-none');
+        }
+
+        state.enableResize = els.enableResize.checked;
+        if (state.enableResize) {
+          els.resizeInputs.classList.remove('opacity-45', 'pointer-events-none');
+        } else {
+          els.resizeInputs.classList.add('opacity-45', 'pointer-events-none');
+        }
+      }
+
+      let reconvertTimer = null;
+      function scheduleAutoReconvert() {
+        if (!state.files.some((f) => f.status === 'done')) return;
+        clearTimeout(reconvertTimer);
+        reconvertTimer = setTimeout(() => {
+          state.files.forEach((item) => {
+            if (item.status === 'done') item.status = 'pending';
+          });
+          convertAllFiles(true);
+        }, 280);
+      }
+
+      els.formatPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          if (state.targetFormat === pill.dataset.format) return;
+          state.targetFormat = pill.dataset.format;
+          updateSettingsUI();
+          scheduleAutoReconvert();
+        });
+      });
+
+      els.qualitySlider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.quality = val / 100;
+        els.qualityValue.textContent = `${val}%`;
+        scheduleAutoReconvert();
+      });
+
+      els.bgPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const color = btn.dataset.bg;
+          state.bgColor = color;
+          els.customBgColor.value = color;
+
+          els.bgPresetBtns.forEach((b) => {
+            b.classList.remove('border-2', 'border-forest', 'dark:border-lilac');
+            b.classList.add('border', 'border-line', 'dark:border-white/15');
+          });
+          btn.classList.remove('border', 'border-line', 'dark:border-white/15');
+          btn.classList.add('border-2', 'border-forest', 'dark:border-lilac');
+          scheduleAutoReconvert();
+        });
+      });
+
+      els.customBgColor.addEventListener('input', (e) => {
+        state.bgColor = e.target.value;
+        els.bgPresetBtns.forEach((b) => {
+          b.classList.remove('border-2', 'border-forest', 'dark:border-lilac');
+          b.classList.add('border', 'border-line', 'dark:border-white/15');
+        });
+        scheduleAutoReconvert();
+      });
+
+      els.enableResize.addEventListener('change', () => {
+        updateSettingsUI();
+        scheduleAutoReconvert();
+      });
+
+      els.resizeWidth.addEventListener('input', (e) => {
+        state.resizeWidth = e.target.value ? parseInt(e.target.value, 10) : null;
+        scheduleAutoReconvert();
+      });
+
+      els.resizeHeight.addEventListener('input', (e) => {
+        state.resizeHeight = e.target.value ? parseInt(e.target.value, 10) : null;
+        scheduleAutoReconvert();
+      });
+
+      els.resetSettingsBtn.addEventListener('click', () => {
+        state.targetFormat = 'image/webp';
+        els.qualitySlider.value = 88;
+        state.quality = 0.88;
+        els.qualityValue.textContent = '88%';
+        state.bgColor = '#ffffff';
+        els.customBgColor.value = '#ffffff';
+        els.enableResize.checked = false;
+        els.resizeWidth.value = '';
+        els.resizeHeight.value = '';
+        state.resizeWidth = null;
+        state.resizeHeight = null;
+        updateSettingsUI();
+        scheduleAutoReconvert();
+        showToast('Pengaturan dikembalikan ke bawaan.', 'info');
+      });
+
+      // Upload Events (Click, Keyboard, Drag & Drop, Paste)
+      els.dropZone.addEventListener('click', () => els.fileInput.click());
+      els.dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          els.fileInput.click();
+        }
+      });
+
+      els.dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        els.dropZone.classList.add('border-forest', 'dark:border-lilac', 'bg-lavender/30', 'dark:bg-stormy_teal-100/60');
+      });
+
+      els.dropZone.addEventListener('dragleave', () => {
+        els.dropZone.classList.remove('border-forest', 'dark:border-lilac', 'bg-lavender/30', 'dark:bg-stormy_teal-100/60');
+      });
+
+      els.dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        els.dropZone.classList.remove('border-forest', 'dark:border-lilac', 'bg-lavender/30', 'dark:bg-stormy_teal-100/60');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          handleFilesAdded(e.dataTransfer.files);
+        }
+      });
+
+      window.addEventListener('paste', (e) => {
+        if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length > 0) {
+          handleFilesAdded(e.clipboardData.files);
+        }
+      });
+
+      els.fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          handleFilesAdded(e.target.files);
+          els.fileInput.value = '';
+        }
+      });
+
+      function handleFilesAdded(fileList) {
+        const validFiles = Array.from(fileList).filter((file) => {
+          const isImg = file.type.startsWith('image/');
+          const isHeic = isHeicFile(file);
+          if (!isImg && !isHeic) {
+            showToast(`"${file.name}" dilewati (bukan file gambar).`, 'warning');
+            return false;
+          }
+          return true;
+        });
+
+        if (validFiles.length === 0) return;
+
+        validFiles.forEach((file) => {
+          const heicFlag = isHeicFile(file);
+          const id = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          const previewUrl = heicFlag ? null : URL.createObjectURL(file);
+          const rawExt = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : 'IMG';
+
+          state.files.push({
+            id,
+            file,
+            name: file.name || `gambar-${Date.now()}.png`,
+            originalSize: file.size,
+            originalType: heicFlag ? 'HEIC' : (file.type.split('/')[1]?.toUpperCase() || rawExt),
+            previewUrl,
+            status: 'pending',
+            outputBlob: null,
+            outputUrl: null,
+            outputSize: 0,
+            outputName: '',
+            errorMsg: '',
+            isHeic: heicFlag,
+          });
+        });
+
+        renderFileList();
+        convertAllFiles(true);
+      }
+
+      function loadImageFromBlob(blob) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error('Format gambar tidak dapat dibaca oleh browser.'));
+          };
+          img.src = url;
+        });
+      }
+
+      async function processSingleFile(item) {
+        try {
+          let sourceBlob = item.file;
+
+          if (item.isHeic) {
+            item.status = 'decoding_heic';
+            renderFileList();
+
+            if (typeof heic2any === 'undefined') {
+              throw new Error('Modul HEIC tidak tersedia saat offline. Hubungkan ke internet sekali untuk memuat heic2any.');
+            }
+
+            const decoded = await heic2any({
+              blob: item.file,
+              toType: 'image/png',
+              quality: 1,
+            });
+
+            sourceBlob = Array.isArray(decoded) ? decoded[0] : decoded;
+            if (!item.previewUrl) {
+              item.previewUrl = URL.createObjectURL(sourceBlob);
+            }
+          }
+
+          item.status = 'converting';
+          renderFileList();
+
+          const img = await loadImageFromBlob(sourceBlob);
+          let targetW = img.naturalWidth || img.width || 1024;
+          let targetH = img.naturalHeight || img.height || 1024;
+
+          if (state.enableResize && (state.resizeWidth || state.resizeHeight)) {
+            const aspectRatio = targetW / targetH;
+            if (state.resizeWidth && state.resizeHeight) {
+              const scale = Math.min(state.resizeWidth / targetW, state.resizeHeight / targetH);
+              if (scale < 1) {
+                targetW = Math.max(1, Math.round(targetW * scale));
+                targetH = Math.max(1, Math.round(targetH * scale));
+              }
+            } else if (state.resizeWidth && targetW > state.resizeWidth) {
+              targetW = state.resizeWidth;
+              targetH = Math.max(1, Math.round(state.resizeWidth / aspectRatio));
+            } else if (state.resizeHeight && targetH > state.resizeHeight) {
+              targetH = state.resizeHeight;
+              targetW = Math.max(1, Math.round(state.resizeHeight * aspectRatio));
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+
+          if (state.targetFormat === 'image/jpeg') {
+            ctx.fillStyle = state.bgColor;
+            ctx.fillRect(0, 0, targetW, targetH);
+          } else {
+            ctx.clearRect(0, 0, targetW, targetH);
+          }
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          const qualityArg = state.targetFormat === 'image/png' ? undefined : state.quality;
+          const outputBlob = await new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error('Gagal merender gambar pada Canvas.'));
+            }, state.targetFormat, qualityArg);
+          });
+
+          if (item.outputUrl) {
+            URL.revokeObjectURL(item.outputUrl);
+          }
+
+          const ext = getExtensionFromMime(state.targetFormat);
+          item.outputBlob = outputBlob;
+          item.outputUrl = URL.createObjectURL(outputBlob);
+          item.outputSize = outputBlob.size;
+          item.outputName = replaceExtension(item.name, ext);
+          item.status = 'done';
+          item.errorMsg = '';
+        } catch (err) {
+          console.error('Gagal memproses:', item.name, err);
+          item.status = 'error';
+          item.errorMsg = err.message || 'Gagal mengonversi gambar.';
+        }
+
+        renderFileList();
+      }
+
+      async function convertAllFiles(silent = false) {
+        if (state.isProcessingBatch || state.files.length === 0) return;
+
+        const hasPending = state.files.some((f) => f.status !== 'done');
+        if (!hasPending) {
+          state.files.forEach((f) => { f.status = 'pending'; });
+        }
+
+        state.isProcessingBatch = true;
+        els.convertAllBtn.disabled = true;
+        els.convertAllBtn.innerHTML = `
+          <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <span>Memproses...</span>
+        `;
+
+        let successCount = 0;
+        let errorCount = 0;
+
+        for (const item of state.files) {
+          if (item.status !== 'done') {
+            await processSingleFile(item);
+            if (item.status === 'done') successCount++;
+            else if (item.status === 'error') errorCount++;
+          }
+        }
+
+        state.isProcessingBatch = false;
+        els.convertAllBtn.disabled = false;
+        els.convertAllBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Konversi Semua</span>
+        `;
+
+        if (!silent) {
+          if (successCount > 0 && errorCount === 0) {
+            showToast(`${successCount} gambar berhasil dikonversi.`, 'success');
+          } else if (errorCount > 0) {
+            showToast(`${successCount} berhasil, ${errorCount} gagal diproses.`, 'warning');
+          }
+        }
+      }
+
+      els.convertAllBtn.addEventListener('click', () => convertAllFiles(false));
+
+      els.downloadZipBtn.addEventListener('click', async () => {
+        const completedFiles = state.files.filter((f) => f.status === 'done' && f.outputBlob);
+        if (completedFiles.length === 0) return;
+
+        if (typeof JSZip === 'undefined') {
+          showToast('Modul ZIP tidak tersedia saat offline. Unduh file satu per satu.', 'error');
+          return;
+        }
+
+        const originalHTML = els.downloadZipBtn.innerHTML;
+        els.downloadZipBtn.disabled = true;
+        els.downloadZipBtn.innerHTML = '<span>Menyiapkan ZIP...</span>';
+
+        try {
+          const zip = new JSZip();
+          const usedNames = new Set();
+
+          completedFiles.forEach((item) => {
+            let fileName = item.outputName;
+            let counter = 1;
+            while (usedNames.has(fileName)) {
+              const dotIdx = item.outputName.lastIndexOf('.');
+              const base = item.outputName.substring(0, dotIdx);
+              const ext = item.outputName.substring(dotIdx);
+              fileName = `${base}_${counter}${ext}`;
+              counter++;
+            }
+            usedNames.add(fileName);
+            zip.file(fileName, item.outputBlob);
+          });
+
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          const zipUrl = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = zipUrl;
+          a.download = `angger-converted-${Date.now()}.zip`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(zipUrl), 1000);
+
+          showToast('Arsip ZIP berhasil diunduh.', 'success');
+        } catch (err) {
+          console.error('ZIP Error:', err);
+          showToast('Gagal membuat arsip ZIP.', 'error');
+        } finally {
+          els.downloadZipBtn.disabled = false;
+          els.downloadZipBtn.innerHTML = originalHTML;
+        }
+      });
+
+      window.removeFile = function (id) {
+        const idx = state.files.findIndex((f) => f.id === id);
+        if (idx !== -1) {
+          const item = state.files[idx];
+          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+          state.files.splice(idx, 1);
+          renderFileList();
+        }
+      };
+
+      window.retrySingleFile = function (id) {
+        const item = state.files.find((f) => f.id === id);
+        if (item) processSingleFile(item);
+      };
+
+      els.clearAllBtn.addEventListener('click', () => {
+        state.files.forEach((item) => {
+          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+        });
+        state.files = [];
+        renderFileList();
+      });
+
+      function renderFileList() {
+        const total = state.files.length;
+
+        if (total === 0) {
+          els.queueSection.classList.add('hidden');
+          els.navQueuePill.classList.add('hidden');
+          return;
+        }
+
+        els.queueSection.classList.remove('hidden');
+        els.navQueuePill.classList.remove('hidden');
+        els.navQueuePill.textContent = total;
+        els.fileCountBadge.textContent = `${total} File`;
+
+        const completedCount = state.files.filter((f) => f.status === 'done').length;
+        els.downloadZipBtn.disabled = completedCount === 0;
+
+        els.fileListContainer.innerHTML = state.files.map((item) => {
+          const displayUrl = item.outputUrl || item.previewUrl;
+          const thumbHtml = displayUrl
+            ? `<img src="${displayUrl}" alt="${item.name}" class="w-full h-full object-contain" />`
+            : `<span class="text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">HEIC</span>`;
+
+          let statusHtml = '';
+          let actionHtml = '';
+
+          if (item.status === 'pending') {
+            statusHtml = `<span class="text-xs font-medium text-muted dark:text-darkmuted">Menunggu antrean...</span>`;
+            actionHtml = `
+              <button type="button" onclick="retrySingleFile('${item.id}')" class="px-3.5 py-1.5 rounded-full bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime text-xs font-semibold hover:opacity-90 transition-opacity">
+                Konversi
+              </button>
+            `;
+          } else if (item.status === 'decoding_heic') {
+            statusHtml = `<span class="text-xs font-medium text-teal dark:text-lilac">Mendekode HEIC...</span>`;
+          } else if (item.status === 'converting') {
+            statusHtml = `<span class="text-xs font-medium text-forest dark:text-lime">Mengonversi...</span>`;
+          } else if (item.status === 'done') {
+            const diff = item.originalSize - item.outputSize;
+            const percent = item.originalSize > 0 ? Math.round((Math.abs(diff) / item.originalSize) * 100) : 0;
+            const isSmaller = diff >= 0;
+
+            const badgeClass = isSmaller
+              ? 'bg-lavender text-forest dark:bg-stormy_teal-200 dark:text-lime'
+              : 'bg-alabaster_grey-800 text-muted dark:bg-white/10 dark:text-darkmuted';
+            const badgeText = isSmaller ? `Hemat ${percent}%` : `+${percent}%`;
+
+            statusHtml = `
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-muted dark:text-darkmuted">${formatBytes(item.originalSize)}</span>
+                <span class="text-muted/60">→</span>
+                <span class="font-semibold text-ink dark:text-cream">${formatBytes(item.outputSize)}</span>
+                <span class="px-2 py-0.5 rounded-full font-semibold ${badgeClass}">${badgeText}</span>
+              </div>
+            `;
+
+            actionHtml = `
+              <a href="${item.outputUrl}" download="${item.outputName}" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-forest hover:bg-yale_blue-600 dark:bg-lilac dark:hover:bg-mint text-cream dark:text-darkbg text-xs font-semibold transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Unduh</span>
+              </a>
+            `;
+          } else if (item.status === 'error') {
+            statusHtml = `<span class="text-xs font-medium text-rose-600 dark:text-rose-400">${item.errorMsg}</span>`;
+            actionHtml = `
+              <button type="button" onclick="retrySingleFile('${item.id}')" class="px-3.5 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 text-xs font-semibold">
+                Ulangi
+              </button>
+            `;
+          }
+
+          return `
+            <div class="rounded-[24px] bg-white dark:bg-[#151515] border border-line dark:border-white/15 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-14 h-14 rounded-2xl checkerboard border border-line dark:border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                  ${thumbHtml}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <p class="font-semibold text-sm text-ink dark:text-cream truncate" title="${item.name}">
+                      ${item.status === 'done' ? item.outputName : item.name}
+                    </p>
+                    <span class="shrink-0 px-2 py-0.5 text-[10px] font-bold rounded-full bg-alabaster_grey-900 dark:bg-white/10 text-muted dark:text-darkmuted">
+                      ${item.originalType}
+                    </span>
+                  </div>
+                  <div class="mt-1">${statusHtml}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-line dark:border-white/10">
+                ${actionHtml}
+                <button type="button" onclick="removeFile('${item.id}')" title="Hapus file" aria-label="Hapus file" class="p-2 rounded-full text-muted hover:text-rose-600 hover:bg-alabaster_grey-900 dark:text-darkmuted dark:hover:text-rose-400 dark:hover:bg-white/10 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      updateSettingsUI();
+    })();
+  </script>
+</body>
+</html>
