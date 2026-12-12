@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Content — Angger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              DEFAULT: '#353535', 100: '#0b0b0b', 200: '#151515', 300: '#202020', 400: '#2b2b2b',
+              500: '#353535', 600: '#5e5e5e', 700: '#868686', 800: '#aeaeae', 900: '#d7d7d7',
+            },
+            stormy_teal: {
+              DEFAULT: '#3c6e71', 100: '#0c1617', 200: '#182c2d', 300: '#244344', 400: '#30595b',
+              500: '#3c6e71', 600: '#539a9e', 700: '#7bb6b9', 800: '#a7ced1', 900: '#d3e7e8',
+            },
+            white: {
+              DEFAULT: '#ffffff', 100: '#333333', 200: '#666666', 300: '#999999', 400: '#cccccc',
+              500: '#ffffff', 600: '#ffffff', 700: '#ffffff', 800: '#ffffff', 900: '#ffffff',
+            },
+            alabaster_grey: {
+              DEFAULT: '#d9d9d9', 100: '#2b2b2b', 200: '#575757', 300: '#828282', 400: '#adadad',
+              500: '#d9d9d9', 600: '#e0e0e0', 700: '#e8e8e8', 800: '#f0f0f0', 900: '#f7f7f7',
+            },
+            yale_blue: {
+              DEFAULT: '#284b63', 100: '#080f14', 200: '#101e27', 300: '#182d3b', 400: '#203c4e',
+              500: '#284b63', 600: '#3e7397', 700: '#6099be', 800: '#95bbd4', 900: '#cadde9',
+            },
+            'card-catalog': '#2b4a4d',
+            'card-article': '#1e3344',
+            'card-plugin': '#3a3038',
+            'card-mobile': '#2c3b35',
+            'card-doodler': '#3d3a2e',
+            'card-droplette': '#2a2a3a',
+
+            cream: '#d9d9d9', lime: '#a7ced1', forest: '#284b63', ink: '#353535', muted: '#5e5e5e',
+            lilac: '#7bb6b9', mint: '#a7ced1', peach: '#95bbd4', sky: '#cadde9',
+            hsblue: '#284b63', hsbar: '#3e7397', hslight: '#6099be', purple: '#3c6e71',
+            lavender: '#d3e7e8', line: '#e8e8e8', night: '#151515', night2: '#202020', teal: '#3c6e71',
+            darkbg: '#0c1617', darktext: '#d3e7e8', darkmuted: '#7bb6b9',
+            'theme-knob-light': '#284b63', 'theme-tick-active-light': '#284b63', 'theme-tick-faded-light': '#adadad',
+            'theme-icon-light': '#f7f7f7', 'theme-knob-dark': '#7bb6b9', 'theme-tick-active-dark': '#7bb6b9',
+            'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)', 'theme-icon-dark': '#0c1617',
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+            acorn: ['"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 30px 60px -20px rgba(40,75,99,.25)',
+            darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       BASE & SMOOTH SCROLL (Matched to Angger's Portfolio)
+       ============================================================ */
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    body {
+      background-color: #f7f7f7;
+      color: #0b0b0b;
+      transition: background-color 0.5s ease, color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    .dark body {
+      background-color: #0b0b0b;
+      color: #f7f7f7;
+    }
+
+    a,
+    button,
+    .nav-item,
+    .theme-knob,
+    .tick {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ============================================================
+       HERO BLEND & FLOATING SHAPES
+       ============================================================ */
+    .hero-blend {
+      position: relative;
+      overflow: hidden;
+      background-color: #f7f7f7;
+      transition: background-color 0.5s ease;
+    }
+
+    .dark .hero-blend {
+      background-color: #0c1617;
+    }
+
+    .hero-sky-base {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e8f0ec 30%, #d3e7e8 60%, #a7ced1 100%);
+      transition: background 0.5s ease;
+    }
+
+    .dark .hero-sky-base {
+      background: linear-gradient(180deg, #0c1617 0%, #182c2d 25%, #284b63 50%, #3c6e71 75%, #30595b 100%);
+      filter: saturate(0.7) brightness(0.55);
+    }
+
+    .hero-shape {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+      will-change: transform;
+      transition: opacity 0.5s ease;
+      opacity: 0.65;
+      contain: layout style paint;
+    }
+
+    .dark .hero-shape {
+      opacity: 0.45;
+    }
+
+    .shape-1 {
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(167, 206, 209, 0.85) 0%, rgba(167, 206, 209, 0.35) 45%, transparent 72%);
+      top: -15%;
+      left: -15%;
+      animation: shapeFloat1 14s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      width: 48vw;
+      height: 48vw;
+      background: radial-gradient(circle, rgba(211, 231, 232, 0.85) 0%, rgba(211, 231, 232, 0.35) 45%, transparent 72%);
+      top: 15%;
+      right: -15%;
+      animation: shapeFloat2 17s ease-in-out infinite;
+    }
+
+    .shape-3 {
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, rgba(232, 240, 236, 0.85) 0%, rgba(232, 240, 236, 0.35) 45%, transparent 72%);
+      bottom: -20%;
+      left: 20%;
+      animation: shapeFloat3 15s ease-in-out infinite;
+    }
+
+    .shape-4 {
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, rgba(149, 187, 212, 0.75) 0%, rgba(149, 187, 212, 0.3) 45%, transparent 72%);
+      top: 30%;
+      left: 35%;
+      animation: shapeFloat4 19s ease-in-out infinite;
+    }
+
+    .shape-5 {
+      width: 38vw;
+      height: 38vw;
+      background: radial-gradient(circle, rgba(123, 182, 185, 0.75) 0%, rgba(123, 182, 185, 0.3) 45%, transparent 72%);
+      top: 0%;
+      left: 50%;
+      animation: shapeFloat5 16s ease-in-out infinite;
+    }
+
+    .dark .shape-1 {
+      background: radial-gradient(circle, rgba(60, 110, 113, 0.8) 0%, rgba(60, 110, 113, 0.3) 45%, transparent 72%);
+    }
+
+    .dark .shape-2 {
+      background: radial-gradient(circle, rgba(40, 75, 99, 0.8) 0%, rgba(40, 75, 99, 0.3) 45%, transparent 72%);
+    }
+
+    .dark .shape-3 {
+      background: radial-gradient(circle, rgba(96, 153, 190, 0.75) 0%, rgba(96, 153, 190, 0.25) 45%, transparent 72%);
+    }
+
+    .dark .shape-4 {
+      background: radial-gradient(circle, rgba(167, 206, 209, 0.65) 0%, rgba(167, 206, 209, 0.2) 45%, transparent 72%);
+    }
+
+    .dark .shape-5 {
+      background: radial-gradient(circle, rgba(123, 182, 185, 0.7) 0%, rgba(123, 182, 185, 0.25) 45%, transparent 72%);
+    }
+
+    @keyframes shapeFloat1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(18%, 12%) rotate(45deg) scale(1.1);
+      }
+
+      50% {
+        transform: translate(8%, 28%) rotate(90deg) scale(0.95);
+      }
+
+      75% {
+        transform: translate(-12%, 15%) rotate(135deg) scale(1.05);
+      }
+    }
+
+    @keyframes shapeFloat2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(-15%, 10%) rotate(-30deg) scale(1.08);
+      }
+
+      50% {
+        transform: translate(-25%, -8%) rotate(-60deg) scale(0.92);
+      }
+
+      75% {
+        transform: translate(-8%, -18%) rotate(-90deg) scale(1.05);
+      }
+    }
+
+    @keyframes shapeFloat3 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(12%, -15%) rotate(60deg) scale(1.12);
+      }
+
+      50% {
+        transform: translate(25%, -5%) rotate(120deg) scale(0.9);
+      }
+
+      75% {
+        transform: translate(10%, 10%) rotate(180deg) scale(1.06);
+      }
+    }
+
+    @keyframes shapeFloat4 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(0.95);
+      }
+
+      25% {
+        transform: translate(-10%, -20%) rotate(-40deg) scale(1.15);
+      }
+
+      50% {
+        transform: translate(15%, -12%) rotate(-80deg) scale(0.9);
+      }
+
+      75% {
+        transform: translate(-5%, 8%) rotate(-120deg) scale(1.1);
+      }
+    }
+
+    @keyframes shapeFloat5 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: translate(20%, 18%) rotate(30deg) scale(1.05);
+      }
+
+      50% {
+        transform: translate(5%, 30%) rotate(60deg) scale(0.98);
+      }
+
+      75% {
+        transform: translate(-15%, 12%) rotate(90deg) scale(1.08);
+      }
+    }
+
+    .hero-soft-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(247, 247, 247, 0) 40%, rgba(247, 247, 247, 0.5) 100%);
+      transition: background 0.5s ease;
+    }
+
+    .dark .hero-soft-overlay {
+      background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(12, 22, 23, 0) 40%, rgba(12, 22, 23, 0.4) 100%);
+    }
+
+    .hero-blend-title {
+      font-family: 'Bricolage Grotesque', "Instrument Serif", sans-serif;
+      font-weight: 600;
+      color: #0c1617;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      transition: color 0.5s ease;
+    }
+
+    .dark .hero-blend-title {
+      color: #ffffff;
+    }
+
+    .hero-blend-subtitle {
+      color: #284b63;
+      transition: color 0.5s ease;
+    }
+
+    .dark .hero-blend-subtitle {
+      color: #d3e7e8;
+    }
+
+    .hero-bottom-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(to bottom, rgba(247, 247, 247, 0) 0%, #f7f7f7 100%);
+      pointer-events: none;
+      z-index: 3;
+      transition: background 0.5s ease;
+    }
+
+    .dark .hero-bottom-fade {
+      background: linear-gradient(to bottom, rgba(11, 11, 11, 0) 0%, #0b0b0b 100%);
+    }
+
+    /* ============================================================
+       FLOATING NAVBAR (IDENTICAL TO INDEX & CATALOGS)
+       ============================================================ */
+    .floating-nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #e8e8e8;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
+      white-space: nowrap;
+      animation: welcomeNav 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav {
+        gap: 4px;
+        padding: 6px 8px;
+        font-size: 15px;
+      }
+    }
+
+    .dark .floating-nav {
+      color: #f7f7f7;
+      background: rgba(11, 11, 11, 0.65);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+    }
+
+    .floating-nav .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item {
+        gap: 8px;
+        padding: 7px 18px;
+      }
+    }
+
+    .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: #3c6e71;
+    }
+
+    .dark .floating-nav .nav-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #7bb6b9;
+    }
+
+    .floating-nav .nav-item.active {
+      background: #ffffff;
+      color: #0b0b0b;
+      box-shadow: 0 2px 8px rgba(40, 75, 99, 0.06);
+    }
+
+    .dark .floating-nav .nav-item.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #f7f7f7;
+    }
+
+    .floating-nav .nav-item .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0b0b0b;
+      background: rgba(255, 255, 255, 0.5);
+      margin-left: 1px;
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav .nav-item .badge {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+        margin-left: 2px;
+      }
+    }
+
+    .dark .floating-nav .nav-item .badge {
+      border-color: rgba(232, 232, 232, 0.2);
+      color: #f7f7f7;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .floating-nav.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 8px 32px rgba(40, 75, 99, 0.08);
+      padding: 6px 8px;
+      top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav.scrolled {
+        padding: 8px 10px;
+      }
+    }
+
+    .dark .floating-nav.scrolled {
+      background: rgba(11, 11, 11, 0.95);
+      border: 1px solid rgba(232, 232, 232, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .floating-nav.scrolled .nav-item {
+      padding: 7px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .floating-nav.scrolled .nav-item {
+        padding: 9px 24px;
+      }
+    }
+
+    .floating-nav.scrolled .nav-item.active {
+      background: #f7f7f7;
+      color: #353535;
+    }
+
+    .dark .floating-nav.scrolled .nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #a7ced1;
+    }
+
+    /* ============================================================
+       FILTER BAR & PILL BUTTONS (MATCHED TO CATALOGS.HTML)
+       ============================================================ */
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #e8e8e8;
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
+    }
+
+    .dark .filter-bar {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(232, 232, 232, 0.15);
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      color: #3c6e71;
+    }
+
+    .dark .filter-btn:hover {
+      color: #7bb6b9;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #284b63;
+      color: #f7f7f7;
+    }
+
+    .dark .filter-btn[aria-pressed="true"] {
+      background: #7bb6b9;
+      color: #0c1617;
+    }
+
+    /* ============================================================
+       VIDEO SHOWCASE CARDS & SCRUBBER
+       ============================================================ */
+    .video-card:focus-visible,
+    .filter-btn:focus-visible,
+    .viewer-btn:focus-visible {
+      outline: 3px solid #539a9e;
+      outline-offset: 3px;
+    }
+
+    .video-frame-stage {
+      position: absolute;
+      left: 1.5rem;
+      right: 1.5rem;
+      top: 132px;
+      bottom: 1.5rem;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 56px -16px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .video-frame-stage {
+        left: 2.75rem;
+        right: 2.75rem;
+        top: 164px;
+        bottom: 2.5rem;
+        border-radius: 28px;
+      }
+    }
+
+    .video-card:hover .video-frame-stage {
+      transform: translateY(-6px) scale(1.01);
+    }
+
+    input[type="range"].reel-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.22);
+      height: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    input[type="range"].reel-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #a7ced1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].reel-scrubber:hover::-webkit-slider-thumb {
+      transform: scale(1.22);
+    }
+
+    /* ============================================================
+       LIGHTBOX MODAL (<dialog class="viewer">)
+       ============================================================ */
+    .viewer {
+      width: min(980px, calc(100vw - 24px));
+      max-height: calc(100dvh - 24px);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 32px;
+      overflow-y: auto;
+      background: #f7f7f7;
+      color: #0b0b0b;
+    }
+
+    .dark .viewer {
+      background: #0c1617;
+      color: #f7f7f7;
+      border: 1px solid rgba(232, 232, 232, 0.15);
+    }
+
+    .viewer::backdrop {
+      background: rgba(8, 15, 20, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+
+    .viewer-btn {
+      height: 44px;
+      min-width: 44px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #284b63;
+      color: #f7f7f7;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .dark .viewer-btn {
+      background: #7bb6b9;
+      color: #0c1617;
+    }
+
+    .viewer-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .viewer-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* ============================================================
+       THEME RULER SWITCHER (IDENTICAL TO INDEX & CATALOGS)
+       ============================================================ */
+    .tick {
+      width: 2px;
+      border-radius: 2px;
+      position: absolute;
+      bottom: 0;
+      transform-origin: bottom center;
+      transform: translateX(-50%) scaleY(1);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
+      will-change: transform;
+    }
+
+    .theme-knob {
+      box-shadow: 0 4px 20px rgba(40, 75, 99, 0.15);
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin-left: -25px;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
+    }
+
+    .dark .theme-knob {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dragging {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grabbing !important;
+    }
+
+    body.dragging .theme-knob {
+      transition: background-color 0.3s ease !important;
+    }
+
+    /* ============================================================
+       WELCOMING ENTRANCE ANIMATION
+       ============================================================ */
+    .welcome-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #f7f7f7;
+      pointer-events: none;
+      animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+    }
+
+    .dark .welcome-curtain {
+      background-color: #0c1617;
+    }
+
+    @keyframes welcomeCurtainFade {
+      0% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes welcomeNav {
+      0% {
+        opacity: 0;
+        transform: translate3d(-50%, -24px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes welcomeTitleLine1 {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes welcomeFadeUp {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes welcomeShapesBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .hero-blur-shapes {
+      animation: welcomeShapesBloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+    }
+
+    .welcome-line {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .welcome-line-1 {
+      animation: welcomeTitleLine1 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    }
+
+    .welcome-sub {
+      animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
+    }
+
+    .welcome-content {
+      animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      .welcome-curtain {
+        display: none !important;
+      }
+
+      .floating-nav,
+      .hero-blur-shapes,
+      .welcome-line-1,
+      .welcome-sub,
+      .welcome-content,
+      .hero-shape {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <div class="welcome-curtain" aria-hidden="true"></div>
+
+  <!-- FLOATING NAVBAR (IDENTICAL TO INDEX & CATALOGS) -->
+  <nav class="floating-nav" id="floatingNav">
+    <a href="index.html" class="nav-item active">Work <span class="badge hidden sm:inline-flex">/</span></a>
+    <a href="about.html" class="nav-item">About</a>
+    <a href="#" class="nav-item">Play</a>
+    <a href="#" class="nav-item">Notes</a>
+    <a href="#" class="nav-item">Contact</a>
+  </nav>
+
+  <!-- HERO BLEND HEADER -->
+  <header class="hero-blend pt-24 sm:pt-32 pb-4">
+    <div class="hero-blur-shapes" style="position:absolute; inset:0; pointer-events:none; z-index:1;">
+      <div class="hero-shape shape-1" aria-hidden="true"></div>
+      <div class="hero-shape shape-2" aria-hidden="true"></div>
+      <div class="hero-shape shape-3" aria-hidden="true"></div>
+      <div class="hero-shape shape-4" aria-hidden="true"></div>
+      <div class="hero-shape shape-5" aria-hidden="true"></div>
+    </div>
+    <div class="hero-sky-base" aria-hidden="true"></div>
+    <div class="hero-soft-overlay" aria-hidden="true"></div>
+    <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+    <div
+      class="relative z-10 mx-auto max-w-[106rem] px-6 pt-8 pb-16 sm:pb-24 flex flex-col items-center justify-center text-center min-h-[50vh] sm:min-h-[60vh]">
+      <p class="hero-blend-subtitle welcome-sub mb-4 text-[11px] sm:text-sm font-semibold tracking-[.25em]">
+        VOICE OVER &amp; COMMERCIAL REELS
+      </p>
+      <h1 class="font-acorn hero-blend-title text-[52px] sm:text-[96px] lg:text-[148px] xl:text-[168px]">
+        <span class="welcome-line welcome-line-1">Voice Content.</span>
+      </h1>
+      <p
+        class="hero-blend-subtitle welcome-sub mx-auto mt-6 sm:mt-10 max-w-2xl text-base sm:text-xl font-semibold leading-relaxed">
+        A collection of voice over videos created for brand communication, product promotion, and social media
+        campaigns.
+      </p>
+    </div>
+  </header>
+
+  <main class="welcome-content mx-auto max-w-[106rem] px-4 sm:px-10">
+
+    <!-- FEATURED VIDEO SHOWREEL CARD -->
+    <section class="pt-6" aria-label="Featured Video Showreel">
+      <div
+        class="relative w-full overflow-hidden rounded-3xl md:rounded-[52px] bg-card-catalog text-white p-6 sm:p-12 lg:p-16 shadow-card dark:shadow-darkcard">
+
+        <!-- Header & Reel Switcher Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div>
+            <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em] text-lime uppercase">
+              FEATURED SHOWREEL · 2026
+            </span>
+            <h2 id="featuredReelHeading"
+              class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white mt-2">
+              Commercial &amp; Brand Reel
+            </h2>
+          </div>
+
+          <!-- Reel Switcher Pills -->
+          <div
+            class="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 self-start lg:self-end"
+            role="group" aria-label="Switch featured reel">
+            <button type="button" data-featured-reel="commercial"
+              class="featured-reel-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#0c1617] transition">
+              Commercial &amp; Brand
+            </button>
+            <button type="button" data-featured-reel="social"
+              class="featured-reel-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-white/85 hover:text-white transition">
+              Product &amp; Social Campaign
+            </button>
+          </div>
+        </div>
+
+        <!-- 16:9 Video Player Stage -->
+        <div
+          class="relative aspect-video w-full rounded-2xl sm:rounded-[32px] overflow-hidden bg-[#0c1617] border border-white/10 shadow-2xl">
+          <!-- Optional Native Video Element (Plug real .mp4 file via reel.videoSrc) -->
+          <video id="featuredNativeVideo" class="hidden absolute inset-0 w-full h-full object-cover"
+            playsinline></video>
+
+          <!-- Kinetic Motion Canvas Preview (Active when videoSrc is empty) -->
+          <canvas id="featuredReelCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Top Scene Indicator -->
+          <div
+            class="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 flex items-center justify-between pointer-events-none">
+            <span id="featuredSceneBadge"
+              class="px-3.5 py-1.5 rounded-full bg-[#0c1617]/75 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wider text-lime">
+              SCENE 01 · AUTOMOTIVE LAUNCH
+            </span>
+            <span id="featuredDurationBadge"
+              class="px-3 py-1 rounded-full bg-[#0c1617]/75 backdrop-blur-md border border-white/15 font-mono text-xs text-white/85">
+              0:45
+            </span>
+          </div>
+
+          <!-- Kinetic Voiceover Subtitle Overlay -->
+          <div
+            class="absolute bottom-16 sm:bottom-20 left-4 right-4 sm:left-10 sm:right-10 flex justify-center pointer-events-none">
+            <p id="featuredSubtitleText"
+              class="px-5 py-2.5 rounded-2xl bg-[#0c1617]/80 backdrop-blur-md border border-white/10 text-white text-xs sm:text-base font-medium text-center max-w-2xl shadow-lg">
+              "Press play to watch the synced commercial voice over reel."
+            </p>
+          </div>
+
+          <!-- Center Large Play Trigger (Visible while paused) -->
+          <button type="button" id="featuredCenterPlay" aria-label="Play Featured Video Showreel"
+            class="absolute inset-0 flex items-center justify-center bg-[#0c1617]/25 hover:bg-[#0c1617]/15 transition group">
+            <span
+              class="w-16 h-16 sm:w-22 sm:h-22 rounded-full bg-white text-[#0c1617] flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform">
+              <svg class="w-7 h-7 sm:w-9 sm:h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Bottom Integrated Player Bar -->
+          <div
+            class="absolute bottom-0 inset-x-0 px-4 sm:px-6 py-3 sm:py-4 bg-gradient-to-t from-[#0c1617]/95 via-[#0c1617]/75 to-transparent flex items-center gap-3 sm:gap-4">
+            <button type="button" id="featuredPlayBtn" aria-label="Play or Pause"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition">
+              <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+              <svg class="icon-pause hidden w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+              </svg>
+            </button>
+
+            <span id="featuredTimeNow" class="font-mono text-xs text-white/85 w-10">0:00</span>
+
+            <input type="range" id="featuredScrubber" min="0" max="100" value="0" step="0.1"
+              aria-label="Seek featured reel" class="reel-scrubber flex-1" />
+
+            <span id="featuredTimeTotal" class="font-mono text-xs text-white/70 w-10 text-right">0:45</span>
+
+            <button type="button" id="featuredMuteBtn" aria-label="Mute or Unmute"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition">
+              <svg id="featuredVolOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+              </svg>
+              <svg id="featuredVolOff" class="w-4 h-4 hidden text-lime" fill="none" stroke="currentColor"
+                stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO SHOWCASE COLLECTION -->
+    <section class="pt-20 sm:pt-32 text-center" id="showcaseSection">
+      <h2
+        class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.06em] leading-none text-[44px] sm:text-[88px] lg:text-[144px] transition-colors duration-500">
+        The Reels.
+      </h2>
+      <p
+        class="mx-auto mt-6 sm:mt-10 max-w-2xl text-base sm:text-xl font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">
+        Select a category or open any video project to watch the synced voice over in full 16:9 view.
+      </p>
+
+      <!-- Filter Bar (Matched to catalogs.html) -->
+      <div class="mt-8 sm:mt-12 flex justify-center">
+        <div class="filter-bar" id="videoFilters" role="group" aria-label="Filter voice over videos"></div>
+      </div>
+
+      <!-- Asymmetric Editorial Grid (md:grid-cols-8 matching index.html & catalogs.html) -->
+      <div class="mt-12 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-left" id="videoGrid"
+        aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- VIDEO LIGHTBOX MODAL (<dialog class="viewer">) -->
+  <dialog class="viewer" id="videoViewer" aria-labelledby="vvTitle">
+    <div class="p-5 sm:p-10">
+      <!-- Top Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[10px] sm:text-sm font-semibold tracking-[.25em] text-teal dark:text-lilac" id="vvKicker"></p>
+          <h3 class="font-display text-2xl sm:text-4xl font-bold leading-tight tracking-tight mt-1" id="vvTitle"></h3>
+          <p class="mt-2 text-sm sm:text-base text-muted dark:text-darkmuted" id="vvDesc"></p>
+        </div>
+        <button type="button" class="viewer-btn shrink-0" id="vvClose" aria-label="Close video">✕</button>
+      </div>
+
+      <!-- 16:9 Video Player Stage -->
+      <div
+        class="relative aspect-video w-full mt-6 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0c1617] shadow-2xl border border-black/10 dark:border-white/10">
+        <video id="modalNativeVideo" class="hidden absolute inset-0 w-full h-full object-contain bg-black" playsinline></video>
+        <canvas id="modalVideoCanvas" class="w-full h-full block"></canvas>
+
+        <!-- Kinetic Captions / Voiceover Script Overlay -->
+        <div
+          class="absolute bottom-16 sm:bottom-20 left-4 right-4 sm:left-8 sm:right-8 flex justify-center pointer-events-none">
+          <p id="vvSubtitle"
+            class="px-4 py-2 rounded-xl bg-[#0c1617]/85 backdrop-blur-md border border-white/10 text-white text-xs sm:text-sm font-medium text-center max-w-xl shadow-lg">
+          </p>
+        </div>
+
+        <!-- Integrated Modal Controls -->
+        <div
+          class="absolute bottom-0 inset-x-0 px-4 sm:px-6 py-3 bg-gradient-to-t from-[#0c1617]/95 via-[#0c1617]/75 to-transparent flex items-center gap-3 text-white">
+          <button type="button" id="vvPlayBtn" aria-label="Play or Pause Video"
+            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition">
+            <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+            <svg class="icon-pause hidden w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+            </svg>
+          </button>
+
+          <span id="vvTimeNow" class="font-mono text-xs text-white/85 w-10">0:00</span>
+
+          <input type="range" id="vvScrubber" min="0" max="100" value="0" step="0.1" aria-label="Seek video"
+            class="reel-scrubber flex-1" />
+
+          <span id="vvTimeTotal" class="font-mono text-xs text-white/70 w-10 text-right">0:30</span>
+
+          <button type="button" id="vvMuteBtn" aria-label="Mute or Unmute Video"
+            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition">
+            <svg id="vvVolOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+            </svg>
+            <svg id="vvVolOff" class="w-4 h-4 hidden text-lime" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Prev / Next Project Navigation -->
+      <div class="mt-6 flex items-center justify-center gap-5">
+        <button type="button" class="viewer-btn" id="vvPrev" aria-label="Previous video">←</button>
+        <span class="text-sm font-semibold min-w-[120px] text-center" id="vvCount"></span>
+        <button type="button" class="viewer-btn" id="vvNext" aria-label="Next video">→</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FOOTER & 24-TICK DAY/NIGHT RULER SLIDER (IDENTICAL TO INDEX & CATALOGS) -->
+  <footer
+    class="mx-auto max-w-[1100px] px-6 pt-20 sm:pt-36 pb-16 text-base sm:text-xl font-medium text-muted dark:text-darkmuted transition-colors duration-500">
+    <div class="flex flex-col gap-10 sm:flex-row sm:justify-between mb-16">
+      <p>© 2026 Angger • <a href="#" class="hover:text-forest dark:hover:text-lime">Jakarta</a></p>
+      <div class="flex gap-10 sm:gap-14">
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Elsewhere</p>
+          <ul class="mt-4 sm:mt-10 space-y-2 sm:space-y-3 text-sm sm:text-base">
+            <li><a href="https://instagram.com/anggeruuuu" class="hover:text-forest dark:hover:text-lime">Instagram</a>
+            </li>
+            <li><a href="https://github.com/anggerou" class="hover:text-forest dark:hover:text-lime">Github</a></li>
+            <li><a href="https://www.linkedin.com/in/anggeruuuu/"
+                class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Contact</p>
+          <ul class="mt-4 sm:mt-10 text-sm sm:text-base">
+            <li><a href="mailto:angger.shimo@gmail.com" class="hover:text-forest dark:hover:text-lime">Message</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative w-full max-w-[1050px] mx-auto h-[100px]" id="ruler-container">
+      <div id="knob" role="slider" aria-label="Theme switcher" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"
+        tabindex="0"
+        class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob"
+        style="transform: translate3d(0px, 0, 0);">
+        <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </div>
+      <div id="ticks-track" class="absolute inset-0 pointer-events-none" style="top: 60px;"></div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // DATA VIDEO VOICE OVER SHOWCASE
+    // Tips: Isi properti `videoSrc` (misal: 'assets/videos/reel1.mp4')
+    // untuk memutar file video asli, atau biarkan kosong ('') untuk
+    // memakai visual motion canvas & voice cadence synthesizer bawaan.
+    // ============================================================
+    const FEATURED_REELS = {
+      commercial: {
+        id: 'feat-commercial',
+        title: 'Commercial & Brand Reel',
+        durationSec: 45,
+        videoSrc: '',
+        palette: ['#182c2d', '#284b63', '#a7ced1'],
+        synth: { baseFreq: 138.59, tempo: 0.34, wave: 'triangle', pattern: [1, 1.25, 1.5, 1.33, 1.18, 1.5, 1.68, 1.25] },
+        scenes: [
+          { startSec: 0, badge: 'SCENE 01 · AUTOMOTIVE LAUNCH', caption: '"Precision engineered for every mile—built to turn daily drives into pure confidence."' },
+          { startSec: 15, badge: 'SCENE 02 · BRAND MANIFESTO', caption: '"Thoughtful design meets clarity. Every detail crafted to speak directly to your audience."' },
+          { startSec: 30, badge: 'SCENE 03 · CORPORATE FILM', caption: '"Connecting ideas, people, and innovation across Indonesia."' }
+        ]
+      },
+      social: {
+        id: 'feat-social',
+        title: 'Product & Social Campaign',
+        durationSec: 36,
+        videoSrc: '',
+        palette: ['#1e3344', '#3c6e71', '#7bb6b9'],
+        synth: { baseFreq: 164.81, tempo: 0.26, wave: 'sine', pattern: [1, 1.18, 1.33, 1.5, 1.33, 1.25, 1.5, 1.18] },
+        scenes: [
+          { startSec: 0, badge: 'SCENE 01 · DIGITAL AD SPOT', caption: '"Upgrade your cabin comfort in seconds—clean fit, zero hassle, built for everyday journeys."' },
+          { startSec: 12, badge: 'SCENE 02 · REELS & TIKTOK PROMO', caption: '"Three features you did not know your car needed until today."' },
+          { startSec: 24, badge: 'SCENE 03 · PRODUCT HIGHLIGHT', caption: '"Available now across official stores nationwide."' }
+        ]
+      }
+    };
+
+    const VOICE_VIDEOS = [
+      {
+        title: 'Otoproject Launch Film',
+        category: 'Commercial',
+        year: 2026,
+        durationSec: 30,
+        bg: 'bg-card-catalog',
+        palette: ['#182c2d', '#3c6e71', '#a7ced1'],
+        desc: 'Brand launch video voice over highlighting automotive accessories and OEM-fit craftsmanship.',
+        caption: '"Designed with OEM-grade precision to elevate every detail of your drive."',
+        videoSrc: 'assets/voice-content/video-1.webm',
+        synth: { baseFreq: 130.81, tempo: 0.38, wave: 'triangle', pattern: [1, 1.12, 1.25, 1.12, 0.95, 1.12, 1.33, 1.18] }
+      },
+      {
+        title: 'Maxmat 7D Promo Spot',
+        category: 'Product Promo',
+        year: 2026,
+        durationSec: 24,
+        bg: 'bg-card-article',
+        palette: ['#101e27', '#284b63', '#6099be'],
+        desc: 'Upbeat product commercial voice over showcasing water-resistant diamond car floor mats.',
+        caption: '"Full-coverage protection that keeps your interior spotless in any weather."',
+        videoSrc: 'assets/voice-content/video-3.webm',
+        synth: { baseFreq: 174.61, tempo: 0.25, wave: 'triangle', pattern: [1, 1.25, 1.5, 1.33, 1.5, 1.68, 1.5, 1.25] }
+      },
+      {
+        title: 'Gerushop Campaign Reel',
+        category: 'Social Media',
+        year: 2026,
+        durationSec: 20,
+        bg: 'bg-card-plugin',
+        palette: ['#241d23', '#3a3038', '#95bbd4'],
+        desc: 'Fast-paced social media campaign voice over tailored for Instagram Reels and short-form ads.',
+        caption: '"Smart car upgrades that make every commute cleaner, calmer, and more organized."',
+        videoSrc: 'assets/voice-content/video-4.webm',
+        synth: { baseFreq: 196.00, tempo: 0.22, wave: 'sine', pattern: [1, 1.18, 1.33, 1.5, 1.33, 1.18, 1.25, 1.0] }
+      },
+      {
+        title: 'Roof Box Touring Series',
+        category: 'Product Promo',
+        year: 2025,
+        durationSec: 32,
+        bg: 'bg-card-mobile',
+        palette: ['#1b2622', '#2c3b35', '#a7ced1'],
+        desc: 'Warm narrative voice over for an outdoor road-trip & roof cargo box showcase video.',
+        caption: '"Pack more, travel farther—aerodynamic storage built for long-distance adventures."',
+        videoSrc: 'assets/voice-content/video-5.webm',
+        synth: { baseFreq: 123.47, tempo: 0.40, wave: 'sine', pattern: [1, 1.12, 1.25, 1.33, 1.25, 1.12, 1.0, 0.95] }
+      },
+      {
+        title: 'Corporate Vision 2025',
+        category: 'Company Profile',
+        year: 2025,
+        durationSec: 40,
+        bg: 'bg-card-doodler',
+        palette: ['#26241c', '#3d3a2e', '#d3e7e8'],
+        desc: 'Calm, authoritative narration for an annual corporate overview and manufacturing showcase.',
+        caption: '"Behind every product is a commitment to clarity, reliability, and continuous innovation."',
+        videoSrc: '',
+        synth: { baseFreq: 110.00, tempo: 0.44, wave: 'triangle', pattern: [1, 1.0, 1.18, 1.25, 1.18, 1.0, 0.92, 1.0] }
+      },
+      {
+        title: 'Aerokit Lookbook Teaser',
+        category: 'Commercial',
+        year: 2024,
+        durationSec: 28,
+        bg: 'bg-card-droplette',
+        palette: ['#1b1b26', '#2a2a3a', '#7bb6b9'],
+        desc: 'Dynamic commercial teaser voice over synced with studio lighting cuts and bodykit reveals.',
+        caption: '"Sculpted lines. Bold stance. Redefine your presence on the road."',
+        videoSrc: '',
+        synth: { baseFreq: 146.83, tempo: 0.30, wave: 'triangle', pattern: [1, 1.25, 1.33, 1.5, 1.33, 1.18, 1.25, 1.0] }
+      }
+    ];
+
+    (function () {
+      const $ = (id) => document.getElementById(id);
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? '0' : ''}${r}`;
+      }
+
+      // ============================================================
+      // UNIFIED MEDIA ENGINE (FEATURED REEL + LIGHTBOX MODAL)
+      // ============================================================
+      let audioCtx = null;
+      let activeTarget = null; // 'featured' | 'modal'
+      let isPlaying = false;
+      let isMuted = false;
+      let currentTime = 0;
+      let tickTimer = null;
+      let synthTimer = null;
+      let rafId = null;
+      let synthStep = 0;
+
+      let currentFeaturedKey = 'commercial';
+      let currentModalIndex = 0;
+      let activeFilter = 'All';
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playSynthPulse(profile) {
+        if (!audioCtx || !isPlaying || isMuted) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          const ratio = profile.pattern[synthStep % profile.pattern.length];
+          synthStep++;
+
+          osc.type = profile.wave || 'triangle';
+          osc.frequency.setValueAtTime(profile.baseFreq * ratio, now);
+          osc.frequency.exponentialRampToValueAtTime(profile.baseFreq * ratio * 0.96, now + profile.tempo * 0.82);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(780, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.05, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + profile.tempo * 0.86);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + profile.tempo * 0.9);
+        } catch (e) { }
+      }
+
+      function drawMotionVideoFrame(canvas, palette, progress, timeSec, labelText, playing) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(320, Math.floor(rect.width * dpr));
+        const h = Math.max(180, Math.floor(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+
+        // Editorial gradient backdrop
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, palette[0]);
+        grad.addColorStop(0.55, palette[1]);
+        grad.addColorStop(1, '#080f14');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Soft ambient orbs
+        const t = timeSec * 1.2;
+        ctx.globalAlpha = 0.24;
+        ctx.fillStyle = palette[2];
+        ctx.beginPath();
+        ctx.arc(w * (0.28 + Math.sin(t * 0.6) * 0.14), h * (0.38 + Math.cos(t * 0.5) * 0.12), h * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(w * (0.74 + Math.cos(t * 0.5) * 0.12), h * (0.6 + Math.sin(t * 0.7) * 0.12), h * 0.24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Subtle cinematic frame border
+        ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+        ctx.lineWidth = 1 * dpr;
+        ctx.strokeRect(22 * dpr, 22 * dpr, w - 44 * dpr, h - 44 * dpr);
+
+        // Synced audio-visual waveform bars
+        const bars = 40;
+        const areaW = w * 0.54;
+        const startX = (w - areaW) / 2;
+        const centerY = h * 0.45;
+        const step = areaW / bars;
+
+        for (let i = 0; i < bars; i++) {
+          const ratio = i / bars;
+          const amp = playing
+            ? 0.22 + 0.78 * Math.abs(Math.sin(t * 4.2 + i * 0.52) * Math.cos(t * 2.1 - i * 0.28))
+            : 0.16 + 0.24 * Math.sin(i * 0.45);
+          const barH = Math.max(6 * dpr, h * 0.22 * amp);
+
+          ctx.fillStyle = ratio <= progress ? palette[2] : 'rgba(255,255,255,0.32)';
+          const bx = startX + i * step;
+          const bw = Math.max(2 * dpr, step * 0.56);
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(bx, centerY - barH / 2, bw, barH, 4 * dpr);
+          else ctx.rect(bx, centerY - barH / 2, bw, barH);
+          ctx.fill();
+        }
+
+        // Title & Timecode watermark
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.font = `700 ${Math.round(13 * dpr)}px "Bricolage Grotesque", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(labelText.toUpperCase(), w / 2, centerY - h * 0.17);
+
+        const frames = Math.floor((timeSec % 1) * 24);
+        const tc = `TC 00:00:${String(Math.floor(timeSec)).padStart(2, '0')}:${String(frames).padStart(2, '0')} · VOICE SYNC`;
+        ctx.fillStyle = 'rgba(255,255,255,0.52)';
+        ctx.font = `500 ${Math.round(10 * dpr)}px monospace`;
+        ctx.fillText(tc, w / 2, centerY + h * 0.19);
+
+        ctx.restore();
+      }
+
+      function getActiveItem() {
+        if (activeTarget === 'featured') return FEATURED_REELS[currentFeaturedKey];
+        if (activeTarget === 'modal') return VOICE_VIDEOS[currentModalIndex];
+        return null;
+      }
+
+      function stopPlayback(reset = false) {
+        isPlaying = false;
+        clearInterval(tickTimer);
+        clearInterval(synthTimer);
+        cancelAnimationFrame(rafId);
+
+        const fVid = $('featuredNativeVideo');
+        const mVid = $('modalNativeVideo');
+        if (fVid && !fVid.paused) fVid.pause();
+        if (mVid && !mVid.paused) mVid.pause();
+
+        if (reset) {
+          currentTime = 0;
+          if (fVid) fVid.currentTime = 0;
+          if (mVid) mVid.currentTime = 0;
+        }
+        syncUI();
+      }
+
+      function togglePlay(target) {
+        ensureAudio();
+        if (activeTarget === target && isPlaying) {
+          stopPlayback(false);
+          return;
+        }
+        if (activeTarget !== target) {
+          stopPlayback(true);
+          activeTarget = target;
+        }
+
+        const item = getActiveItem();
+        if (!item) return;
+        if (currentTime >= item.durationSec) currentTime = 0;
+
+        isPlaying = true;
+        synthStep = 0;
+        syncUI();
+
+        const nativeVid = target === 'featured' ? $('featuredNativeVideo') : $('modalNativeVideo');
+        if (item.videoSrc && nativeVid) {
+          nativeVid.muted = isMuted;
+          nativeVid.currentTime = currentTime;
+          nativeVid.play().catch(() => { });
+        } else {
+          playSynthPulse(item.synth);
+          synthTimer = setInterval(() => {
+            if (isPlaying) playSynthPulse(item.synth);
+          }, item.synth.tempo * 1000);
+        }
+
+        tickTimer = setInterval(() => {
+          if (!isPlaying) return;
+          if (item.videoSrc && nativeVid && !isNaN(nativeVid.duration)) {
+            currentTime = nativeVid.currentTime;
+            if (nativeVid.ended) {
+              stopPlayback(true);
+              return;
+            }
+          } else {
+            currentTime += 0.1;
+            if (currentTime >= item.durationSec) {
+              stopPlayback(true);
+              return;
+            }
+          }
+          updateProgress();
+        }, 100);
+
+        const loop = () => {
+          if (!isPlaying) return;
+          renderCanvases();
+          rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function seekTo(target, pct) {
+        if (activeTarget !== target) {
+          stopPlayback(true);
+          activeTarget = target;
+        }
+        const item = getActiveItem();
+        if (!item) return;
+        currentTime = (pct / 100) * item.durationSec;
+
+        const nativeVid = target === 'featured' ? $('featuredNativeVideo') : $('modalNativeVideo');
+        if (item.videoSrc && nativeVid) {
+          nativeVid.currentTime = currentTime;
+        }
+        syncUI();
+      }
+
+      function updateFeaturedSceneCaption(sec) {
+        const reel = FEATURED_REELS[currentFeaturedKey];
+        let scene = reel.scenes[0];
+        for (const s of reel.scenes) {
+          if (sec >= s.startSec) scene = s;
+        }
+        $('featuredSceneBadge').textContent = scene.badge;
+        $('featuredSubtitleText').textContent = scene.caption;
+      }
+
+      function updateProgress() {
+        const item = getActiveItem();
+        if (!item) return;
+        const pct = Math.min(100, (currentTime / item.durationSec) * 100);
+
+        if (activeTarget === 'featured') {
+          $('featuredScrubber').value = pct;
+          $('featuredTimeNow').textContent = formatTime(currentTime);
+          updateFeaturedSceneCaption(currentTime);
+        } else if (activeTarget === 'modal') {
+          $('vvScrubber').value = pct;
+          $('vvTimeNow').textContent = formatTime(currentTime);
+        }
+      }
+
+      function renderCanvases() {
+        // Featured canvas
+        const fReel = FEATURED_REELS[currentFeaturedKey];
+        const fPlaying = activeTarget === 'featured' && isPlaying;
+        const fTime = activeTarget === 'featured' ? currentTime : 0;
+        if (!fReel.videoSrc) {
+          drawMotionVideoFrame($('featuredReelCanvas'), fReel.palette, fTime / fReel.durationSec, fTime, fReel.title, fPlaying);
+        }
+
+        // Modal canvas
+        if ($('videoViewer').open) {
+          const mItem = VOICE_VIDEOS[currentModalIndex];
+          const mPlaying = activeTarget === 'modal' && isPlaying;
+          const mTime = activeTarget === 'modal' ? currentTime : 0;
+          if (!mItem.videoSrc) {
+            drawMotionVideoFrame($('modalVideoCanvas'), mItem.palette, mTime / mItem.durationSec, mTime, mItem.title, mPlaying);
+          }
+        }
+      }
+
+      function syncUI() {
+        // Featured UI
+        const fPlaying = activeTarget === 'featured' && isPlaying;
+        const fBtn = $('featuredPlayBtn');
+        fBtn.querySelector('.icon-play').classList.toggle('hidden', fPlaying);
+        fBtn.querySelector('.icon-pause').classList.toggle('hidden', !fPlaying);
+        $('featuredCenterPlay').classList.toggle('hidden', fPlaying);
+
+        if (activeTarget === 'featured') {
+          updateProgress();
+        } else {
+          $('featuredScrubber').value = 0;
+          $('featuredTimeNow').textContent = '0:00';
+          updateFeaturedSceneCaption(0);
+        }
+
+        // Modal UI
+        const mPlaying = activeTarget === 'modal' && isPlaying;
+        const mBtn = $('vvPlayBtn');
+        mBtn.querySelector('.icon-play').classList.toggle('hidden', mPlaying);
+        mBtn.querySelector('.icon-pause').classList.toggle('hidden', !mPlaying);
+
+        if (activeTarget === 'modal') {
+          updateProgress();
+        } else {
+          $('vvScrubber').value = 0;
+          $('vvTimeNow').textContent = '0:00';
+        }
+
+        // Mute icon sync
+        $('featuredVolOn').classList.toggle('hidden', isMuted);
+        $('featuredVolOff').classList.toggle('hidden', !isMuted);
+        $('vvVolOn').classList.toggle('hidden', isMuted);
+        $('vvVolOff').classList.toggle('hidden', !isMuted);
+
+        renderCanvases();
+      }
+
+      // ============================================================
+      // FEATURED REEL SWITCHER
+      // ============================================================
+      function selectFeaturedReel(key) {
+        if (activeTarget === 'featured') stopPlayback(true);
+        currentFeaturedKey = key;
+        const reel = FEATURED_REELS[key];
+
+        $('featuredReelHeading').textContent = reel.title;
+        $('featuredDurationBadge').textContent = formatTime(reel.durationSec);
+        $('featuredTimeTotal').textContent = formatTime(reel.durationSec);
+
+        const fVid = $('featuredNativeVideo');
+        const fCanvas = $('featuredReelCanvas');
+        if (reel.videoSrc) {
+          fVid.src = reel.videoSrc;
+          fVid.classList.remove('hidden');
+          fCanvas.classList.add('hidden');
+        } else {
+          fVid.removeAttribute('src');
+          fVid.classList.add('hidden');
+          fCanvas.classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.featured-reel-tab').forEach((btn) => {
+          const active = btn.dataset.featuredReel === key;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-[#0c1617]', active);
+          btn.classList.toggle('text-white/85', !active);
+        });
+
+        syncUI();
+      }
+
+      document.querySelectorAll('.featured-reel-tab').forEach((btn) => {
+        btn.addEventListener('click', () => selectFeaturedReel(btn.dataset.featuredReel));
+      });
+      $('featuredCenterPlay').addEventListener('click', () => togglePlay('featured'));
+      $('featuredPlayBtn').addEventListener('click', () => togglePlay('featured'));
+      $('featuredScrubber').addEventListener('input', (e) => seekTo('featured', parseFloat(e.target.value)));
+      $('featuredMuteBtn').addEventListener('click', () => {
+        isMuted = !isMuted;
+        $('featuredNativeVideo').muted = isMuted;
+        $('modalNativeVideo').muted = isMuted;
+        syncUI();
+      });
+
+      // ============================================================
+      // VIDEO SHOWCASE GRID & CATEGORY FILTERS
+      // ============================================================
+      function videoCardHTML(v) {
+        const idx = VOICE_VIDEOS.indexOf(v);
+        const mediaHTML = v.videoSrc
+          ? <video src="${v.videoSrc}#t=0.1" muted playsinline preload="metadata"
+              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></video>
+          : <svg class="absolute inset-0 w-full h-full opacity-40 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 640" fill="none">
+              <circle cx="280" cy="120" r="110" fill="${v.palette[2]}" fill-opacity="0.32" />
+              <circle cx="80" cy="500" r="95" fill="#ffffff" fill-opacity="0.12" />
+              <path d="M50 320 H95 L112 275 L132 368 L152 252 L175 385 L198 280 L220 352 L242 295 L260 320 H310"
+                stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>;
+        return <button type="button" data-video-index="${idx}" aria-label="Watch ${v.title}"
+          class="video-card ${v.bg} group relative block w-full aspect-[9/16] text-left overflow-hidden rounded-3xl md:rounded-[36px] cursor-pointer hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/20 transition-all duration-300"
+          style="background: linear-gradient(160deg, ${v.palette[0]} 0%, ${v.palette[1]} 65%, #080f14 100%);">
+          ${mediaHTML}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/45 pointer-events-none"></div>
+
+          <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#0c1617]/75 backdrop-blur-md border border-white/15 font-mono text-xs text-white">
+              ${formatTime(v.durationSec)}
+            </span>
+            <span class="text-[10px] font-semibold tracking-[.2em] text-white/90 uppercase bg-[#0c1617]/60 backdrop-blur-md px-2.5 py-1 rounded-full">
+              ${v.category}
+            </span>
+          </div>
+
+          <span class="absolute inset-0 z-10 flex items-center justify-center">
+            <span class="w-14 h-14 rounded-full bg-white/95 text-[#0c1617] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </span>
+          </span>
+
+          <div class="absolute bottom-4 left-4 right-4 z-10 text-white">
+            <span class="block font-display text-xl sm:text-2xl font-bold leading-tight tracking-tight">${v.title}</span>
+            <span class="mt-1.5 block truncate text-xs text-white/80">${v.caption}</span>
+          </div>
+        </button>;
+      }
+
+      function renderFilters() {
+        const categories = ['All', ...new Set(VOICE_VIDEOS.map((v) => v.category))];
+        $('videoFilters').innerHTML = categories.map((cat) =>
+          `<button type="button" class="filter-btn" data-filter="${cat}" aria-pressed="${cat === activeFilter}">${cat}</button>`
+        ).join('');
+      }
+
+      function renderGrid(filter) {
+        activeFilter = filter;
+        const list = VOICE_VIDEOS.filter((v) => filter === 'All' || v.category === filter);
+        $('videoGrid').innerHTML = list.map((v) => videoCardHTML(v)).join('');
+      }
+
+      $('videoFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        $('videoFilters').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+        renderGrid(btn.dataset.filter);
+      });
+
+      // ============================================================
+      // LIGHTBOX MODAL VIEWER
+      // ============================================================
+      const viewer = $('videoViewer');
+
+      function openVideoModal(index, autoPlay = true) {
+        currentModalIndex = index;
+        const item = VOICE_VIDEOS[index];
+        if (!item) return;
+
+        stopPlayback(true);
+        $('vvKicker').textContent = `${item.category.toUpperCase()} · ${item.year}`;
+        $('vvTitle').textContent = item.title;
+        $('vvDesc').textContent = item.desc;
+        $('vvSubtitle').textContent = item.caption;
+        $('vvTimeTotal').textContent = formatTime(item.durationSec);
+        $('vvCount').textContent = `${index + 1} of ${VOICE_VIDEOS.length}`;
+        $('vvPrev').disabled = index === 0;
+        $('vvNext').disabled = index === VOICE_VIDEOS.length - 1;
+
+        const mVid = $('modalNativeVideo');
+        const mCanvas = $('modalVideoCanvas');
+        if (item.videoSrc) {
+          mVid.src = item.videoSrc;
+          mVid.classList.remove('hidden');
+          mCanvas.classList.add('hidden');
+        } else {
+          mVid.removeAttribute('src');
+          mVid.classList.add('hidden');
+          mCanvas.classList.remove('hidden');
+        }
+
+        if (!viewer.open) viewer.showModal();
+        syncUI();
+        if (autoPlay) togglePlay('modal');
+      }
+
+      $('videoGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('.video-card');
+        if (!card) return;
+        openVideoModal(parseInt(card.dataset.videoIndex, 10), true);
+      });
+
+      $('vvPlayBtn').addEventListener('click', () => togglePlay('modal'));
+      $('vvScrubber').addEventListener('input', (e) => seekTo('modal', parseFloat(e.target.value)));
+      $('vvMuteBtn').addEventListener('click', () => {
+        isMuted = !isMuted;
+        $('featuredNativeVideo').muted = isMuted;
+        $('modalNativeVideo').muted = isMuted;
+        syncUI();
+      });
+      $('vvPrev').addEventListener('click', () => {
+        if (currentModalIndex > 0) openVideoModal(currentModalIndex - 1, true);
+      });
+      $('vvNext').addEventListener('click', () => {
+        if (currentModalIndex < VOICE_VIDEOS.length - 1) openVideoModal(currentModalIndex + 1, true);
+      });
+      $('vvClose').addEventListener('click', () => {
+        stopPlayback(true);
+        viewer.close();
+      });
+      viewer.addEventListener('click', (e) => {
+        if (e.target === viewer) {
+          stopPlayback(true);
+          viewer.close();
+        }
+      });
+      viewer.addEventListener('close', () => {
+        if (activeTarget === 'modal') stopPlayback(true);
+      });
+      viewer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' && currentModalIndex > 0) openVideoModal(currentModalIndex - 1, true);
+        if (e.key === 'ArrowRight' && currentModalIndex < VOICE_VIDEOS.length - 1) openVideoModal(currentModalIndex + 1, true);
+      });
+
+      // Initialize Featured Reel & Grid
+      renderFilters();
+      renderGrid('All');
+      selectFeaturedReel('commercial');
+      window.addEventListener('resize', renderCanvases);
+    })();
+  </script>
+
+  <script>
+    // --- Floating Navbar Scroll Behavior ---
+    (function () {
+      const nav = document.getElementById('floatingNav');
+      function handleScroll() {
+        if (window.scrollY > 20) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+    })();
+
+    // --- 24-Tick Day/Night Ruler Theme Switcher (Identical to index.html & catalogs.html) ---
+    (function () {
+      const container = document.getElementById('ruler-container');
+      const track = document.getElementById('ticks-track');
+      const knob = document.getElementById('knob');
+      const html = document.documentElement;
+      const numTicks = 24; const ticks = [];
+      let step = 0; let minX = 0; let maxX = 0; let padding = 40;
+      let currentX = 0; let isDragging = false; let rafId = null;
+      let autoUpdateInterval = null; let isManualMode = false; let lastThemeState = null;
+
+      function isNightIndex(index) { return index < 6 || index >= 18; }
+      function updateLayout() {
+        const containerWidth = container.offsetWidth;
+        step = (containerWidth - (padding * 2)) / (numTicks - 1);
+        minX = padding; maxX = containerWidth - padding;
+        ticks.forEach((tick, i) => { tick.style.left = `${minX + (i * step)}px`; });
+        applyKnobPosition(currentX, false);
+      }
+
+      for (let i = 0; i < numTicks; i++) {
+        const tick = document.createElement('div');
+        tick.className = 'tick';
+        tick.classList.add('bg-theme-tick-active-light', 'dark:bg-theme-tick-active-dark');
+        tick.style.opacity = isNightIndex(i) ? '0.5' : '1';
+        tick.style.height = '20px'; tick.dataset.baseHeight = 20;
+        track.appendChild(tick); ticks.push(tick);
+      }
+
+      function applyKnobPosition(x, animate = true) {
+        currentX = Math.max(minX, Math.min(x, maxX));
+        knob.style.transition = animate ? 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)' : 'none';
+        knob.style.transform = `translate3d(${currentX}px, 0, 0)`;
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        ticks.forEach((tick, i) => {
+          tick.style.transform = `translateX(-50%) scaleY(${i === nearestIndex ? 2 : 1})`;
+        });
+        const isNight = isNightIndex(nearestIndex);
+        if (isNight !== lastThemeState) { setTheme(isNight); lastThemeState = isNight; }
+        knob.setAttribute('aria-valuenow', nearestIndex);
+      }
+
+      function setTheme(isDark) { if (isDark) html.classList.add('dark'); else html.classList.remove('dark'); }
+      function getWIBHour() {
+        try {
+          const formatter = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Jakarta' });
+          const hour = parseInt(formatter.format(new Date()), 10);
+          return isNaN(hour) ? 12 : (hour === 24 ? 0 : hour);
+        } catch (e) { return new Date().getHours(); }
+      }
+      function syncToWIB() {
+        if (isManualMode) return;
+        const targetX = minX + (Math.max(0, Math.min(getWIBHour(), numTicks - 1)) * step);
+        applyKnobPosition(targetX, true);
+      }
+      function startAutoUpdate() { if (autoUpdateInterval) clearInterval(autoUpdateInterval); autoUpdateInterval = setInterval(syncToWIB, 60000); }
+      function stopAutoUpdate() { if (autoUpdateInterval) { clearInterval(autoUpdateInterval); autoUpdateInterval = null; } isManualMode = true; }
+
+      setTimeout(() => {
+        updateLayout();
+        applyKnobPosition(minX + (Math.max(0, Math.min(getWIBHour(), numTicks - 1)) * step), false);
+        startAutoUpdate();
+        setTimeout(() => { knob.style.transition = 'transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1)'; }, 50);
+      }, 10);
+
+      window.addEventListener('resize', () => {
+        const currentIndex = Math.round((currentX - minX) / step) || 0;
+        updateLayout(); applyKnobPosition(minX + (currentIndex * step), false);
+      });
+
+      function onPointerDown(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        stopAutoUpdate(); isDragging = true; document.body.classList.add('dragging');
+        knob.setPointerCapture(e.pointerId);
+        applyKnobPosition(Math.max(minX, Math.min(e.clientX - track.getBoundingClientRect().left, maxX)), false);
+      }
+      function onPointerMove(e) {
+        if (!isDragging) return; if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          applyKnobPosition(Math.max(minX, Math.min(e.clientX - track.getBoundingClientRect().left, maxX)), false);
+        });
+      }
+      function onPointerUp(e) {
+        if (!isDragging) return; isDragging = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        document.body.classList.remove('dragging');
+        if (knob.hasPointerCapture(e.pointerId)) knob.releasePointerCapture(e.pointerId);
+        const nearestIndex = Math.max(0, Math.min(Math.round((currentX - minX) / step), numTicks - 1));
+        const targetX = minX + (nearestIndex * step);
+        void knob.offsetWidth; applyKnobPosition(targetX, true); currentX = targetX;
+      }
+      function onKeyDown(e) {
+        let nearestIndex = Math.round((currentX - minX) / step); let moved = false;
+        if (e.key === 'ArrowLeft') { nearestIndex = Math.max(0, nearestIndex - 1); moved = true; }
+        else if (e.key === 'ArrowRight') { nearestIndex = Math.min(numTicks - 1, nearestIndex + 1); moved = true; }
+        else if (e.key === 'Home') { nearestIndex = 0; moved = true; }
+        else if (e.key === 'End') { nearestIndex = numTicks - 1; moved = true; }
+        if (moved) { e.preventDefault(); stopAutoUpdate(); applyKnobPosition(minX + (nearestIndex * step), true); }
+      }
+      function onMouseMoveTrack(e) {
+        if (isDragging) return;
+        const mouseX = e.clientX - track.getBoundingClientRect().left;
+        const knobIndex = Math.round((currentX - minX) / step);
+        const sigma = step * 1.5;
+        const maxScaleAdd = 24 / 20;
+        const cutoff = sigma * 3.2;
+        ticks.forEach((tick, i) => {
+          if (i === knobIndex) return;
+          const distance = Math.abs(mouseX - (minX + i * step));
+          if (distance > cutoff) {
+            if (tick.dataset.hovered === '1') {
+              tick.style.transform = 'translateX(-50%) scaleY(1)';
+              tick.dataset.hovered = '0';
+            }
+            return;
+          }
+          const effect = Math.exp(-(distance * distance) / (2 * sigma * sigma));
+          tick.style.transform = `translateX(-50%) scaleY(${(1 + maxScaleAdd * effect).toFixed(3)})`;
+          tick.dataset.hovered = '1';
+        });
+      }
+      function onMouseLeaveTrack() {
+        if (isDragging) return;
+        const knobIndex = Math.round((currentX - minX) / step);
+        ticks.forEach((tick, i) => {
+          if (i !== knobIndex && tick.dataset.hovered === '1') {
+            tick.style.transform = 'translateX(-50%) scaleY(1)';
+            tick.dataset.hovered = '0';
+          }
+        });
+      }
+
+      knob.addEventListener('pointerdown', onPointerDown);
+      knob.addEventListener('pointermove', onPointerMove);
+      knob.addEventListener('pointerup', onPointerUp);
+      knob.addEventListener('pointercancel', onPointerUp);
+      knob.addEventListener('keydown', onKeyDown);
+      container.addEventListener('mousemove', onMouseMoveTrack);
+      container.addEventListener('mouseleave', onMouseLeaveTrack);
+    })();
+
+    // --- Welcoming Animation Cleanup ---
+    (function () {
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          const curtain = document.querySelector('.welcome-curtain');
+          if (curtain) curtain.remove();
+          document.querySelectorAll('.welcome-line, .welcome-sub, .welcome-content, .floating-nav, .hero-blur-shapes').forEach(function (el) {
+            el.style.animation = 'none';
+            el.style.transform = '';
+            el.style.opacity = '';
+            el.style.filter = '';
+          });
+        }, 2200);
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

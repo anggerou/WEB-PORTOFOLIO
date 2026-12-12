@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Image Convertru</title>
+  <title>Media Conventruuu</title>
 
-  <!-- Google Fonts: Bricolage Grotesque & Instrument Sans -->
+  <!-- Google Fonts: Bricolage Grotesque, Instrument Sans & Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet"
   />
 
@@ -44,8 +45,13 @@
             muted: '#5e5e5e',
             lilac: '#7bb6b9',
             mint: '#a7ced1',
+            peach: '#95bbd4',
+            sky: '#cadde9',
+            purple: '#3c6e71',
             lavender: '#d3e7e8',
             line: '#e8e8e8',
+            night: '#151515',
+            night2: '#202020',
             teal: '#3c6e71',
             darkbg: '#0c1617',
             darktext: '#d3e7e8',
@@ -53,17 +59,21 @@
             darkcard: '#101e27',
             'theme-knob-light': '#284b63',
             'theme-tick-active-light': '#284b63',
+            'theme-tick-faded-light': '#adadad',
             'theme-icon-light': '#f7f7f7',
             'theme-knob-dark': '#7bb6b9',
             'theme-tick-active-dark': '#7bb6b9',
+            'theme-tick-faded-dark': 'rgba(123, 182, 185, 0.4)',
             'theme-icon-dark': '#0c1617',
           },
           fontFamily: {
             display: ['"Bricolage Grotesque"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
             sans: ['"Instrument Sans"', 'sans-serif'],
+            acorn: ['"Bricolage Grotesque"', '"Instrument Serif"', 'sans-serif'],
           },
           boxShadow: {
-            card: '0 30px 60px -20px rgba(40,75,99,.18)',
+            card: '0 30px 60px -20px rgba(40,75,99,.25)',
             darkcard: '0 30px 60px -20px rgba(0,0,0,.5)',
           },
         },
@@ -71,10 +81,14 @@
     };
   </script>
 
+  <!-- Link ke style.css portofolio jika dibuka di folder website lokal -->
+  <link rel="stylesheet" href="style.css" />
+
   <!-- Library Eksternal: heic2any & JSZip -->
   <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
+  <!-- Embedded Portfolio CSS (Self-Contained agar identik di Canvas Preview & Lokal) -->
   <style>
     html {
       scroll-behavior: smooth;
@@ -95,7 +109,7 @@
       overflow-x: hidden;
     }
 
-    html.dark body {
+    .dark body {
       background-color: #0b0b0b;
       color: #f7f7f7;
     }
@@ -105,42 +119,255 @@
     }
 
     /* ============================================================
-       SUBTLE TOP ATMOSPHERIC GLOW
+       WELCOME CURTAIN & ENTRANCE ANIMATIONS
        ============================================================ */
-    .top-atmosphere {
-      position: relative;
-      overflow: hidden;
+    .welcome-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #f7f7f7;
+      pointer-events: none;
+      animation: welcomeCurtainFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
     }
 
-    .top-atmosphere-bg {
+    .dark .welcome-curtain {
+      background-color: #0c1617;
+    }
+
+    @keyframes welcomeCurtainFade {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes welcomeNav {
+      0% { opacity: 0; transform: translate3d(-50%, -24px, 0); }
+      100% { opacity: 1; transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes welcomeTitleLine1 {
+      0% { opacity: 0; transform: translate3d(0, 40px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes welcomeFadeUp {
+      0% { opacity: 0; transform: translate3d(0, 26px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes welcomeShapesBloom {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-blur-shapes {
+      animation: welcomeShapesBloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
+    }
+
+    .welcome-line {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .welcome-line-1 {
+      animation: welcomeTitleLine1 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    }
+
+    .welcome-sub {
+      animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+    }
+
+    .welcome-content {
+      animation: welcomeFadeUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+    }
+
+    /* ============================================================
+       HERO BLEND & ANIMATED BLUR SHAPES (PORTOFOLIO)
+       ============================================================ */
+    .hero-blend {
+      position: relative;
+      overflow: hidden;
+      background-color: #f7f7f7;
+      transition: background-color 0.5s ease;
+    }
+
+    .dark .hero-blend {
+      background-color: #0c1617;
+    }
+
+    .hero-sky-base {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background: linear-gradient(180deg, #d3e7e8 0%, #e8f0ec 38%, #f7f7f7 100%);
-      opacity: 0.72;
-      transition: background 0.5s ease, opacity 0.5s ease;
+      background: linear-gradient(180deg, #f7f7f7 0%, #e8f0ec 30%, #d3e7e8 60%, #a7ced1 100%);
+      transition: background 0.5s ease;
     }
 
-    html.dark .top-atmosphere-bg {
-      background: linear-gradient(180deg, #0c1617 0%, #101e27 45%, #0b0b0b 100%);
-      opacity: 0.95;
+    .dark .hero-sky-base {
+      background: linear-gradient(180deg, #0c1617 0%, #182c2d 25%, #284b63 50%, #3c6e71 75%, #30595b 100%);
+      filter: saturate(0.7) brightness(0.55);
+    }
+
+    .hero-shape {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+      will-change: transform;
+      transition: opacity 0.5s ease;
+      opacity: 0.65;
+    }
+
+    .dark .hero-shape {
+      opacity: 0.45;
+    }
+
+    .shape-1 {
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, rgba(167, 206, 209, 0.85) 0%, rgba(167, 206, 209, 0.35) 45%, transparent 72%);
+      top: -15%;
+      left: -15%;
+      animation: shapeFloat1 14s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      width: 48vw;
+      height: 48vw;
+      background: radial-gradient(circle, rgba(211, 231, 232, 0.85) 0%, rgba(211, 231, 232, 0.35) 45%, transparent 72%);
+      top: 15%;
+      right: -15%;
+      animation: shapeFloat2 17s ease-in-out infinite;
+    }
+
+    .shape-3 {
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, rgba(232, 240, 236, 0.85) 0%, rgba(232, 240, 236, 0.35) 45%, transparent 72%);
+      bottom: -20%;
+      left: 20%;
+      animation: shapeFloat3 15s ease-in-out infinite;
+    }
+
+    .shape-4 {
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, rgba(149, 187, 212, 0.75) 0%, rgba(149, 187, 212, 0.3) 45%, transparent 72%);
+      top: 30%;
+      left: 35%;
+      animation: shapeFloat4 19s ease-in-out infinite;
+    }
+
+    .shape-5 {
+      width: 38vw;
+      height: 38vw;
+      background: radial-gradient(circle, rgba(123, 182, 185, 0.75) 0%, rgba(123, 182, 185, 0.3) 45%, transparent 72%);
+      top: 0%;
+      left: 50%;
+      animation: shapeFloat5 16s ease-in-out infinite;
+    }
+
+    .dark .shape-1 {
+      background: radial-gradient(circle, rgba(60, 110, 113, 0.8) 0%, rgba(60, 110, 113, 0.3) 45%, transparent 72%);
+    }
+    .dark .shape-2 {
+      background: radial-gradient(circle, rgba(40, 75, 99, 0.8) 0%, rgba(40, 75, 99, 0.3) 45%, transparent 72%);
+    }
+    .dark .shape-3 {
+      background: radial-gradient(circle, rgba(96, 153, 190, 0.75) 0%, rgba(96, 153, 190, 0.25) 45%, transparent 72%);
+    }
+    .dark .shape-4 {
+      background: radial-gradient(circle, rgba(167, 206, 209, 0.65) 0%, rgba(167, 206, 209, 0.2) 45%, transparent 72%);
+    }
+    .dark .shape-5 {
+      background: radial-gradient(circle, rgba(123, 182, 185, 0.7) 0%, rgba(123, 182, 185, 0.25) 45%, transparent 72%);
+    }
+
+    @keyframes shapeFloat1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(18%, 12%) rotate(45deg) scale(1.1); }
+      50% { transform: translate(8%, 28%) rotate(90deg) scale(0.95); }
+      75% { transform: translate(-12%, 15%) rotate(135deg) scale(1.05); }
+    }
+    @keyframes shapeFloat2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(-15%, 10%) rotate(-30deg) scale(1.08); }
+      50% { transform: translate(-25%, -8%) rotate(-60deg) scale(0.92); }
+      75% { transform: translate(-8%, -18%) rotate(-90deg) scale(1.05); }
+    }
+    @keyframes shapeFloat3 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(12%, -15%) rotate(60deg) scale(1.12); }
+      50% { transform: translate(25%, -5%) rotate(120deg) scale(0.9); }
+      75% { transform: translate(10%, 10%) rotate(180deg) scale(1.06); }
+    }
+    @keyframes shapeFloat4 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.95); }
+      25% { transform: translate(-10%, -20%) rotate(-40deg) scale(1.15); }
+      50% { transform: translate(15%, -12%) rotate(-80deg) scale(0.9); }
+      75% { transform: translate(-5%, 8%) rotate(-120deg) scale(1.1); }
+    }
+    @keyframes shapeFloat5 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(20%, 18%) rotate(30deg) scale(1.05); }
+      50% { transform: translate(5%, 30%) rotate(60deg) scale(0.98); }
+      75% { transform: translate(-15%, 12%) rotate(90deg) scale(1.08); }
+    }
+
+    .hero-soft-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(247, 247, 247, 0) 40%, rgba(247, 247, 247, 0.5) 100%);
+      transition: background 0.5s ease;
+    }
+
+    .dark .hero-soft-overlay {
+      background: radial-gradient(ellipse 120% 80% at 50% 30%, rgba(12, 22, 23, 0) 40%, rgba(12, 22, 23, 0.4) 100%);
+    }
+
+    .hero-blend-title {
+      font-family: 'Bricolage Grotesque', "Instrument Serif", sans-serif;
+      font-weight: 700;
+      color: #0c1617;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      transition: color 0.5s ease;
+    }
+
+    .dark .hero-blend-title {
+      color: #ffffff;
+    }
+
+    .hero-blend-subtitle {
+      color: #284b63;
+      transition: color 0.5s ease;
+    }
+
+    .dark .hero-blend-subtitle {
+      color: #d3e7e8;
+    }
+
+    .hero-bottom-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      background: linear-gradient(to bottom, rgba(247, 247, 247, 0) 0%, #f7f7f7 100%);
+      pointer-events: none;
+      z-index: 3;
+      transition: background 0.5s ease;
+    }
+
+    .dark .hero-bottom-fade {
+      background: linear-gradient(to bottom, rgba(11, 11, 11, 0) 0%, #0b0b0b 100%);
     }
 
     /* ============================================================
-       FLOATING GLASSMORPHIC NAVBAR (SAMA PERSIS DENGAN PORTOFOLIO)
+       FLOATING GLASSMORPHIC NAVBAR (PORTOFOLIO)
        ============================================================ */
-    @keyframes navIn {
-      from {
-        opacity: 0;
-        transform: translate3d(-50%, -24px, 0);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(-50%, 0, 0);
-      }
-    }
-
     .floating-nav {
       position: fixed;
       top: 16px;
@@ -162,7 +389,7 @@
       transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: 0 4px 20px rgba(40, 75, 99, 0.06);
       white-space: nowrap;
-      animation: navIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: welcomeNav 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
     }
 
     @media (min-width: 640px) {
@@ -173,7 +400,7 @@
       }
     }
 
-    html.dark .floating-nav {
+    .dark .floating-nav {
       color: #f7f7f7;
       background: rgba(11, 11, 11, 0.65);
       border: 1px solid rgba(232, 232, 232, 0.15);
@@ -203,7 +430,7 @@
       color: #3c6e71;
     }
 
-    html.dark .floating-nav .nav-item:hover {
+    .dark .floating-nav .nav-item:hover {
       background: rgba(255, 255, 255, 0.1);
       color: #7bb6b9;
     }
@@ -214,7 +441,7 @@
       box-shadow: 0 2px 8px rgba(40, 75, 99, 0.06);
     }
 
-    html.dark .floating-nav .nav-item.active {
+    .dark .floating-nav .nav-item.active {
       background: rgba(255, 255, 255, 0.15);
       color: #f7f7f7;
     }
@@ -244,7 +471,7 @@
       }
     }
 
-    html.dark .floating-nav .nav-item .badge {
+    .dark .floating-nav .nav-item .badge {
       border-color: rgba(232, 232, 232, 0.2);
       color: #f7f7f7;
       background: rgba(255, 255, 255, 0.08);
@@ -266,7 +493,7 @@
       }
     }
 
-    html.dark .floating-nav.scrolled {
+    .dark .floating-nav.scrolled {
       background: rgba(11, 11, 11, 0.95);
       border: 1px solid rgba(232, 232, 232, 0.15);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -287,13 +514,13 @@
       color: #353535;
     }
 
-    html.dark .floating-nav.scrolled .nav-item.active {
+    .dark .floating-nav.scrolled .nav-item.active {
       background: rgba(255, 255, 255, 0.1);
       color: #a7ced1;
     }
 
     /* ============================================================
-       CUSTOM RANGE SLIDER & CHECKERBOARD PREVIEW
+       CUSTOM SLIDER & CHECKERBOARD PREVIEW
        ============================================================ */
     input[type="range"].brand-slider {
       -webkit-appearance: none;
@@ -306,7 +533,7 @@
       transition: background 0.3s ease;
     }
 
-    html.dark input[type="range"].brand-slider {
+    .dark input[type="range"].brand-slider {
       background: #182c2d;
     }
 
@@ -323,7 +550,7 @@
       transition: transform 0.2s ease, background-color 0.3s ease;
     }
 
-    html.dark input[type="range"].brand-slider::-webkit-slider-thumb {
+    .dark input[type="range"].brand-slider::-webkit-slider-thumb {
       background: #7bb6b9;
       border-color: #0c1617;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
@@ -343,7 +570,7 @@
       box-shadow: 0 2px 8px rgba(40, 75, 99, 0.35);
     }
 
-    html.dark input[type="range"].brand-slider::-moz-range-thumb {
+    .dark input[type="range"].brand-slider::-moz-range-thumb {
       background: #7bb6b9;
       border-color: #0c1617;
     }
@@ -358,7 +585,7 @@
       background-position: 0 0, 0 7px, 7px -7px, -7px 0;
     }
 
-    html.dark .checkerboard {
+    .dark .checkerboard {
       background-image:
         linear-gradient(45deg, #182c2d 25%, transparent 25%),
         linear-gradient(-45deg, #182c2d 25%, transparent 25%),
@@ -367,7 +594,33 @@
     }
 
     /* ============================================================
-       THEME RULER SWITCHER (FOOTER — SAMA PERSIS DENGAN PORTOFOLIO)
+       PREVIEW MODAL (GAMBAR & VIDEO WEBM)
+       ============================================================ */
+    dialog.media-modal {
+      width: min(900px, calc(100vw - 24px));
+      max-height: calc(100dvh - 24px);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 32px;
+      overflow-y: auto;
+      background: #f7f7f7;
+      color: #0b0b0b;
+    }
+
+    .dark dialog.media-modal {
+      background: #0c1617;
+      color: #f7f7f7;
+      border: 1px solid rgba(232, 232, 232, 0.15);
+    }
+
+    dialog.media-modal::backdrop {
+      background: rgba(8, 15, 20, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ============================================================
+       THEME RULER SWITCHER (FOOTER — IDENTIK DENGAN PORTOFOLIO)
        ============================================================ */
     .tick {
       width: 2px;
@@ -391,7 +644,7 @@
       transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s ease;
     }
 
-    html.dark .theme-knob {
+    .dark .theme-knob {
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
@@ -406,11 +659,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto !important;
-      }
-      .floating-nav {
+      html { scroll-behavior: auto !important; }
+      .welcome-curtain { display: none !important; }
+      .floating-nav, .hero-blur-shapes, .welcome-line-1, .welcome-sub, .welcome-content, .hero-shape {
         animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -418,98 +672,143 @@
 
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Floating Glassmorphic Navbar (sama seperti index.html) -->
+  <!-- Welcome Curtain -->
+  <div class="welcome-curtain" aria-hidden="true"></div>
+
+  <!-- Floating Glassmorphic Navbar (Sesuai dengan website portofolio Anda) -->
   <nav class="floating-nav" id="floatingNav" aria-label="Navigasi utama">
-    <a href="index.html" class="nav-item active">Work <span class="badge hidden sm:inline-flex">/</span></a>
+    <a href="index.html" class="nav-item">Work <span class="badge hidden sm:inline-flex">/</span></a>
     <a href="about.html" class="nav-item">About</a>
-    <a href="#" class="nav-item">Play</a>
-    <a href="#" class="nav-item">Notes</a>
-    <a href="#" class="nav-item">Contact</a>
+    <a href="#converter" class="nav-item active">Play</a>
+    <a href="#pengaturan" class="nav-item">Notes</a>
+    <a href="#kontak" class="nav-item">Contact</a>
   </nav>
 
-  <!-- Minimalist Header dengan Subtle Atmospheric Glow -->
-  <header id="unggah" class="top-atmosphere pt-28 sm:pt-36 pb-8 sm:pb-12 scroll-mt-24">
-    <div class="top-atmosphere-bg" aria-hidden="true"></div>
-    <div class="relative z-10 mx-auto max-w-[1050px] px-5 sm:px-8 text-center">
-      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-teal dark:text-lilac mb-3 transition-colors duration-500">
-        100% LOKAL DI BROWSER · TANPA UNGGAH SERVER
+  <!-- Hero Section dengan Animated Blur Shapes (Sesuai tema website Anda) -->
+  <header class="hero-blend pt-24 sm:pt-32 pb-6">
+    <div class="hero-blur-shapes" style="position:absolute; inset:0; pointer-events:none; z-index:1;">
+      <div class="hero-shape shape-1" aria-hidden="true"></div>
+      <div class="hero-shape shape-2" aria-hidden="true"></div>
+      <div class="hero-shape shape-3" aria-hidden="true"></div>
+      <div class="hero-shape shape-4" aria-hidden="true"></div>
+      <div class="hero-shape shape-5" aria-hidden="true"></div>
+    </div>
+    <div class="hero-sky-base" aria-hidden="true"></div>
+    <div class="hero-soft-overlay" aria-hidden="true"></div>
+    <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-[106rem] px-6 pt-6 sm:pt-10 pb-14 sm:pb-20 flex flex-col items-center justify-center text-center min-h-[42vh] sm:min-h-[50vh]">
+      <p class="hero-blend-subtitle welcome-sub mb-3 text-[11px] sm:text-sm font-semibold tracking-[0.25em] uppercase">
+        MEDIA CONVERTER STUDIO · CLIENT-SIDE
       </p>
-      <h1 class="font-display font-extrabold text-forest dark:text-lime tracking-[-0.04em] leading-[1.02] text-[44px] sm:text-[72px] lg:text-[88px] transition-colors duration-500">
-        Image Converter.
+      <h1 class="font-acorn hero-blend-title text-[48px] sm:text-[92px] lg:text-[136px] xl:text-[152px]">
+        <span class="welcome-line welcome-line-1">Converter.</span>
       </h1>
-      <p class="mx-auto mt-4 sm:mt-6 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-muted dark:text-darkmuted transition-colors duration-500">
-        Ubah format PNG, JPEG, WebP, HEIC/HEIF, SVG, hingga BMP dalam sekali tarik. Cepat, privat, dan menjaga ketajaman visual.
+      <p class="hero-blend-subtitle welcome-sub mx-auto mt-5 sm:mt-8 max-w-2xl text-base sm:text-xl font-semibold leading-relaxed">
+        Ubah gambar (PNG, JPG, WebP, HEIC) dan video (MP4, MOV, MKV, AVI ke WebM) langsung di browser secara lokal tanpa mengunggah file ke server.
       </p>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-grow mx-auto w-full max-w-[1050px] px-5 sm:px-8 space-y-6 sm:space-y-8">
+  <main id="converter" class="welcome-content flex-grow mx-auto w-full max-w-[1050px] px-5 sm:px-8 space-y-6 sm:space-y-8 scroll-mt-24">
 
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-full max-w-md px-4 pointer-events-none"></div>
 
-    <!-- 1. Area Drag & Drop / Upload -->
-    <section aria-label="Area unggah gambar">
+    <!-- 1. Area Drag & Drop Multi-Media (Gambar & Video) -->
+    <section aria-label="Area unggah media">
       <div
         id="dropZone"
         role="button"
         tabindex="0"
-        aria-label="Pilih atau seret gambar ke sini"
+        aria-label="Pilih atau seret file gambar maupun video ke sini"
         class="group relative rounded-[28px] sm:rounded-[36px] border-2 border-dashed border-line dark:border-white/15 hover:border-forest dark:hover:border-lilac bg-white/85 dark:bg-[#151515]/90 p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 shadow-sm hover:shadow-card dark:hover:shadow-darkcard"
       >
-        <input type="file" id="fileInput" multiple accept="image/*,.heic,.heif" class="hidden" />
+        <input
+          type="file"
+          id="fileInput"
+          multiple
+          accept="image/*,.heic,.heif,video/*,.mp4,.mov,.mkv,.avi,.webm,.ogv"
+          class="hidden"
+        />
 
-        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
           </svg>
         </div>
 
         <h2 class="font-display font-bold text-xl sm:text-2xl text-ink dark:text-cream tracking-tight">
-          Seret &amp; lepas gambar di sini, atau <span class="text-forest dark:text-lilac underline decoration-2 underline-offset-4">pilih file</span>
+          Seret &amp; lepas gambar atau video di sini, atau <span class="text-forest dark:text-lilac underline decoration-2 underline-offset-4">pilih file</span>
         </h2>
-        <p class="mt-2 text-sm sm:text-base text-muted dark:text-darkmuted max-w-lg mx-auto">
-          Mendukung konversi batch untuk <strong>PNG, JPEG, WebP, HEIC/HEIF, SVG, BMP, dan GIF</strong>. Anda juga bisa menempel gambar langsung dengan <kbd class="px-1.5 py-0.5 text-xs rounded-md bg-alabaster_grey-900 dark:bg-white/10 border border-line dark:border-white/15 font-sans">Ctrl + V</kbd>.
+        <p class="mt-2 text-sm sm:text-base text-muted dark:text-darkmuted max-w-xl mx-auto">
+          Mendukung konversi batch untuk <strong>Gambar (PNG, JPEG, WebP, HEIC, SVG, BMP)</strong> dan <strong>Video (MP4, MOV, MKV, AVI → WebM)</strong>. Anda juga bisa menempel gambar langsung dengan <kbd class="px-1.5 py-0.5 text-xs rounded-md bg-alabaster_grey-900 dark:bg-white/10 border border-line dark:border-white/15 font-sans">Ctrl + V</kbd>.
         </p>
 
         <!-- Format Badges -->
         <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
-          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">PNG → WebP</span>
-          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">PNG → JPEG</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-lavender/70 dark:bg-stormy_teal-200 text-forest dark:text-lime border border-forest/15 dark:border-white/10">MP4 / MOV → WebM</span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">PNG → WebP / JPEG</span>
           <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">HEIC → PNG / JPG</span>
-          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">WebP → PNG</span>
+          <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster_grey-900 dark:bg-white/5 text-muted dark:text-darkmuted border border-line dark:border-white/10">MKV / AVI → WebM</span>
         </div>
       </div>
     </section>
 
-    <!-- 2. Kartu Pengaturan Konversi -->
+    <!-- 2. Kartu Pengaturan Konversi (Tab Gambar & Video ke WebM) -->
     <section
       id="pengaturan"
       aria-labelledby="settingsHeading"
       class="scroll-mt-24 rounded-[28px] sm:rounded-[36px] bg-white dark:bg-[#151515] border border-line dark:border-white/15 p-6 sm:p-8 shadow-sm transition-colors duration-500"
     >
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-line dark:border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-line dark:border-white/10">
         <div>
           <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-teal dark:text-lilac">KONFIGURASI OUTPUT</p>
           <h3 id="settingsHeading" class="font-display font-bold text-xl sm:text-2xl text-forest dark:text-lime mt-0.5">
             Pengaturan Konversi
           </h3>
         </div>
-        <button
-          type="button"
-          id="resetSettingsBtn"
-          class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-darkmuted hover:text-forest dark:hover:text-lime bg-alabaster_grey-900 dark:bg-white/5 border border-line dark:border-white/10 transition-colors"
-        >
-          Reset Bawaan
-        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Mode Switcher Tabs: Gambar vs Video ke WebM -->
+          <div role="tablist" aria-label="Kategori pengaturan media" class="inline-flex p-1 rounded-full bg-alabaster_grey-900 dark:bg-[#0c1617] border border-line dark:border-white/10">
+            <button
+              type="button"
+              id="tabImageBtn"
+              role="tab"
+              aria-selected="true"
+              class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm"
+            >
+              Pengaturan Gambar
+            </button>
+            <button
+              type="button"
+              id="tabVideoBtn"
+              role="tab"
+              aria-selected="false"
+              class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream"
+            >
+              Video → WebM
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="resetSettingsBtn"
+            class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-muted dark:text-darkmuted hover:text-forest dark:hover:text-lime bg-alabaster_grey-900 dark:bg-white/5 border border-line dark:border-white/10 transition-colors"
+          >
+            Reset
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-        <!-- Format Tujuan (Segmented Pills) -->
+      <!-- PANEL A: PENGATURAN KONVERSI GAMBAR -->
+      <div id="imageSettingsPanel" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Format Tujuan Gambar -->
         <div>
-          <span class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">Format Tujuan</span>
-          <div id="formatPills" role="group" aria-label="Pilih format tujuan" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-alabaster_grey-900 dark:bg-[#0c1617] border border-line dark:border-white/10">
+          <span class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">Format Tujuan Gambar</span>
+          <div id="formatPills" role="group" aria-label="Pilih format tujuan gambar" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-alabaster_grey-900 dark:bg-[#0c1617] border border-line dark:border-white/10">
             <button
               type="button"
               data-format="image/webp"
@@ -540,11 +839,11 @@
           </p>
         </div>
 
-        <!-- Kualitas Kompresi -->
+        <!-- Kualitas Kompresi Gambar -->
         <div id="qualityContainer" class="transition-opacity duration-300">
           <div class="flex items-center justify-between mb-2.5">
             <label for="qualitySlider" class="text-sm font-semibold text-ink dark:text-cream">
-              Kualitas Kompresi
+              Kualitas Kompresi Gambar
             </label>
             <span id="qualityValue" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">
               88%
@@ -558,7 +857,7 @@
           </p>
         </div>
 
-        <!-- Warna Latar Belakang Transparansi (Aktif untuk JPEG) -->
+        <!-- Warna Latar Belakang Transparansi (Untuk JPEG) -->
         <div id="bgColorContainer" class="opacity-45 pointer-events-none transition-opacity duration-300">
           <span class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">
             Latar Belakang Area Transparan
@@ -589,7 +888,7 @@
           </p>
         </div>
 
-        <!-- Ubah Dimensi Maksimal (Resize Opsional) -->
+        <!-- Ubah Dimensi Maksimal Gambar (Resize) -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <label for="enableResize" class="text-sm font-semibold text-ink dark:text-cream cursor-pointer select-none">
@@ -624,6 +923,106 @@
           </p>
         </div>
       </div>
+
+      <!-- PANEL B: PENGATURAN KONVERSI VIDEO KE WEBM -->
+      <div id="videoSettingsPanel" class="hidden grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Codec Video WebM -->
+        <div>
+          <span class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">Codec Output WebM</span>
+          <div id="videoCodecPills" role="group" aria-label="Pilih codec video WebM" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-alabaster_grey-900 dark:bg-[#0c1617] border border-line dark:border-white/10">
+            <button
+              type="button"
+              data-codec="auto"
+              aria-pressed="true"
+              class="vcodec-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm"
+            >
+              Otomatis
+            </button>
+            <button
+              type="button"
+              data-codec="vp9"
+              aria-pressed="false"
+              class="vcodec-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream"
+            >
+              VP9
+            </button>
+            <button
+              type="button"
+              data-codec="vp8"
+              aria-pressed="false"
+              class="vcodec-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream"
+            >
+              VP8
+            </button>
+          </div>
+          <p id="videoCodecDesc" class="text-xs text-muted dark:text-darkmuted mt-2">
+            Memilih codec WebM terbaik (VP9/VP8) yang didukung browser Anda secara otomatis.
+          </p>
+        </div>
+
+        <!-- Bitrate Video WebM -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <label for="videoBitrateSlider" class="text-sm font-semibold text-ink dark:text-cream">
+              Target Bitrate Video
+            </label>
+            <span id="videoBitrateValue" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">
+              4.0 Mbps
+            </span>
+          </div>
+          <div class="pt-2 pb-1">
+            <input type="range" id="videoBitrateSlider" min="1" max="12" step="0.5" value="4" class="brand-slider" />
+          </div>
+          <p class="text-xs text-muted dark:text-darkmuted mt-2">
+            2.5–5 Mbps ideal untuk video web &amp; katalog; 8–12 Mbps untuk detail tinggi.
+          </p>
+        </div>
+
+        <!-- Resolusi Maksimal Video -->
+        <div>
+          <label for="videoResolutionSelect" class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">
+            Resolusi Maksimal Output
+          </label>
+          <select
+            id="videoResolutionSelect"
+            class="w-full rounded-2xl border border-line dark:border-white/15 bg-alabaster_grey-900 dark:bg-[#0c1617] px-4 py-2.5 text-sm font-medium text-ink dark:text-cream focus:outline-none focus:border-forest dark:focus:border-lilac transition-colors"
+          >
+            <option value="original">Asli (Pertahankan Resolusi Sumber)</option>
+            <option value="1080">Full HD Maksimal (1080p)</option>
+            <option value="720">HD Maksimal (720p — Lebih Cepat &amp; Ringan)</option>
+            <option value="480">SD Maksimal (480p — Sangat Ringan)</option>
+          </select>
+          <p class="text-xs text-muted dark:text-darkmuted mt-2">
+            Hanya mengecilkan video jika melebihi batas resolusi pilihan (tidak membesarkan video kecil).
+          </p>
+        </div>
+
+        <!-- Pengaturan Audio Video -->
+        <div>
+          <span class="block text-sm font-semibold text-ink dark:text-cream mb-2.5">Trek Audio WebM</span>
+          <div id="videoAudioPills" role="group" aria-label="Pilih pengaturan audio video" class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-alabaster_grey-900 dark:bg-[#0c1617] border border-line dark:border-white/10">
+            <button
+              type="button"
+              data-audio="keep"
+              aria-pressed="true"
+              class="vaudio-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm"
+            >
+              Pertahankan Audio
+            </button>
+            <button
+              type="button"
+              data-audio="mute"
+              aria-pressed="false"
+              class="vaudio-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream"
+            >
+              Bisukan (Mute)
+            </button>
+          </div>
+          <p class="text-xs text-muted dark:text-darkmuted mt-2">
+            Pilih "Bisukan" untuk membuat loop video latar belakang web tanpa suara yang lebih hemat ukuran.
+          </p>
+        </div>
+      </div>
     </section>
 
     <!-- 3. Antrean & Daftar Hasil Konversi -->
@@ -631,7 +1030,7 @@
       <!-- Toolbar Aksi Massal -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[24px] sm:rounded-[28px] bg-white dark:bg-[#151515] border border-line dark:border-white/15 p-4 sm:px-6 sm:py-4 shadow-sm">
         <div class="flex items-center gap-3">
-          <h3 id="queueHeading" class="font-display font-bold text-lg text-ink dark:text-cream">Antrean File</h3>
+          <h3 id="queueHeading" class="font-display font-bold text-lg text-ink dark:text-cream">Antrean Media</h3>
           <span id="fileCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">
             0 File
           </span>
@@ -674,29 +1073,29 @@
       <div id="fileListContainer" class="grid grid-cols-1 gap-3"></div>
     </section>
 
-    <!-- 4. Ringkasan Singkat Privasi & Kemampuan -->
-    <section id="tentang" class="scroll-mt-24 pt-6 sm:pt-10">
+    <!-- 4. Ringkasan Fitur & Privasi -->
+    <section aria-label="Keunggulan konverter" class="pt-4 sm:pt-8">
       <div class="rounded-[28px] sm:rounded-[36px] bg-alabaster_grey-900 dark:bg-darkcard border border-line dark:border-white/10 p-6 sm:p-10 transition-colors duration-500">
         <div class="grid sm:grid-cols-3 gap-6 sm:gap-8">
           <div>
             <p class="font-display font-bold text-xl text-stormy_teal-600 dark:text-lilac mb-2">01</p>
-            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Privasi Terjaga</h4>
+            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">100% Sisi Klien</h4>
             <p class="text-sm text-muted dark:text-darkmuted leading-relaxed">
-              Seluruh proses decoding dan rendering dilakukan langsung oleh browser Anda. File tidak pernah dikirim ke server mana pun.
+              Seluruh proses decoding dan encoding gambar maupun video dikerjakan langsung oleh perangkat Anda tanpa unggah server.
             </p>
           </div>
           <div>
             <p class="font-display font-bold text-xl text-stormy_teal-600 dark:text-lilac mb-2">02</p>
-            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Dukungan HEIC &amp; Batch</h4>
+            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Video ke WebM</h4>
             <p class="text-sm text-muted dark:text-darkmuted leading-relaxed">
-              Konversi foto HEIC/HEIF dari perangkat Apple maupun puluhan aset PNG/SVG sekaligus, lalu unduh praktis dalam satu arsip ZIP.
+              Ubah MP4, MOV, MKV, atau AVI menjadi WebM dengan pilihan codec VP9/VP8, kontrol bitrate, serta opsi mempertahankan atau membisukan audio.
             </p>
           </div>
           <div>
             <p class="font-display font-bold text-xl text-stormy_teal-600 dark:text-lilac mb-2">03</p>
-            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Kendali Visual Presisi</h4>
+            <h4 class="font-display font-bold text-lg text-forest dark:text-lime mb-1.5">Batch &amp; Ekspor ZIP</h4>
             <p class="text-sm text-muted dark:text-darkmuted leading-relaxed">
-              Atur tingkat kompresi WebP/JPEG, ganti warna latar transparansi, serta sesuaikan dimensi piksel tanpa merusak proporsi.
+              Proses puluhan gambar PNG/HEIC dan klip video sekaligus, lalu unduh satu per satu atau gabungkan dalam satu file arsip ZIP.
             </p>
           </div>
         </div>
@@ -705,29 +1104,64 @@
 
   </main>
 
-  <!-- Footer dengan Interactive 24-Tick Day/Night Ruler Slider -->
-  <footer class="mx-auto w-full max-w-[1050px] px-6 pt-20 sm:pt-28 pb-16 text-base sm:text-lg font-medium text-muted dark:text-darkmuted transition-colors duration-500">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between mb-12">
-      <p>© 2026 Angger • <span class="text-forest dark:text-lime font-semibold">Image Converter</span></p>
-      <p class="text-xs sm:text-sm text-muted dark:text-darkmuted">
-        Geser penggaris waktu di bawah untuk beralih tema Siang / Malam
-      </p>
+  <!-- Modal Pratinjau Hasil (Gambar & Video WebM) -->
+  <dialog id="previewModal" class="media-modal" aria-labelledby="pmTitle">
+    <div class="p-5 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div class="min-w-0">
+          <p id="pmMeta" class="text-[11px] font-semibold tracking-[0.2em] uppercase text-teal dark:text-lilac"></p>
+          <h3 id="pmTitle" class="font-display text-xl sm:text-2xl font-bold text-forest dark:text-lime truncate mt-0.5"></h3>
+        </div>
+        <button
+          type="button"
+          id="pmClose"
+          aria-label="Tutup pratinjau"
+          class="w-10 h-10 rounded-full bg-forest text-cream dark:bg-lilac dark:text-darkbg font-bold flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="pmBody" class="rounded-2xl overflow-hidden bg-black/5 dark:bg-black/40 border border-line dark:border-white/10 flex items-center justify-center min-h-[260px] max-h-[68vh]"></div>
+    </div>
+  </dialog>
+
+  <!-- Footer Portofolio Anda dengan 24-Tick Day/Night Ruler Slider -->
+  <footer
+    id="kontak"
+    class="mx-auto w-full max-w-[1100px] px-6 pt-20 sm:pt-32 pb-16 text-base sm:text-xl font-medium text-muted dark:text-darkmuted transition-colors duration-500"
+  >
+    <div class="flex flex-col gap-10 sm:flex-row sm:justify-between mb-16">
+      <p>© 2026 Angger • <a href="index.html" class="hover:text-forest dark:hover:text-lime">Jakarta</a></p>
+      <div class="flex gap-10 sm:gap-14">
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Elsewhere</p>
+          <ul class="mt-4 sm:mt-10 space-y-2 sm:space-y-3 text-sm sm:text-base">
+            <li><a href="https://instagram.com/anggeruuuu" class="hover:text-forest dark:hover:text-lime">Instagram</a></li>
+            <li><a href="https://github.com/anggerou" class="hover:text-forest dark:hover:text-lime">Github</a></li>
+            <li><a href="https://www.linkedin.com/in/anggeruuuu/" class="hover:text-forest dark:hover:text-lime">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-display font-semibold text-forest dark:text-lime">Contact</p>
+          <ul class="mt-4 sm:mt-10 text-sm sm:text-base">
+            <li><a href="mailto:angger.shimo@gmail.com" class="hover:text-forest dark:hover:text-lime">Message</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-    <!-- 24-Hour Interactive Ruler Theme Switcher -->
     <div class="relative w-full max-w-[1050px] mx-auto h-[100px]" id="ruler-container">
       <div
         id="knob"
         role="slider"
-        aria-label="Pengatur tema siang dan malam"
+        aria-label="Theme switcher"
         aria-valuemin="0"
         aria-valuemax="23"
-        aria-valuenow="12"
+        aria-valuenow="0"
         tabindex="0"
         class="w-[50px] h-[50px] rounded-full bg-theme-knob-light dark:bg-theme-knob-dark cursor-grab active:cursor-grabbing flex items-center justify-center z-20 theme-knob"
         style="transform: translate3d(0px, 0, 0);"
       >
-        <!-- Sun Icon (Light Mode) -->
         <svg id="icon-sun" class="w-6 h-6 text-theme-icon-light dark:hidden pointer-events-none" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"></circle>
@@ -741,7 +1175,6 @@
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
 
-        <!-- Moon Icon (Dark Mode) -->
         <svg id="icon-moon" class="w-6 h-6 text-theme-icon-dark hidden dark:block pointer-events-none"
           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
           stroke-linejoin="round">
@@ -756,11 +1189,10 @@
   <!-- Script Aplikasi & Interaksi Tema -->
   <script>
     /* ============================================================
-       1) FLOATING NAVBAR SCROLL & ACTIVE PILL STATE
+       1) NAVBAR SCROLL STATE & WELCOME CURTAIN CLEANUP
        ============================================================ */
     (function () {
       const nav = document.getElementById('floatingNav');
-      const navItems = nav.querySelectorAll('.nav-item');
       let ticking = false;
 
       function updateScrollUI() {
@@ -777,14 +1209,19 @@
         }
       }, { passive: true });
 
-      navItems.forEach((item) => {
-        item.addEventListener('click', () => {
-          navItems.forEach((n) => n.classList.remove('active'));
-          item.classList.add('active');
-        });
-      });
-
       updateScrollUI();
+
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          const curtain = document.querySelector('.welcome-curtain');
+          if (curtain) curtain.remove();
+          document.querySelectorAll('.welcome-line, .welcome-sub, .welcome-content, .floating-nav, .hero-blur-shapes').forEach(function (el) {
+            el.style.animation = 'none';
+            el.style.transform = '';
+            el.style.opacity = '';
+          });
+        }, 2200);
+      });
     })();
 
     /* ============================================================
@@ -821,8 +1258,7 @@
         maxX = containerWidth - padding;
 
         ticks.forEach((tick, i) => {
-          const x = minX + (i * step);
-          tick.style.left = `${x}px`;
+          tick.style.left = `${minX + (i * step)}px`;
         });
 
         applyKnobPosition(currentX, false);
@@ -1008,23 +1444,34 @@
     })();
 
     /* ============================================================
-       3) LOGIKA KONVERTER GAMBAR (100% SISI KLIEN)
+       3) LOGIKA KONVERTER MEDIA TERPADU (GAMBAR & VIDEO KE WEBM)
        ============================================================ */
     (function () {
       const state = {
         files: [],
+        activeSettingsTab: 'image',
+        // Pengaturan Gambar
         targetFormat: 'image/webp',
         quality: 0.88,
         bgColor: '#ffffff',
         enableResize: false,
         resizeWidth: null,
         resizeHeight: null,
+        // Pengaturan Video ke WebM
+        videoCodec: 'auto',
+        videoBitrateMbps: 4.0,
+        videoMaxHeight: 'original',
+        videoAudio: 'keep',
         isProcessingBatch: false,
       };
 
       const els = {
         dropZone: document.getElementById('dropZone'),
         fileInput: document.getElementById('fileInput'),
+        tabImageBtn: document.getElementById('tabImageBtn'),
+        tabVideoBtn: document.getElementById('tabVideoBtn'),
+        imageSettingsPanel: document.getElementById('imageSettingsPanel'),
+        videoSettingsPanel: document.getElementById('videoSettingsPanel'),
         formatPills: document.querySelectorAll('.fmt-pill'),
         formatDesc: document.getElementById('formatDesc'),
         qualityContainer: document.getElementById('qualityContainer'),
@@ -1038,21 +1485,37 @@
         resizeInputs: document.getElementById('resizeInputs'),
         resizeWidth: document.getElementById('resizeWidth'),
         resizeHeight: document.getElementById('resizeHeight'),
+        videoCodecPills: document.querySelectorAll('.vcodec-pill'),
+        videoCodecDesc: document.getElementById('videoCodecDesc'),
+        videoBitrateSlider: document.getElementById('videoBitrateSlider'),
+        videoBitrateValue: document.getElementById('videoBitrateValue'),
+        videoResolutionSelect: document.getElementById('videoResolutionSelect'),
+        videoAudioPills: document.querySelectorAll('.vaudio-pill'),
         resetSettingsBtn: document.getElementById('resetSettingsBtn'),
         queueSection: document.getElementById('antrean'),
-        navQueuePill: document.getElementById('navQueuePill'),
         fileCountBadge: document.getElementById('fileCountBadge'),
         clearAllBtn: document.getElementById('clearAllBtn'),
         convertAllBtn: document.getElementById('convertAllBtn'),
         downloadZipBtn: document.getElementById('downloadZipBtn'),
         fileListContainer: document.getElementById('fileListContainer'),
         toastContainer: document.getElementById('toastContainer'),
+        previewModal: document.getElementById('previewModal'),
+        pmMeta: document.getElementById('pmMeta'),
+        pmTitle: document.getElementById('pmTitle'),
+        pmBody: document.getElementById('pmBody'),
+        pmClose: document.getElementById('pmClose'),
       };
 
       const FORMAT_DESCRIPTIONS = {
         'image/webp': 'Ukuran file sangat ringan dengan kualitas tajam & mendukung transparansi.',
         'image/jpeg': 'Kompatibilitas universal untuk semua perangkat, dokumen, dan media sosial.',
         'image/png': 'Kompresi lossless (tanpa penurunan kualitas) dengan transparansi penuh.',
+      };
+
+      const CODEC_DESCRIPTIONS = {
+        auto: 'Memilih codec WebM terbaik (VP9/VP8) yang didukung browser Anda secara otomatis.',
+        vp9: 'Kompresi modern lebih efisien dengan kualitas tinggi (ukuran file lebih kecil).',
+        vp8: 'Kompatibilitas maksimal dan proses encoding lebih ringan di perangkat lama.',
       };
 
       function showToast(message, type = 'info') {
@@ -1078,16 +1541,23 @@
         setTimeout(() => {
           toast.classList.add('opacity-0', 'translate-y-3');
           setTimeout(() => toast.remove(), 300);
-        }, 4000);
+        }, 4200);
       }
 
       function formatBytes(bytes, decimals = 2) {
-        if (bytes === 0) return '0 B';
+        if (!bytes || bytes === 0) return '0 B';
         const k = 1024;
         const dm = decimals < 0 ? 0 : decimals;
         const sizes = ['B', 'KB', 'MB', 'GB'];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
         return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+      }
+
+      function formatDuration(sec) {
+        if (!sec || !isFinite(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
       }
 
       function getExtensionFromMime(mime) {
@@ -1106,6 +1576,40 @@
         const type = (file.type || '').toLowerCase();
         return name.endsWith('.heic') || name.endsWith('.heif') || type === 'image/heic' || type === 'image/heif';
       }
+
+      function isVideoFile(file) {
+        const name = file.name.toLowerCase();
+        const type = (file.type || '').toLowerCase();
+        if (type.startsWith('video/')) return true;
+        return /\.(mp4|mov|m4v|mkv|avi|webm|ogv|3gp|wmv|flv)$/i.test(name);
+      }
+
+      function switchSettingsTab(tab) {
+        state.activeSettingsTab = tab;
+        const isImg = tab === 'image';
+
+        els.tabImageBtn.setAttribute('aria-selected', isImg ? 'true' : 'false');
+        els.tabVideoBtn.setAttribute('aria-selected', !isImg ? 'true' : 'false');
+
+        if (isImg) {
+          els.tabImageBtn.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm';
+          els.tabVideoBtn.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream';
+          els.imageSettingsPanel.classList.remove('hidden');
+          els.imageSettingsPanel.classList.add('grid');
+          els.videoSettingsPanel.classList.add('hidden');
+          els.videoSettingsPanel.classList.remove('grid');
+        } else {
+          els.tabVideoBtn.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm';
+          els.tabImageBtn.className = 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream';
+          els.videoSettingsPanel.classList.remove('hidden');
+          els.videoSettingsPanel.classList.add('grid');
+          els.imageSettingsPanel.classList.add('hidden');
+          els.imageSettingsPanel.classList.remove('grid');
+        }
+      }
+
+      els.tabImageBtn.addEventListener('click', () => switchSettingsTab('image'));
+      els.tabVideoBtn.addEventListener('click', () => switchSettingsTab('video'));
 
       function updateSettingsUI() {
         const fmt = state.targetFormat;
@@ -1142,15 +1646,33 @@
         } else {
           els.resizeInputs.classList.add('opacity-45', 'pointer-events-none');
         }
+
+        // Video pills UI
+        els.videoCodecPills.forEach((pill) => {
+          const active = pill.dataset.codec === state.videoCodec;
+          pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+          pill.className = active
+            ? 'vcodec-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm'
+            : 'vcodec-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream';
+        });
+        els.videoCodecDesc.textContent = CODEC_DESCRIPTIONS[state.videoCodec] || '';
+
+        els.videoAudioPills.forEach((pill) => {
+          const active = pill.dataset.audio === state.videoAudio;
+          pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+          pill.className = active
+            ? 'vaudio-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all bg-forest text-cream dark:bg-lilac dark:text-darkbg shadow-sm'
+            : 'vaudio-pill py-2.5 px-3 rounded-xl text-sm font-semibold transition-all text-muted dark:text-darkmuted hover:text-ink dark:hover:text-cream';
+        });
       }
 
       let reconvertTimer = null;
-      function scheduleAutoReconvert() {
-        if (!state.files.some((f) => f.status === 'done')) return;
+      function scheduleAutoReconvertImages() {
+        if (!state.files.some((f) => f.mediaKind === 'image' && f.status === 'done')) return;
         clearTimeout(reconvertTimer);
         reconvertTimer = setTimeout(() => {
           state.files.forEach((item) => {
-            if (item.status === 'done') item.status = 'pending';
+            if (item.mediaKind === 'image' && item.status === 'done') item.status = 'pending';
           });
           convertAllFiles(true);
         }, 280);
@@ -1161,7 +1683,7 @@
           if (state.targetFormat === pill.dataset.format) return;
           state.targetFormat = pill.dataset.format;
           updateSettingsUI();
-          scheduleAutoReconvert();
+          scheduleAutoReconvertImages();
         });
       });
 
@@ -1169,7 +1691,7 @@
         const val = parseInt(e.target.value, 10);
         state.quality = val / 100;
         els.qualityValue.textContent = `${val}%`;
-        scheduleAutoReconvert();
+        scheduleAutoReconvertImages();
       });
 
       els.bgPresetBtns.forEach((btn) => {
@@ -1184,7 +1706,7 @@
           });
           btn.classList.remove('border', 'border-line', 'dark:border-white/15');
           btn.classList.add('border-2', 'border-forest', 'dark:border-lilac');
-          scheduleAutoReconvert();
+          scheduleAutoReconvertImages();
         });
       });
 
@@ -1194,22 +1716,47 @@
           b.classList.remove('border-2', 'border-forest', 'dark:border-lilac');
           b.classList.add('border', 'border-line', 'dark:border-white/15');
         });
-        scheduleAutoReconvert();
+        scheduleAutoReconvertImages();
       });
 
       els.enableResize.addEventListener('change', () => {
         updateSettingsUI();
-        scheduleAutoReconvert();
+        scheduleAutoReconvertImages();
       });
 
       els.resizeWidth.addEventListener('input', (e) => {
         state.resizeWidth = e.target.value ? parseInt(e.target.value, 10) : null;
-        scheduleAutoReconvert();
+        scheduleAutoReconvertImages();
       });
 
       els.resizeHeight.addEventListener('input', (e) => {
         state.resizeHeight = e.target.value ? parseInt(e.target.value, 10) : null;
-        scheduleAutoReconvert();
+        scheduleAutoReconvertImages();
+      });
+
+      // Video Settings Listeners
+      els.videoCodecPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.videoCodec = pill.dataset.codec;
+          updateSettingsUI();
+        });
+      });
+
+      els.videoBitrateSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        state.videoBitrateMbps = val;
+        els.videoBitrateValue.textContent = `${val.toFixed(1)} Mbps`;
+      });
+
+      els.videoResolutionSelect.addEventListener('change', (e) => {
+        state.videoMaxHeight = e.target.value;
+      });
+
+      els.videoAudioPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.videoAudio = pill.dataset.audio;
+          updateSettingsUI();
+        });
       });
 
       els.resetSettingsBtn.addEventListener('click', () => {
@@ -1224,12 +1771,21 @@
         els.resizeHeight.value = '';
         state.resizeWidth = null;
         state.resizeHeight = null;
+
+        state.videoCodec = 'auto';
+        state.videoBitrateMbps = 4.0;
+        els.videoBitrateSlider.value = 4;
+        els.videoBitrateValue.textContent = '4.0 Mbps';
+        state.videoMaxHeight = 'original';
+        els.videoResolutionSelect.value = 'original';
+        state.videoAudio = 'keep';
+
         updateSettingsUI();
-        scheduleAutoReconvert();
-        showToast('Pengaturan dikembalikan ke bawaan.', 'info');
+        scheduleAutoReconvertImages();
+        showToast('Pengaturan gambar & video dikembalikan ke bawaan.', 'info');
       });
 
-      // Upload Events (Click, Keyboard, Drag & Drop, Paste)
+      // Upload Events
       els.dropZone.addEventListener('click', () => els.fileInput.click());
       els.dropZone.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -1268,46 +1824,138 @@
         }
       });
 
-      function handleFilesAdded(fileList) {
-        const validFiles = Array.from(fileList).filter((file) => {
-          const isImg = file.type.startsWith('image/');
-          const isHeic = isHeicFile(file);
-          if (!isImg && !isHeic) {
-            showToast(`"${file.name}" dilewati (bukan file gambar).`, 'warning');
-            return false;
+      function extractVideoThumbnail(file) {
+        return new Promise((resolve) => {
+          const url = URL.createObjectURL(file);
+          const video = document.createElement('video');
+          video.preload = 'metadata';
+          video.muted = true;
+          video.playsInline = true;
+
+          const cleanup = () => {
+            URL.revokeObjectURL(url);
+            video.remove();
+          };
+
+          video.onloadedmetadata = () => {
+            video.currentTime = Math.min(0.25, (video.duration || 1) * 0.1);
+          };
+
+          video.onseeked = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              const vw = video.videoWidth || 320;
+              const vh = video.videoHeight || 180;
+              const scale = Math.min(1, 240 / Math.max(vw, vh));
+              canvas.width = Math.max(1, Math.round(vw * scale));
+              canvas.height = Math.max(1, Math.round(vh * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+              const thumb = canvas.toDataURL('image/jpeg', 0.8);
+              const info = {
+                thumb,
+                duration: video.duration || 0,
+                resolution: `${vw}×${vh}`,
+              };
+              cleanup();
+              resolve(info);
+            } catch (_) {
+              cleanup();
+              resolve({ thumb: null, duration: video.duration || 0, resolution: '' });
+            }
+          };
+
+          video.onerror = () => {
+            cleanup();
+            resolve({ thumb: null, duration: 0, resolution: '' });
+          };
+
+          video.src = url;
+        });
+      }
+
+      async function handleFilesAdded(fileList) {
+        let addedVideoCount = 0;
+        let addedImageCount = 0;
+
+        for (const file of Array.from(fileList)) {
+          const isVid = isVideoFile(file);
+          const isHeic = !isVid && isHeicFile(file);
+          const isImg = !isVid && (file.type.startsWith('image/') || isHeic);
+
+          if (!isImg && !isVid) {
+            showToast(`"${file.name}" dilewati (format tidak didukung).`, 'warning');
+            continue;
           }
-          return true;
-        });
 
-        if (validFiles.length === 0) return;
+          const id = 'media_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          const rawExt = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : (isVid ? 'VIDEO' : 'IMG');
 
-        validFiles.forEach((file) => {
-          const heicFlag = isHeicFile(file);
-          const id = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-          const previewUrl = heicFlag ? null : URL.createObjectURL(file);
-          const rawExt = file.name.includes('.') ? file.name.split('.').pop().toUpperCase() : 'IMG';
+          if (isVid) {
+            addedVideoCount++;
+            const item = {
+              id,
+              file,
+              mediaKind: 'video',
+              name: file.name || `video-${Date.now()}.mp4`,
+              originalSize: file.size,
+              originalType: rawExt,
+              previewUrl: null,
+              videoMeta: '',
+              progress: 0,
+              status: 'pending',
+              outputBlob: null,
+              outputUrl: null,
+              outputSize: 0,
+              outputName: '',
+              errorMsg: '',
+            };
+            state.files.push(item);
+            renderFileList();
 
-          state.files.push({
-            id,
-            file,
-            name: file.name || `gambar-${Date.now()}.png`,
-            originalSize: file.size,
-            originalType: heicFlag ? 'HEIC' : (file.type.split('/')[1]?.toUpperCase() || rawExt),
-            previewUrl,
-            status: 'pending',
-            outputBlob: null,
-            outputUrl: null,
-            outputSize: 0,
-            outputName: '',
-            errorMsg: '',
-            isHeic: heicFlag,
-          });
-        });
+            extractVideoThumbnail(file).then((meta) => {
+              item.previewUrl = meta.thumb;
+              const parts = [];
+              if (meta.resolution) parts.push(meta.resolution);
+              if (meta.duration) parts.push(formatDuration(meta.duration));
+              item.videoMeta = parts.join(' • ');
+              renderFileList();
+            });
+          } else {
+            addedImageCount++;
+            const previewUrl = isHeic ? null : URL.createObjectURL(file);
+            state.files.push({
+              id,
+              file,
+              mediaKind: 'image',
+              name: file.name || `gambar-${Date.now()}.png`,
+              originalSize: file.size,
+              originalType: isHeic ? 'HEIC' : (file.type.split('/')[1]?.toUpperCase() || rawExt),
+              previewUrl,
+              status: 'pending',
+              outputBlob: null,
+              outputUrl: null,
+              outputSize: 0,
+              outputName: '',
+              errorMsg: '',
+              isHeic,
+            });
+          }
+        }
+
+        if (addedVideoCount > 0 && addedImageCount === 0) {
+          switchSettingsTab('video');
+        } else if (addedImageCount > 0 && addedVideoCount === 0) {
+          switchSettingsTab('image');
+        }
 
         renderFileList();
         convertAllFiles(true);
       }
 
+      /* ------------------------------------------------------------
+         PEMROSESAN GAMBAR (HTML5 CANVAS + HEIC2ANY)
+         ------------------------------------------------------------ */
       function loadImageFromBlob(blob) {
         return new Promise((resolve, reject) => {
           const url = URL.createObjectURL(blob);
@@ -1324,7 +1972,7 @@
         });
       }
 
-      async function processSingleFile(item) {
+      async function processSingleImage(item) {
         try {
           let sourceBlob = item.file;
 
@@ -1396,9 +2044,7 @@
             }, state.targetFormat, qualityArg);
           });
 
-          if (item.outputUrl) {
-            URL.revokeObjectURL(item.outputUrl);
-          }
+          if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
 
           const ext = getExtensionFromMime(state.targetFormat);
           item.outputBlob = outputBlob;
@@ -1408,12 +2054,219 @@
           item.status = 'done';
           item.errorMsg = '';
         } catch (err) {
-          console.error('Gagal memproses:', item.name, err);
+          console.error('Gagal memproses gambar:', item.name, err);
           item.status = 'error';
           item.errorMsg = err.message || 'Gagal mengonversi gambar.';
         }
 
         renderFileList();
+      }
+
+      /* ------------------------------------------------------------
+         PEMROSESAN VIDEO KE WEBM (VIDEO + CANVAS + MEDIARECORDER)
+         ------------------------------------------------------------ */
+      function getSupportedWebmMimeType(preferredCodec) {
+        if (typeof MediaRecorder === 'undefined') return '';
+
+        const vp9Candidates = [
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp9,vorbis',
+          'video/webm;codecs=vp9',
+        ];
+        const vp8Candidates = [
+          'video/webm;codecs=vp8,opus',
+          'video/webm;codecs=vp8,vorbis',
+          'video/webm;codecs=vp8',
+        ];
+        const genericCandidates = ['video/webm'];
+
+        let ordered = [];
+        if (preferredCodec === 'vp9') {
+          ordered = [...vp9Candidates, ...vp8Candidates, ...genericCandidates];
+        } else if (preferredCodec === 'vp8') {
+          ordered = [...vp8Candidates, ...vp9Candidates, ...genericCandidates];
+        } else {
+          ordered = [...vp9Candidates, ...vp8Candidates, ...genericCandidates];
+        }
+
+        return ordered.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+      }
+
+      function processSingleVideoToWebm(item) {
+        return new Promise((resolve) => {
+          const mimeType = getSupportedWebmMimeType(state.videoCodec);
+          if (!mimeType) {
+            item.status = 'error';
+            item.errorMsg = 'Browser ini tidak mendukung perekaman WebM (MediaRecorder).';
+            renderFileList();
+            resolve();
+            return;
+          }
+
+          item.status = 'converting';
+          item.progress = 1;
+          renderFileList();
+
+          const sourceUrl = URL.createObjectURL(item.file);
+          const video = document.createElement('video');
+          video.src = sourceUrl;
+          video.playsInline = true;
+          video.preload = 'auto';
+          video.crossOrigin = 'anonymous';
+          video.muted = false;
+          video.volume = 1.0;
+
+          let audioCtx = null;
+          let progressTimer = null;
+          let frameRaf = null;
+          let finished = false;
+
+          const cleanup = () => {
+            if (progressTimer) clearInterval(progressTimer);
+            if (frameRaf) cancelAnimationFrame(frameRaf);
+            if (audioCtx && audioCtx.state !== 'closed') {
+              audioCtx.close().catch(() => {});
+            }
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+            URL.revokeObjectURL(sourceUrl);
+          };
+
+          video.onerror = () => {
+            if (finished) return;
+            finished = true;
+            cleanup();
+            item.status = 'error';
+            item.errorMsg = 'Codec video sumber (mis. HEVC/H.265) tidak dapat diputar oleh browser.';
+            renderFileList();
+            resolve();
+          };
+
+          video.onloadedmetadata = async () => {
+            try {
+              const origW = video.videoWidth || 1280;
+              const origH = video.videoHeight || 720;
+              let outW = origW;
+              let outH = origH;
+
+              if (state.videoMaxHeight !== 'original') {
+                const maxH = parseInt(state.videoMaxHeight, 10);
+                if (origH > maxH) {
+                  const ratio = maxH / origH;
+                  outH = Math.round((origH * ratio) / 2) * 2;
+                  outW = Math.round((origW * ratio) / 2) * 2;
+                }
+              }
+
+              const canvas = document.createElement('canvas');
+              canvas.width = outW;
+              canvas.height = outH;
+              const ctx = canvas.getContext('2d');
+
+              const canvasStream = canvas.captureStream(30);
+              const combinedTracks = [...canvasStream.getVideoTracks()];
+
+              // Tangkap audio video melalui Web Audio API agar tidak terdengar di speaker saat rendering namun terekam ke WebM
+              if (state.videoAudio === 'keep') {
+                try {
+                  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                  if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                    const sourceNode = audioCtx.createMediaElementSource(video);
+                    const destNode = audioCtx.createMediaStreamDestination();
+                    sourceNode.connect(destNode);
+                    destNode.stream.getAudioTracks().forEach((track) => combinedTracks.push(track));
+                  }
+                } catch (audioErr) {
+                  console.warn('Audio track tidak tersedia atau dilewati:', audioErr);
+                }
+              } else {
+                video.muted = true;
+              }
+
+              const combinedStream = new MediaStream(combinedTracks);
+              const chunks = [];
+              const recorder = new MediaRecorder(combinedStream, {
+                mimeType,
+                videoBitsPerSecond: Math.round(state.videoBitrateMbps * 1_000_000),
+              });
+
+              recorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+              };
+
+              recorder.onstop = () => {
+                if (finished) return;
+                finished = true;
+                cleanup();
+
+                const webmBlob = new Blob(chunks, { type: 'video/webm' });
+                if (webmBlob.size === 0) {
+                  item.status = 'error';
+                  item.errorMsg = 'Hasil encoding WebM kosong. Coba pilih codec VP8.';
+                } else {
+                  if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
+                  item.outputBlob = webmBlob;
+                  item.outputUrl = URL.createObjectURL(webmBlob);
+                  item.outputSize = webmBlob.size;
+                  item.outputName = replaceExtension(item.name, 'webm');
+                  item.progress = 100;
+                  item.status = 'done';
+                  item.errorMsg = '';
+                }
+                renderFileList();
+                resolve();
+              };
+
+              const drawFrame = () => {
+                if (video.paused || video.ended) return;
+                ctx.drawImage(video, 0, 0, outW, outH);
+                frameRaf = requestAnimationFrame(drawFrame);
+              };
+
+              video.onended = () => {
+                ctx.drawImage(video, 0, 0, outW, outH);
+                if (recorder.state !== 'inactive') {
+                  recorder.stop();
+                }
+              };
+
+              progressTimer = setInterval(() => {
+                if (video.duration && isFinite(video.duration)) {
+                  const pct = Math.min(99, Math.max(1, Math.round((video.currentTime / video.duration) * 100)));
+                  if (pct !== item.progress) {
+                    item.progress = pct;
+                    const bar = document.getElementById(`prog_${item.id}`);
+                    const label = document.getElementById(`proglbl_${item.id}`);
+                    if (bar) bar.style.width = `${pct}%`;
+                    if (label) label.textContent = `Mengonversi ke WebM... ${pct}%`;
+                  }
+                }
+              }, 250);
+
+              recorder.start(250);
+              await video.play();
+              drawFrame();
+            } catch (err) {
+              if (finished) return;
+              finished = true;
+              cleanup();
+              item.status = 'error';
+              item.errorMsg = err.message || 'Gagal mengonversi video ke WebM.';
+              renderFileList();
+              resolve();
+            }
+          };
+        });
+      }
+
+      async function processSingleItem(item) {
+        if (item.mediaKind === 'video') {
+          await processSingleVideoToWebm(item);
+        } else {
+          await processSingleImage(item);
+        }
       }
 
       async function convertAllFiles(silent = false) {
@@ -1439,7 +2292,7 @@
 
         for (const item of state.files) {
           if (item.status !== 'done') {
-            await processSingleFile(item);
+            await processSingleItem(item);
             if (item.status === 'done') successCount++;
             else if (item.status === 'error') errorCount++;
           }
@@ -1456,7 +2309,7 @@
 
         if (!silent) {
           if (successCount > 0 && errorCount === 0) {
-            showToast(`${successCount} gambar berhasil dikonversi.`, 'success');
+            showToast(`${successCount} file berhasil dikonversi.`, 'success');
           } else if (errorCount > 0) {
             showToast(`${successCount} berhasil, ${errorCount} gagal diproses.`, 'warning');
           }
@@ -1516,11 +2369,43 @@
         }
       });
 
+      window.openMediaPreview = function (id) {
+        const item = state.files.find((f) => f.id === id);
+        if (!item || !item.outputUrl) return;
+
+        els.pmTitle.textContent = item.outputName;
+        els.pmMeta.textContent = `${item.mediaKind === 'video' ? 'VIDEO WEBM' : 'GAMBAR'} • ${formatBytes(item.outputSize)}`;
+
+        if (item.mediaKind === 'video') {
+          els.pmBody.innerHTML = `
+            <video src="${item.outputUrl}" controls autoplay loop playsinline class="w-full max-h-[65vh] rounded-xl bg-black"></video>
+          `;
+        } else {
+          els.pmBody.innerHTML = `
+            <img src="${item.outputUrl}" alt="${item.outputName}" class="max-w-full max-h-[65vh] object-contain checkerboard rounded-xl" />
+          `;
+        }
+
+        els.previewModal.showModal();
+      };
+
+      els.pmClose.addEventListener('click', () => {
+        els.pmBody.innerHTML = '';
+        els.previewModal.close();
+      });
+
+      els.previewModal.addEventListener('click', (e) => {
+        if (e.target === els.previewModal) {
+          els.pmBody.innerHTML = '';
+          els.previewModal.close();
+        }
+      });
+
       window.removeFile = function (id) {
         const idx = state.files.findIndex((f) => f.id === id);
         if (idx !== -1) {
           const item = state.files[idx];
-          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          if (item.previewUrl && item.previewUrl.startsWith('blob:')) URL.revokeObjectURL(item.previewUrl);
           if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
           state.files.splice(idx, 1);
           renderFileList();
@@ -1529,12 +2414,12 @@
 
       window.retrySingleFile = function (id) {
         const item = state.files.find((f) => f.id === id);
-        if (item) processSingleFile(item);
+        if (item) processSingleItem(item);
       };
 
       els.clearAllBtn.addEventListener('click', () => {
         state.files.forEach((item) => {
-          if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+          if (item.previewUrl && item.previewUrl.startsWith('blob:')) URL.revokeObjectURL(item.previewUrl);
           if (item.outputUrl) URL.revokeObjectURL(item.outputUrl);
         });
         state.files = [];
@@ -1546,29 +2431,34 @@
 
         if (total === 0) {
           els.queueSection.classList.add('hidden');
-          els.navQueuePill.classList.add('hidden');
           return;
         }
 
         els.queueSection.classList.remove('hidden');
-        els.navQueuePill.classList.remove('hidden');
-        els.navQueuePill.textContent = total;
         els.fileCountBadge.textContent = `${total} File`;
 
         const completedCount = state.files.filter((f) => f.status === 'done').length;
         els.downloadZipBtn.disabled = completedCount === 0;
 
         els.fileListContainer.innerHTML = state.files.map((item) => {
-          const displayUrl = item.outputUrl || item.previewUrl;
-          const thumbHtml = displayUrl
-            ? `<img src="${displayUrl}" alt="${item.name}" class="w-full h-full object-contain" />`
-            : `<span class="text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">HEIC</span>`;
+          const isVid = item.mediaKind === 'video';
+          const displayUrl = (!isVid && item.outputUrl) ? item.outputUrl : item.previewUrl;
+
+          let thumbHtml = '';
+          if (displayUrl) {
+            thumbHtml = `
+              <img src="${displayUrl}" alt="${item.name}" class="w-full h-full object-cover" />
+              ${isVid ? `<span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-xs">▶</span>` : ''}
+            `;
+          } else {
+            thumbHtml = `<span class="text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">${item.originalType}</span>`;
+          }
 
           let statusHtml = '';
           let actionHtml = '';
 
           if (item.status === 'pending') {
-            statusHtml = `<span class="text-xs font-medium text-muted dark:text-darkmuted">Menunggu antrean...</span>`;
+            statusHtml = `<span class="text-xs font-medium text-muted dark:text-darkmuted">Menunggu antrean... ${item.videoMeta ? `(${item.videoMeta})` : ''}</span>`;
             actionHtml = `
               <button type="button" onclick="retrySingleFile('${item.id}')" class="px-3.5 py-1.5 rounded-full bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime text-xs font-semibold hover:opacity-90 transition-opacity">
                 Konversi
@@ -1577,7 +2467,19 @@
           } else if (item.status === 'decoding_heic') {
             statusHtml = `<span class="text-xs font-medium text-teal dark:text-lilac">Mendekode HEIC...</span>`;
           } else if (item.status === 'converting') {
-            statusHtml = `<span class="text-xs font-medium text-forest dark:text-lime">Mengonversi...</span>`;
+            if (isVid) {
+              const pct = item.progress || 1;
+              statusHtml = `
+                <div class="w-full max-w-xs space-y-1">
+                  <span id="proglbl_${item.id}" class="block text-xs font-medium text-forest dark:text-lime">Mengonversi ke WebM... ${pct}%</span>
+                  <div class="w-full h-1.5 rounded-full bg-alabaster_grey-800 dark:bg-white/10 overflow-hidden">
+                    <div id="prog_${item.id}" class="h-full bg-forest dark:bg-lilac transition-all duration-200" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            } else {
+              statusHtml = `<span class="text-xs font-medium text-forest dark:text-lime">Mengonversi gambar...</span>`;
+            }
           } else if (item.status === 'done') {
             const diff = item.originalSize - item.outputSize;
             const percent = item.originalSize > 0 ? Math.round((Math.abs(diff) / item.originalSize) * 100) : 0;
@@ -1594,10 +2496,14 @@
                 <span class="text-muted/60">→</span>
                 <span class="font-semibold text-ink dark:text-cream">${formatBytes(item.outputSize)}</span>
                 <span class="px-2 py-0.5 rounded-full font-semibold ${badgeClass}">${badgeText}</span>
+                ${item.videoMeta ? `<span class="text-muted dark:text-darkmuted">• ${item.videoMeta}</span>` : ''}
               </div>
             `;
 
             actionHtml = `
+              <button type="button" onclick="openMediaPreview('${item.id}')" class="px-3 py-1.5 rounded-full bg-alabaster_grey-900 dark:bg-white/10 text-ink dark:text-cream hover:text-forest dark:hover:text-lime text-xs font-semibold transition-colors">
+                Pratinjau
+              </button>
               <a href="${item.outputUrl}" download="${item.outputName}" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-forest hover:bg-yale_blue-600 dark:bg-lilac dark:hover:bg-mint text-cream dark:text-darkbg text-xs font-semibold transition-colors">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -1614,10 +2520,14 @@
             `;
           }
 
+          const kindTag = isVid
+            ? `<span class="shrink-0 px-2 py-0.5 text-[10px] font-bold rounded-full bg-lavender dark:bg-stormy_teal-200 text-forest dark:text-lime">VIDEO • ${item.originalType}</span>`
+            : `<span class="shrink-0 px-2 py-0.5 text-[10px] font-bold rounded-full bg-alabaster_grey-900 dark:bg-white/10 text-muted dark:text-darkmuted">GAMBAR • ${item.originalType}</span>`;
+
           return `
             <div class="rounded-[24px] bg-white dark:bg-[#151515] border border-line dark:border-white/15 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 shadow-sm transition-colors">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-14 h-14 rounded-2xl checkerboard border border-line dark:border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+              <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                <div class="relative w-14 h-14 rounded-2xl checkerboard border border-line dark:border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
                   ${thumbHtml}
                 </div>
                 <div class="min-w-0 flex-1">
@@ -1625,9 +2535,7 @@
                     <p class="font-semibold text-sm text-ink dark:text-cream truncate" title="${item.name}">
                       ${item.status === 'done' ? item.outputName : item.name}
                     </p>
-                    <span class="shrink-0 px-2 py-0.5 text-[10px] font-bold rounded-full bg-alabaster_grey-900 dark:bg-white/10 text-muted dark:text-darkmuted">
-                      ${item.originalType}
-                    </span>
+                    ${kindTag}
                   </div>
                   <div class="mt-1">${statusHtml}</div>
                 </div>
@@ -1650,4 +2558,5 @@
     })();
   </script>
 </body>
+
 </html>
