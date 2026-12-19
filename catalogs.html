@@ -371,13 +371,15 @@
 
       // === KARTU UNGGULAN (Header Image) ===
       function featuredCardHTML(c) {
-        return `<div class="relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] ${c.bg}" aria-hidden="true">
+        return `<a href="https://drive.google.com/file/d/1No-LtTwo-_V5p6nMb-NkwuoM7o-F6Afu/view" target="_blank" rel="noopener noreferrer"
+          aria-label="Open ${c.title} in Google Drive"
+          class="relative block w-full text-left h-[360px] md:h-[560px] overflow-hidden rounded-3xl md:rounded-[52px] ${c.bg} cursor-pointer hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/10 transition-all duration-300">
           <img src="assets/headercatalog.webp" alt="${c.title}" class="absolute inset-0 w-full h-full object-cover object-center" loading="lazy" decoding="async" />
           <span class="absolute z-10 right-6 sm:right-14 top-6 sm:top-10 text-right text-[#2b4a4d]">
             <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em]">${c.category.toUpperCase()} · ${c.year}</span>
             <span class="block font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">${c.title}</span>
           </span>
-        </div>`;
+        </a>`;
       }
 
       // === KARTU BIASA (Grid) ===
