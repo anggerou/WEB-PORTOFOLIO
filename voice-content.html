@@ -885,118 +885,6 @@
 
   <main class="welcome-content mx-auto max-w-[106rem] px-4 sm:px-10">
 
-    <!-- FEATURED VIDEO SHOWREEL CARD -->
-    <section class="pt-6" aria-label="Featured Video Showreel">
-      <div
-        class="relative w-full overflow-hidden rounded-3xl md:rounded-[52px] bg-card-catalog text-white p-6 sm:p-12 lg:p-16 shadow-card dark:shadow-darkcard">
-
-        <!-- Header & Reel Switcher Tabs -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
-          <div>
-            <span class="block text-[10px] sm:text-sm font-semibold tracking-[.25em] text-lime uppercase">
-              FEATURED SHOWREEL · 2026
-            </span>
-            <h2 id="featuredReelHeading"
-              class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white mt-2">
-              Commercial &amp; Brand Reel
-            </h2>
-          </div>
-
-          <!-- Reel Switcher Pills -->
-          <div
-            class="inline-flex flex-wrap gap-2 p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 self-start lg:self-end"
-            role="group" aria-label="Switch featured reel">
-            <button type="button" data-featured-reel="commercial"
-              class="featured-reel-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#0c1617] transition">
-              Commercial &amp; Brand
-            </button>
-            <button type="button" data-featured-reel="social"
-              class="featured-reel-tab px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-white/85 hover:text-white transition">
-              Product &amp; Social Campaign
-            </button>
-          </div>
-        </div>
-
-        <!-- 16:9 Video Player Stage -->
-        <div
-          class="relative aspect-video w-full rounded-2xl sm:rounded-[32px] overflow-hidden bg-[#0c1617] border border-white/10 shadow-2xl">
-          <!-- Optional Native Video Element (Plug real .mp4 file via reel.videoSrc) -->
-          <video id="featuredNativeVideo" class="hidden absolute inset-0 w-full h-full object-cover"
-            playsinline></video>
-
-          <!-- Kinetic Motion Canvas Preview (Active when videoSrc is empty) -->
-          <canvas id="featuredReelCanvas" class="w-full h-full block"></canvas>
-
-          <!-- Top Scene Indicator -->
-          <div
-            class="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 flex items-center justify-between pointer-events-none">
-            <span id="featuredSceneBadge"
-              class="px-3.5 py-1.5 rounded-full bg-[#0c1617]/75 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wider text-lime">
-              SCENE 01 · AUTOMOTIVE LAUNCH
-            </span>
-            <span id="featuredDurationBadge"
-              class="px-3 py-1 rounded-full bg-[#0c1617]/75 backdrop-blur-md border border-white/15 font-mono text-xs text-white/85">
-              0:45
-            </span>
-          </div>
-
-          <!-- Kinetic Voiceover Subtitle Overlay -->
-          <div
-            class="absolute bottom-16 sm:bottom-20 left-4 right-4 sm:left-10 sm:right-10 flex justify-center pointer-events-none">
-            <p id="featuredSubtitleText"
-              class="px-5 py-2.5 rounded-2xl bg-[#0c1617]/80 backdrop-blur-md border border-white/10 text-white text-xs sm:text-base font-medium text-center max-w-2xl shadow-lg">
-              "Press play to watch the synced commercial voice over reel."
-            </p>
-          </div>
-
-          <!-- Center Large Play Trigger (Visible while paused) -->
-          <button type="button" id="featuredCenterPlay" aria-label="Play Featured Video Showreel"
-            class="absolute inset-0 flex items-center justify-center bg-[#0c1617]/25 hover:bg-[#0c1617]/15 transition group">
-            <span
-              class="w-16 h-16 sm:w-22 sm:h-22 rounded-full bg-white text-[#0c1617] flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform">
-              <svg class="w-7 h-7 sm:w-9 sm:h-9 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5.14v14l11-7-11-7z" />
-              </svg>
-            </span>
-          </button>
-
-          <!-- Bottom Integrated Player Bar -->
-          <div
-            class="absolute bottom-0 inset-x-0 px-4 sm:px-6 py-3 sm:py-4 bg-gradient-to-t from-[#0c1617]/95 via-[#0c1617]/75 to-transparent flex items-center gap-3 sm:gap-4">
-            <button type="button" id="featuredPlayBtn" aria-label="Play or Pause"
-              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition">
-              <svg class="icon-play w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5.14v14l11-7-11-7z" />
-              </svg>
-              <svg class="icon-pause hidden w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
-              </svg>
-            </button>
-
-            <span id="featuredTimeNow" class="font-mono text-xs text-white/85 w-10">0:00</span>
-
-            <input type="range" id="featuredScrubber" min="0" max="100" value="0" step="0.1"
-              aria-label="Seek featured reel" class="reel-scrubber flex-1" />
-
-            <span id="featuredTimeTotal" class="font-mono text-xs text-white/70 w-10 text-right">0:45</span>
-
-            <button type="button" id="featuredMuteBtn" aria-label="Mute or Unmute"
-              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition">
-              <svg id="featuredVolOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
-                viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
-              </svg>
-              <svg id="featuredVolOff" class="w-4 h-4 hidden text-lime" fill="none" stroke="currentColor"
-                stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6 4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- VIDEO SHOWCASE COLLECTION -->
     <section class="pt-20 sm:pt-32 text-center" id="showcaseSection">
@@ -1009,13 +897,8 @@
         Select a category or open any video project to watch the synced voice over in full 16:9 view.
       </p>
 
-      <!-- Filter Bar (Matched to catalogs.html) -->
-      <div class="mt-8 sm:mt-12 flex justify-center">
-        <div class="filter-bar" id="videoFilters" role="group" aria-label="Filter voice over videos"></div>
-      </div>
-
-      <!-- Asymmetric Editorial Grid (md:grid-cols-8 matching index.html & catalogs.html) -->
-      <div class="mt-12 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-left" id="videoGrid"
+      <!-- Portrait / 16:9 Video Grid -->
+      <div class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-left" id="videoGrid"
         aria-live="polite"></div>
     </section>
 
@@ -1034,10 +917,10 @@
         <button type="button" class="viewer-btn shrink-0" id="vvClose" aria-label="Close video">✕</button>
       </div>
 
-      <!-- 16:9 Video Player Stage -->
+      <!-- 9:16 Portrait Video Player Stage -->
       <div
-        class="relative aspect-video w-full mt-6 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0c1617] shadow-2xl border border-black/10 dark:border-white/10">
-        <video id="modalNativeVideo" class="hidden absolute inset-0 w-full h-full object-contain bg-black" playsinline></video>
+        class="relative aspect-[9/16] h-[64vh] max-h-[600px] mx-auto mt-6 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0c1617] shadow-2xl border border-black/10 dark:border-white/10">
+        <video id="modalNativeVideo" class="hidden absolute inset-0 w-full h-full object-cover" playsinline></video>
         <canvas id="modalVideoCanvas" class="w-full h-full block"></canvas>
 
         <!-- Kinetic Captions / Voiceover Script Overlay -->
@@ -1145,632 +1028,199 @@
   </footer>
 
   <script>
-    // ============================================================
-    // DATA VIDEO VOICE OVER SHOWCASE
-    // Tips: Isi properti `videoSrc` (misal: 'assets/videos/reel1.mp4')
-    // untuk memutar file video asli, atau biarkan kosong ('') untuk
-    // memakai visual motion canvas & voice cadence synthesizer bawaan.
-    // ============================================================
-    const FEATURED_REELS = {
-      commercial: {
-        id: 'feat-commercial',
-        title: 'Commercial & Brand Reel',
-        durationSec: 45,
-        videoSrc: '',
-        palette: ['#182c2d', '#284b63', '#a7ced1'],
-        synth: { baseFreq: 138.59, tempo: 0.34, wave: 'triangle', pattern: [1, 1.25, 1.5, 1.33, 1.18, 1.5, 1.68, 1.25] },
-        scenes: [
-          { startSec: 0, badge: 'SCENE 01 · AUTOMOTIVE LAUNCH', caption: '"Precision engineered for every mile—built to turn daily drives into pure confidence."' },
-          { startSec: 15, badge: 'SCENE 02 · BRAND MANIFESTO', caption: '"Thoughtful design meets clarity. Every detail crafted to speak directly to your audience."' },
-          { startSec: 30, badge: 'SCENE 03 · CORPORATE FILM', caption: '"Connecting ideas, people, and innovation across Indonesia."' }
-        ]
-      },
-      social: {
-        id: 'feat-social',
-        title: 'Product & Social Campaign',
-        durationSec: 36,
-        videoSrc: '',
-        palette: ['#1e3344', '#3c6e71', '#7bb6b9'],
-        synth: { baseFreq: 164.81, tempo: 0.26, wave: 'sine', pattern: [1, 1.18, 1.33, 1.5, 1.33, 1.25, 1.5, 1.18] },
-        scenes: [
-          { startSec: 0, badge: 'SCENE 01 · DIGITAL AD SPOT', caption: '"Upgrade your cabin comfort in seconds—clean fit, zero hassle, built for everyday journeys."' },
-          { startSec: 12, badge: 'SCENE 02 · REELS & TIKTOK PROMO', caption: '"Three features you did not know your car needed until today."' },
-          { startSec: 24, badge: 'SCENE 03 · PRODUCT HIGHLIGHT', caption: '"Available now across official stores nationwide."' }
-        ]
-      }
-    };
-
-    const VOICE_VIDEOS = [
-      {
-        title: 'Otoproject Launch Film',
-        category: 'Commercial',
-        year: 2026,
-        durationSec: 30,
-        bg: 'bg-card-catalog',
-        palette: ['#182c2d', '#3c6e71', '#a7ced1'],
-        desc: 'Brand launch video voice over highlighting automotive accessories and OEM-fit craftsmanship.',
-        caption: '"Designed with OEM-grade precision to elevate every detail of your drive."',
-        videoSrc: 'assets/voice-content/video-1.webm',
-        synth: { baseFreq: 130.81, tempo: 0.38, wave: 'triangle', pattern: [1, 1.12, 1.25, 1.12, 0.95, 1.12, 1.33, 1.18] }
-      },
-      {
-        title: 'Maxmat 7D Promo Spot',
-        category: 'Product Promo',
-        year: 2026,
-        durationSec: 24,
-        bg: 'bg-card-article',
-        palette: ['#101e27', '#284b63', '#6099be'],
-        desc: 'Upbeat product commercial voice over showcasing water-resistant diamond car floor mats.',
-        caption: '"Full-coverage protection that keeps your interior spotless in any weather."',
-        videoSrc: 'assets/voice-content/video-3.webm',
-        synth: { baseFreq: 174.61, tempo: 0.25, wave: 'triangle', pattern: [1, 1.25, 1.5, 1.33, 1.5, 1.68, 1.5, 1.25] }
-      },
-      {
-        title: 'Gerushop Campaign Reel',
-        category: 'Social Media',
-        year: 2026,
-        durationSec: 20,
-        bg: 'bg-card-plugin',
-        palette: ['#241d23', '#3a3038', '#95bbd4'],
-        desc: 'Fast-paced social media campaign voice over tailored for Instagram Reels and short-form ads.',
-        caption: '"Smart car upgrades that make every commute cleaner, calmer, and more organized."',
-        videoSrc: 'assets/voice-content/video-4.webm',
-        synth: { baseFreq: 196.00, tempo: 0.22, wave: 'sine', pattern: [1, 1.18, 1.33, 1.5, 1.33, 1.18, 1.25, 1.0] }
-      },
-      {
-        title: 'Roof Box Touring Series',
-        category: 'Product Promo',
-        year: 2025,
-        durationSec: 32,
-        bg: 'bg-card-mobile',
-        palette: ['#1b2622', '#2c3b35', '#a7ced1'],
-        desc: 'Warm narrative voice over for an outdoor road-trip & roof cargo box showcase video.',
-        caption: '"Pack more, travel farther—aerodynamic storage built for long-distance adventures."',
-        videoSrc: 'assets/voice-content/video-5.webm',
-        synth: { baseFreq: 123.47, tempo: 0.40, wave: 'sine', pattern: [1, 1.12, 1.25, 1.33, 1.25, 1.12, 1.0, 0.95] }
-      },
-      {
-        title: 'Corporate Vision 2025',
-        category: 'Company Profile',
-        year: 2025,
-        durationSec: 40,
-        bg: 'bg-card-doodler',
-        palette: ['#26241c', '#3d3a2e', '#d3e7e8'],
-        desc: 'Calm, authoritative narration for an annual corporate overview and manufacturing showcase.',
-        caption: '"Behind every product is a commitment to clarity, reliability, and continuous innovation."',
-        videoSrc: '',
-        synth: { baseFreq: 110.00, tempo: 0.44, wave: 'triangle', pattern: [1, 1.0, 1.18, 1.25, 1.18, 1.0, 0.92, 1.0] }
-      },
-      {
-        title: 'Aerokit Lookbook Teaser',
-        category: 'Commercial',
-        year: 2024,
-        durationSec: 28,
-        bg: 'bg-card-droplette',
-        palette: ['#1b1b26', '#2a2a3a', '#7bb6b9'],
-        desc: 'Dynamic commercial teaser voice over synced with studio lighting cuts and bodykit reveals.',
-        caption: '"Sculpted lines. Bold stance. Redefine your presence on the road."',
-        videoSrc: '',
-        synth: { baseFreq: 146.83, tempo: 0.30, wave: 'triangle', pattern: [1, 1.25, 1.33, 1.5, 1.33, 1.18, 1.25, 1.0] }
-      }
-    ];
-
     (function () {
       const $ = (id) => document.getElementById(id);
 
       function formatTime(sec) {
-        const s = Math.max(0, Math.floor(sec));
+        const s = Math.max(0, Math.floor(sec || 0));
         const m = Math.floor(s / 60);
-        const r = s % 60;
-        return `${m}:${r < 10 ? '0' : ''}${r}`;
+        const rem = s % 60;
+        return m + ':' + (rem < 10 ? '0' : '') + rem;
       }
 
-      // ============================================================
-      // UNIFIED MEDIA ENGINE (FEATURED REEL + LIGHTBOX MODAL)
-      // ============================================================
-      let audioCtx = null;
-      let activeTarget = null; // 'featured' | 'modal'
-      let isPlaying = false;
-      let isMuted = false;
-      let currentTime = 0;
-      let tickTimer = null;
-      let synthTimer = null;
-      let rafId = null;
-      let synthStep = 0;
-
-      let currentFeaturedKey = 'commercial';
-      let currentModalIndex = 0;
-      let activeFilter = 'All';
-
-      function ensureAudio() {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new Ctx();
+      const VOICE_VIDEOS = [
+        {
+          title: 'Otoproject Brand Launch',
+          desc: 'Voice over komersial untuk pengenalan brand dan lini aksesoris otomotif Otoproject dengan penyampaian tegas dan profesional.',
+          videoSrc: 'assets/voice-content/video-1.mp4'
+        },
+        {
+          title: 'Product Feature Highlight',
+          desc: 'Narasi promosi produk dengan penekanan pada detail desain, fungsi harian, dan kenyamanan interior kendaraan.',
+          videoSrc: 'assets/voice-content/video-2.mp4'
+        },
+        {
+          title: 'Quick Reels Ad Spot',
+          desc: 'Voice over bertempo cepat dan dinamis khusus untuk konten iklan singkat di Instagram Reels dan TikTok.',
+          videoSrc: 'assets/voice-content/video-3.mp4'
+        },
+        {
+          title: 'Campaign Storytelling',
+          desc: 'Penyampaian narasi bercerita yang hangat dan persuasif untuk membangun kedekatan emosional dengan audiens.',
+          videoSrc: 'assets/voice-content/video-4.mp4'
+        },
+        {
+          title: 'Installation & Product Guide',
+          desc: 'Panduan suara langkah demi langkah yang jelas dan terstruktur untuk menjelaskan cara pemasangan dan penggunaan produk.',
+          videoSrc: 'assets/voice-content/video-5.mp4'
+        },
+        {
+          title: 'Automotive Showcase Reel',
+          desc: 'Cuplikan showcase produk otomotif dengan intonasi berwibawa untuk kebutuhan presentasi brand dan pameran.',
+          videoSrc: 'assets/voice-content/video-6.mp4'
         }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+      ];
+
+      function videoCardHTML(v, idx) {
+        return `<button type="button" data-video-index="${idx}" aria-label="Watch ${v.title}"
+          class="video-card group relative block w-full text-left rounded-3xl md:rounded-[32px] overflow-hidden bg-white dark:bg-[#101e27] border border-black/10 dark:border-white/10 shadow-card dark:shadow-darkcard cursor-pointer hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+          <div class="relative aspect-video w-full bg-[#0c1617] overflow-hidden">
+            <video src="${v.videoSrc}#t=0.5" muted playsinline preload="metadata"
+              data-thumb-idx="${idx}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/30 pointer-events-none"></div>
+            <span data-card-dur="${idx}"
+              class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0c1617]/75 backdrop-blur-md border border-white/15 font-mono text-xs text-white">
+              --:--
+            </span>
+            <span class="absolute inset-0 flex items-center justify-center">
+              <span class="w-14 h-14 rounded-full bg-white/95 text-[#0c1617] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+            </span>
+          </div>
+          <div class="p-5 sm:p-6">
+            <h3 class="font-display text-lg sm:text-xl font-bold leading-snug text-forest dark:text-lime">${v.title}</h3>
+            <p class="mt-1.5 text-sm text-muted dark:text-darkmuted line-clamp-2">${v.desc}</p>
+          </div>
+        </button>`;
       }
 
-      function playSynthPulse(profile) {
-        if (!audioCtx || !isPlaying || isMuted) return;
-        try {
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          const filter = audioCtx.createBiquadFilter();
+      const grid = $('videoGrid');
+      if (!grid) return;
+      grid.innerHTML = VOICE_VIDEOS.map((v, i) => videoCardHTML(v, i)).join('');
 
-          const ratio = profile.pattern[synthStep % profile.pattern.length];
-          synthStep++;
-
-          osc.type = profile.wave || 'triangle';
-          osc.frequency.setValueAtTime(profile.baseFreq * ratio, now);
-          osc.frequency.exponentialRampToValueAtTime(profile.baseFreq * ratio * 0.96, now + profile.tempo * 0.82);
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(780, now);
-
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.05, now + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + profile.tempo * 0.86);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + profile.tempo * 0.9);
-        } catch (e) { }
-      }
-
-      function drawMotionVideoFrame(canvas, palette, progress, timeSec, labelText, playing) {
-        if (!canvas) return;
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(320, Math.floor(rect.width * dpr));
-        const h = Math.max(180, Math.floor(rect.height * dpr));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-        }
-
-        const ctx = canvas.getContext('2d');
-        ctx.save();
-
-        // Editorial gradient backdrop
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, palette[0]);
-        grad.addColorStop(0.55, palette[1]);
-        grad.addColorStop(1, '#080f14');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Soft ambient orbs
-        const t = timeSec * 1.2;
-        ctx.globalAlpha = 0.24;
-        ctx.fillStyle = palette[2];
-        ctx.beginPath();
-        ctx.arc(w * (0.28 + Math.sin(t * 0.6) * 0.14), h * (0.38 + Math.cos(t * 0.5) * 0.12), h * 0.34, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(w * (0.74 + Math.cos(t * 0.5) * 0.12), h * (0.6 + Math.sin(t * 0.7) * 0.12), h * 0.24, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
-        // Subtle cinematic frame border
-        ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-        ctx.lineWidth = 1 * dpr;
-        ctx.strokeRect(22 * dpr, 22 * dpr, w - 44 * dpr, h - 44 * dpr);
-
-        // Synced audio-visual waveform bars
-        const bars = 40;
-        const areaW = w * 0.54;
-        const startX = (w - areaW) / 2;
-        const centerY = h * 0.45;
-        const step = areaW / bars;
-
-        for (let i = 0; i < bars; i++) {
-          const ratio = i / bars;
-          const amp = playing
-            ? 0.22 + 0.78 * Math.abs(Math.sin(t * 4.2 + i * 0.52) * Math.cos(t * 2.1 - i * 0.28))
-            : 0.16 + 0.24 * Math.sin(i * 0.45);
-          const barH = Math.max(6 * dpr, h * 0.22 * amp);
-
-          ctx.fillStyle = ratio <= progress ? palette[2] : 'rgba(255,255,255,0.32)';
-          const bx = startX + i * step;
-          const bw = Math.max(2 * dpr, step * 0.56);
-          ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(bx, centerY - barH / 2, bw, barH, 4 * dpr);
-          else ctx.rect(bx, centerY - barH / 2, bw, barH);
-          ctx.fill();
-        }
-
-        // Title & Timecode watermark
-        ctx.fillStyle = 'rgba(255,255,255,0.88)';
-        ctx.font = `700 ${Math.round(13 * dpr)}px "Bricolage Grotesque", sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText(labelText.toUpperCase(), w / 2, centerY - h * 0.17);
-
-        const frames = Math.floor((timeSec % 1) * 24);
-        const tc = `TC 00:00:${String(Math.floor(timeSec)).padStart(2, '0')}:${String(frames).padStart(2, '0')} · VOICE SYNC`;
-        ctx.fillStyle = 'rgba(255,255,255,0.52)';
-        ctx.font = `500 ${Math.round(10 * dpr)}px monospace`;
-        ctx.fillText(tc, w / 2, centerY + h * 0.19);
-
-        ctx.restore();
-      }
-
-      function getActiveItem() {
-        if (activeTarget === 'featured') return FEATURED_REELS[currentFeaturedKey];
-        if (activeTarget === 'modal') return VOICE_VIDEOS[currentModalIndex];
-        return null;
-      }
-
-      function stopPlayback(reset = false) {
-        isPlaying = false;
-        clearInterval(tickTimer);
-        clearInterval(synthTimer);
-        cancelAnimationFrame(rafId);
-
-        const fVid = $('featuredNativeVideo');
-        const mVid = $('modalNativeVideo');
-        if (fVid && !fVid.paused) fVid.pause();
-        if (mVid && !mVid.paused) mVid.pause();
-
-        if (reset) {
-          currentTime = 0;
-          if (fVid) fVid.currentTime = 0;
-          if (mVid) mVid.currentTime = 0;
-        }
-        syncUI();
-      }
-
-      function togglePlay(target) {
-        ensureAudio();
-        if (activeTarget === target && isPlaying) {
-          stopPlayback(false);
-          return;
-        }
-        if (activeTarget !== target) {
-          stopPlayback(true);
-          activeTarget = target;
-        }
-
-        const item = getActiveItem();
-        if (!item) return;
-        if (currentTime >= item.durationSec) currentTime = 0;
-
-        isPlaying = true;
-        synthStep = 0;
-        syncUI();
-
-        const nativeVid = target === 'featured' ? $('featuredNativeVideo') : $('modalNativeVideo');
-        if (item.videoSrc && nativeVid) {
-          nativeVid.muted = isMuted;
-          nativeVid.currentTime = currentTime;
-          nativeVid.play().catch(() => { });
-        } else {
-          playSynthPulse(item.synth);
-          synthTimer = setInterval(() => {
-            if (isPlaying) playSynthPulse(item.synth);
-          }, item.synth.tempo * 1000);
-        }
-
-        tickTimer = setInterval(() => {
-          if (!isPlaying) return;
-          if (item.videoSrc && nativeVid && !isNaN(nativeVid.duration)) {
-            currentTime = nativeVid.currentTime;
-            if (nativeVid.ended) {
-              stopPlayback(true);
-              return;
-            }
-          } else {
-            currentTime += 0.1;
-            if (currentTime >= item.durationSec) {
-              stopPlayback(true);
-              return;
-            }
-          }
-          updateProgress();
-        }, 100);
-
-        const loop = () => {
-          if (!isPlaying) return;
-          renderCanvases();
-          rafId = requestAnimationFrame(loop);
-        };
-        rafId = requestAnimationFrame(loop);
-      }
-
-      function seekTo(target, pct) {
-        if (activeTarget !== target) {
-          stopPlayback(true);
-          activeTarget = target;
-        }
-        const item = getActiveItem();
-        if (!item) return;
-        currentTime = (pct / 100) * item.durationSec;
-
-        const nativeVid = target === 'featured' ? $('featuredNativeVideo') : $('modalNativeVideo');
-        if (item.videoSrc && nativeVid) {
-          nativeVid.currentTime = currentTime;
-        }
-        syncUI();
-      }
-
-      function updateFeaturedSceneCaption(sec) {
-        const reel = FEATURED_REELS[currentFeaturedKey];
-        let scene = reel.scenes[0];
-        for (const s of reel.scenes) {
-          if (sec >= s.startSec) scene = s;
-        }
-        $('featuredSceneBadge').textContent = scene.badge;
-        $('featuredSubtitleText').textContent = scene.caption;
-      }
-
-      function updateProgress() {
-        const item = getActiveItem();
-        if (!item) return;
-        const pct = Math.min(100, (currentTime / item.durationSec) * 100);
-
-        if (activeTarget === 'featured') {
-          $('featuredScrubber').value = pct;
-          $('featuredTimeNow').textContent = formatTime(currentTime);
-          updateFeaturedSceneCaption(currentTime);
-        } else if (activeTarget === 'modal') {
-          $('vvScrubber').value = pct;
-          $('vvTimeNow').textContent = formatTime(currentTime);
-        }
-      }
-
-      function renderCanvases() {
-        // Featured canvas
-        const fReel = FEATURED_REELS[currentFeaturedKey];
-        const fPlaying = activeTarget === 'featured' && isPlaying;
-        const fTime = activeTarget === 'featured' ? currentTime : 0;
-        if (!fReel.videoSrc) {
-          drawMotionVideoFrame($('featuredReelCanvas'), fReel.palette, fTime / fReel.durationSec, fTime, fReel.title, fPlaying);
-        }
-
-        // Modal canvas
-        if ($('videoViewer').open) {
-          const mItem = VOICE_VIDEOS[currentModalIndex];
-          const mPlaying = activeTarget === 'modal' && isPlaying;
-          const mTime = activeTarget === 'modal' ? currentTime : 0;
-          if (!mItem.videoSrc) {
-            drawMotionVideoFrame($('modalVideoCanvas'), mItem.palette, mTime / mItem.durationSec, mTime, mItem.title, mPlaying);
-          }
-        }
-      }
-
-      function syncUI() {
-        // Featured UI
-        const fPlaying = activeTarget === 'featured' && isPlaying;
-        const fBtn = $('featuredPlayBtn');
-        fBtn.querySelector('.icon-play').classList.toggle('hidden', fPlaying);
-        fBtn.querySelector('.icon-pause').classList.toggle('hidden', !fPlaying);
-        $('featuredCenterPlay').classList.toggle('hidden', fPlaying);
-
-        if (activeTarget === 'featured') {
-          updateProgress();
-        } else {
-          $('featuredScrubber').value = 0;
-          $('featuredTimeNow').textContent = '0:00';
-          updateFeaturedSceneCaption(0);
-        }
-
-        // Modal UI
-        const mPlaying = activeTarget === 'modal' && isPlaying;
-        const mBtn = $('vvPlayBtn');
-        mBtn.querySelector('.icon-play').classList.toggle('hidden', mPlaying);
-        mBtn.querySelector('.icon-pause').classList.toggle('hidden', !mPlaying);
-
-        if (activeTarget === 'modal') {
-          updateProgress();
-        } else {
-          $('vvScrubber').value = 0;
-          $('vvTimeNow').textContent = '0:00';
-        }
-
-        // Mute icon sync
-        $('featuredVolOn').classList.toggle('hidden', isMuted);
-        $('featuredVolOff').classList.toggle('hidden', !isMuted);
-        $('vvVolOn').classList.toggle('hidden', isMuted);
-        $('vvVolOff').classList.toggle('hidden', !isMuted);
-
-        renderCanvases();
-      }
-
-      // ============================================================
-      // FEATURED REEL SWITCHER
-      // ============================================================
-      function selectFeaturedReel(key) {
-        if (activeTarget === 'featured') stopPlayback(true);
-        currentFeaturedKey = key;
-        const reel = FEATURED_REELS[key];
-
-        $('featuredReelHeading').textContent = reel.title;
-        $('featuredDurationBadge').textContent = formatTime(reel.durationSec);
-        $('featuredTimeTotal').textContent = formatTime(reel.durationSec);
-
-        const fVid = $('featuredNativeVideo');
-        const fCanvas = $('featuredReelCanvas');
-        if (reel.videoSrc) {
-          fVid.src = reel.videoSrc;
-          fVid.classList.remove('hidden');
-          fCanvas.classList.add('hidden');
-        } else {
-          fVid.removeAttribute('src');
-          fVid.classList.add('hidden');
-          fCanvas.classList.remove('hidden');
-        }
-
-        document.querySelectorAll('.featured-reel-tab').forEach((btn) => {
-          const active = btn.dataset.featuredReel === key;
-          btn.classList.toggle('bg-white', active);
-          btn.classList.toggle('text-[#0c1617]', active);
-          btn.classList.toggle('text-white/85', !active);
+      grid.querySelectorAll('video[data-thumb-idx]').forEach((vid) => {
+        vid.addEventListener('loadedmetadata', () => {
+          const badge = grid.querySelector('[data-card-dur="' + vid.dataset.thumbIdx + '"]');
+          if (badge && !isNaN(vid.duration)) badge.textContent = formatTime(vid.duration);
         });
-
-        syncUI();
-      }
-
-      document.querySelectorAll('.featured-reel-tab').forEach((btn) => {
-        btn.addEventListener('click', () => selectFeaturedReel(btn.dataset.featuredReel));
-      });
-      $('featuredCenterPlay').addEventListener('click', () => togglePlay('featured'));
-      $('featuredPlayBtn').addEventListener('click', () => togglePlay('featured'));
-      $('featuredScrubber').addEventListener('input', (e) => seekTo('featured', parseFloat(e.target.value)));
-      $('featuredMuteBtn').addEventListener('click', () => {
-        isMuted = !isMuted;
-        $('featuredNativeVideo').muted = isMuted;
-        $('modalNativeVideo').muted = isMuted;
-        syncUI();
       });
 
-      // ============================================================
-      // VIDEO SHOWCASE GRID & CATEGORY FILTERS
-      // ============================================================
-      function videoCardHTML(v) {
-        const idx = VOICE_VIDEOS.indexOf(v);
-        const mediaHTML = v.videoSrc
-          ? <video src="${v.videoSrc}#t=0.1" muted playsinline preload="metadata"
-              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></video>
-          : <svg class="absolute inset-0 w-full h-full opacity-40 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 640" fill="none">
-              <circle cx="280" cy="120" r="110" fill="${v.palette[2]}" fill-opacity="0.32" />
-              <circle cx="80" cy="500" r="95" fill="#ffffff" fill-opacity="0.12" />
-              <path d="M50 320 H95 L112 275 L132 368 L152 252 L175 385 L198 280 L220 352 L242 295 L260 320 H310"
-                stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>;
-        return <button type="button" data-video-index="${idx}" aria-label="Watch ${v.title}"
-          class="video-card ${v.bg} group relative block w-full aspect-[9/16] text-left overflow-hidden rounded-3xl md:rounded-[36px] cursor-pointer hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/20 transition-all duration-300"
-          style="background: linear-gradient(160deg, ${v.palette[0]} 0%, ${v.palette[1]} 65%, #080f14 100%);">
-          ${mediaHTML}
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/45 pointer-events-none"></div>
-
-          <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full bg-[#0c1617]/75 backdrop-blur-md border border-white/15 font-mono text-xs text-white">
-              ${formatTime(v.durationSec)}
-            </span>
-            <span class="text-[10px] font-semibold tracking-[.2em] text-white/90 uppercase bg-[#0c1617]/60 backdrop-blur-md px-2.5 py-1 rounded-full">
-              ${v.category}
-            </span>
-          </div>
-
-          <span class="absolute inset-0 z-10 flex items-center justify-center">
-            <span class="w-14 h-14 rounded-full bg-white/95 text-[#0c1617] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-              <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5.14v14l11-7-11-7z" />
-              </svg>
-            </span>
-          </span>
-
-          <div class="absolute bottom-4 left-4 right-4 z-10 text-white">
-            <span class="block font-display text-xl sm:text-2xl font-bold leading-tight tracking-tight">${v.title}</span>
-            <span class="mt-1.5 block truncate text-xs text-white/80">${v.caption}</span>
-          </div>
-        </button>;
-      }
-
-      function renderFilters() {
-        const categories = ['All', ...new Set(VOICE_VIDEOS.map((v) => v.category))];
-        $('videoFilters').innerHTML = categories.map((cat) =>
-          `<button type="button" class="filter-btn" data-filter="${cat}" aria-pressed="${cat === activeFilter}">${cat}</button>`
-        ).join('');
-      }
-
-      function renderGrid(filter) {
-        activeFilter = filter;
-        const list = VOICE_VIDEOS.filter((v) => filter === 'All' || v.category === filter);
-        $('videoGrid').innerHTML = list.map((v) => videoCardHTML(v)).join('');
-      }
-
-      $('videoFilters').addEventListener('click', (e) => {
-        const btn = e.target.closest('button');
-        if (!btn) return;
-        $('videoFilters').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
-        renderGrid(btn.dataset.filter);
-      });
-
-      // ============================================================
-      // LIGHTBOX MODAL VIEWER
-      // ============================================================
+      // Modal Player Logic
       const viewer = $('videoViewer');
+      const mVid = $('modalNativeVideo');
+      const mCanvas = $('modalVideoCanvas');
+      const vvPlayBtn = $('vvPlayBtn');
+      const vvScrubber = $('vvScrubber');
+      const vvTimeNow = $('vvTimeNow');
+      const vvTimeTotal = $('vvTimeTotal');
+      const vvMuteBtn = $('vvMuteBtn');
+      const vvVolOn = $('vvVolOn');
+      const vvVolOff = $('vvVolOff');
+      const vvSubtitle = $('vvSubtitle');
+      let currentIdx = 0;
 
-      function openVideoModal(index, autoPlay = true) {
-        currentModalIndex = index;
-        const item = VOICE_VIDEOS[index];
-        if (!item) return;
+      if (mCanvas) mCanvas.classList.add('hidden');
+      if (vvSubtitle) vvSubtitle.classList.add('hidden');
 
-        stopPlayback(true);
-        $('vvKicker').textContent = `${item.category.toUpperCase()} · ${item.year}`;
-        $('vvTitle').textContent = item.title;
-        $('vvDesc').textContent = item.desc;
-        $('vvSubtitle').textContent = item.caption;
-        $('vvTimeTotal').textContent = formatTime(item.durationSec);
-        $('vvCount').textContent = `${index + 1} of ${VOICE_VIDEOS.length}`;
-        $('vvPrev').disabled = index === 0;
-        $('vvNext').disabled = index === VOICE_VIDEOS.length - 1;
-
-        const mVid = $('modalNativeVideo');
-        const mCanvas = $('modalVideoCanvas');
-        if (item.videoSrc) {
-          mVid.src = item.videoSrc;
-          mVid.classList.remove('hidden');
-          mCanvas.classList.add('hidden');
+      function syncPlayIcon() {
+        if (!vvPlayBtn) return;
+        const p = vvPlayBtn.querySelector('.icon-play');
+        const pa = vvPlayBtn.querySelector('.icon-pause');
+        if (mVid.paused) {
+          if (p) p.classList.remove('hidden');
+          if (pa) pa.classList.add('hidden');
         } else {
-          mVid.removeAttribute('src');
-          mVid.classList.add('hidden');
-          mCanvas.classList.remove('hidden');
+          if (p) p.classList.add('hidden');
+          if (pa) pa.classList.remove('hidden');
         }
+      }
+
+      function syncMuteIcon() {
+        if (vvVolOn) vvVolOn.classList.toggle('hidden', mVid.muted);
+        if (vvVolOff) vvVolOff.classList.toggle('hidden', !mVid.muted);
+      }
+
+      function openModal(idx) {
+        currentIdx = idx;
+        const v = VOICE_VIDEOS[idx];
+        if (!v) return;
+
+        $('vvKicker').textContent = '';
+        $('vvTitle').textContent = v.title;
+        $('vvDesc').textContent = v.desc;
+        $('vvCount').textContent = `${idx + 1} / ${VOICE_VIDEOS.length}`;
+        $('vvPrev').disabled = idx === 0;
+        $('vvNext').disabled = idx === VOICE_VIDEOS.length - 1;
+
+        mVid.classList.remove('hidden');
+        mVid.src = v.videoSrc;
+        mVid.currentTime = 0;
+        vvScrubber.value = 0;
+        vvTimeNow.textContent = '0:00';
+        vvTimeTotal.textContent = '--:--';
 
         if (!viewer.open) viewer.showModal();
-        syncUI();
-        if (autoPlay) togglePlay('modal');
+        mVid.play().catch(() => {});
+        syncPlayIcon();
+        syncMuteIcon();
       }
 
-      $('videoGrid').addEventListener('click', (e) => {
-        const card = e.target.closest('.video-card');
+      function closeModal() {
+        mVid.pause();
+        mVid.removeAttribute('src');
+        mVid.load();
+        if (viewer.open) viewer.close();
+      }
+
+      grid.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-video-index]');
         if (!card) return;
-        openVideoModal(parseInt(card.dataset.videoIndex, 10), true);
+        openModal(parseInt(card.dataset.videoIndex, 10));
       });
 
-      $('vvPlayBtn').addEventListener('click', () => togglePlay('modal'));
-      $('vvScrubber').addEventListener('input', (e) => seekTo('modal', parseFloat(e.target.value)));
-      $('vvMuteBtn').addEventListener('click', () => {
-        isMuted = !isMuted;
-        $('featuredNativeVideo').muted = isMuted;
-        $('modalNativeVideo').muted = isMuted;
-        syncUI();
+      vvPlayBtn.addEventListener('click', () => {
+        if (mVid.paused) mVid.play().catch(() => {});
+        else mVid.pause();
       });
-      $('vvPrev').addEventListener('click', () => {
-        if (currentModalIndex > 0) openVideoModal(currentModalIndex - 1, true);
+      mVid.addEventListener('click', () => {
+        if (mVid.paused) mVid.play().catch(() => {});
+        else mVid.pause();
       });
-      $('vvNext').addEventListener('click', () => {
-        if (currentModalIndex < VOICE_VIDEOS.length - 1) openVideoModal(currentModalIndex + 1, true);
-      });
-      $('vvClose').addEventListener('click', () => {
-        stopPlayback(true);
-        viewer.close();
-      });
-      viewer.addEventListener('click', (e) => {
-        if (e.target === viewer) {
-          stopPlayback(true);
-          viewer.close();
+      mVid.addEventListener('play', syncPlayIcon);
+      mVid.addEventListener('pause', syncPlayIcon);
+      mVid.addEventListener('ended', syncPlayIcon);
+      mVid.addEventListener('loadedmetadata', () => {
+        if (!isNaN(mVid.duration)) {
+          vvScrubber.max = mVid.duration;
+          vvTimeTotal.textContent = formatTime(mVid.duration);
         }
       });
-      viewer.addEventListener('close', () => {
-        if (activeTarget === 'modal') stopPlayback(true);
+      mVid.addEventListener('timeupdate', () => {
+        if (!isNaN(mVid.duration)) {
+          vvScrubber.value = mVid.currentTime;
+          vvTimeNow.textContent = formatTime(mVid.currentTime);
+        }
       });
+      vvScrubber.addEventListener('input', () => {
+        mVid.currentTime = parseFloat(vvScrubber.value);
+      });
+      vvMuteBtn.addEventListener('click', () => {
+        mVid.muted = !mVid.muted;
+        syncMuteIcon();
+      });
+      $('vvPrev').addEventListener('click', () => { if (currentIdx > 0) openModal(currentIdx - 1); });
+      $('vvNext').addEventListener('click', () => { if (currentIdx < VOICE_VIDEOS.length - 1) openModal(currentIdx + 1); });
+      $('vvClose').addEventListener('click', closeModal);
+      viewer.addEventListener('click', (e) => { if (e.target === viewer) closeModal(); });
+      viewer.addEventListener('close', () => { mVid.pause(); });
       viewer.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft' && currentModalIndex > 0) openVideoModal(currentModalIndex - 1, true);
-        if (e.key === 'ArrowRight' && currentModalIndex < VOICE_VIDEOS.length - 1) openVideoModal(currentModalIndex + 1, true);
+        if (e.key === 'ArrowLeft' && currentIdx > 0) openModal(currentIdx - 1);
+        if (e.key === 'ArrowRight' && currentIdx < VOICE_VIDEOS.length - 1) openModal(currentIdx + 1);
       });
-
-      // Initialize Featured Reel & Grid
-      renderFilters();
-      renderGrid('All');
-      selectFeaturedReel('commercial');
-      window.addEventListener('resize', renderCanvases);
     })();
   </script>
 
