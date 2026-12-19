@@ -245,52 +245,51 @@
         bg: 'bg-card-catalog', paper: '#d3e7e8', ink: '#0c1617', accent: '#3c6e71', art: 'arch'
       },
       {
-        title: 'Otoproject Catalog Design',
+        title: 'BYD Atto 1 — New Design',
         category: 'Automotive',
         year: 2026,
-        desc: 'Complete automotive accessories & bodykit catalog.',
-        pdf: '',
+        desc: 'Product & accessories catalog for BYD Atto 1 with clean automotive layout.',
+        pdf: 'assets/catalogs/BYD ATTO 1 - NEW DESIGN.pdf',
         cover: '',
         pages: [],
         bg: 'bg-card-article', paper: '#f0f0f0', ink: '#182d3b', accent: '#6099be', art: 'circle'
       },
       {
-        title: 'Maxmat Catalog Series',
+        title: 'Destinator — New Design',
         category: 'Automotive',
         year: 2026,
-        desc: 'Diamond pattern car floor mat & interior catalog.',
-        pdf: '',
+        desc: 'Comprehensive Mitsubishi Destinator accessories & styling catalog.',
+        pdf: 'assets/catalogs/DESTINATOR - NEW DESIGN.pdf',
         cover: '',
         pages: [],
         bg: 'bg-card-plugin', paper: '#e8dfe3', ink: '#3a3038', accent: '#8d6f7f', art: 'stripe'
       },
       {
-        title: 'Roof Box & Roof Rack',
-        category: 'Product',
-        year: 2025,
-        desc: 'Touring cargo box and cross bar specification book.',
-        pdf: '',
+        title: 'Chery Q Catalog',
+        category: 'Automotive',
+        year: 2026,
+        desc: 'Official Chery Q interior, exterior, and protection accessories catalog.',
+        pdf: 'assets/catalogs/FA - CHERY Q.pdf',
         cover: '',
         pages: [],
         bg: 'bg-card-mobile', paper: '#e3ebe4', ink: '#1f2d27', accent: '#5b8270', art: 'block'
       },
       {
-
-        title: 'Event Catalog Design',
-        category: 'Corporate',
-        year: 2025,
-        desc: 'Yearly report with simple data layouts.',
-        pdf: '',
+        title: 'iCar V23 — FA Edition',
+        category: 'Automotive',
+        year: 2026,
+        desc: 'Final artwork catalog showcasing dedicated accessories for iCar V23.',
+        pdf: 'assets/catalogs/FA - ICAR V23.pdf',
         cover: '',
         pages: [],
         bg: 'bg-card-doodler', paper: '#efebdc', ink: '#3d3a2e', accent: '#a39a6c', art: 'grid'
       },
       {
-        title: 'Otoproject Catalog New Design',
+        title: 'iCar V23 — New Design',
         category: 'Automotive',
-        year: 2024,
-        desc: 'Exterior styling & aerodynamic parts lookbook.',
-        pdf: '',
+        year: 2026,
+        desc: 'Updated lookbook & specification catalog for iCar V23 accessories.',
+        pdf: 'assets/catalogs/ICAR V23 - NEW DESIGN.pdf',
         cover: '',
         pages: [],
         bg: 'bg-card-droplette', paper: '#dfe0ee', ink: '#2a2a3a', accent: '#6f7099', art: 'arch'
@@ -305,9 +304,10 @@
 
       async function getPdfDoc(url) {
         if (!url || !window.pdfjsLib) return null;
-        if (pdfDocCache.has(url)) return pdfDocCache.get(url);
-        const promise = window.pdfjsLib.getDocument(url).promise.catch(() => null);
-        pdfDocCache.set(url, promise);
+        const safeUrl = encodeURI(url);
+        if (pdfDocCache.has(safeUrl)) return pdfDocCache.get(safeUrl);
+        const promise = window.pdfjsLib.getDocument(safeUrl).promise.catch(() => null);
+        pdfDocCache.set(safeUrl, promise);
         return promise;
       }
 
@@ -322,17 +322,27 @@
         canvas.width = viewport.width;
         canvas.height = viewport.height;
         await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-        pdfThumbCache.set(key, dataUrl);
-        return dataUrl;
+        const result = {
+          dataUrl: canvas.toDataURL('image/jpeg', 0.88),
+          width: viewport.width,
+          height: viewport.height
+        };
+        pdfThumbCache.set(key, result);
+        return result;
       }
 
       function hydratePdfCovers(root = document) {
         root.querySelectorAll('[data-pdf-cover]').forEach(async (coverEl) => {
           const pdfUrl = coverEl.dataset.pdfCover;
           if (!pdfUrl) return;
-          const dataUrl = await renderPdfPageDataUrl(pdfUrl, 1, 1.0);
-          if (!dataUrl) return;
+          const res = await renderPdfPageDataUrl(pdfUrl, 1, 1.0);
+          if (!res) return;
+          const isLandscape = res.width > res.height;
+          coverEl.style.aspectRatio = `${res.width} / ${res.height}`;
+          coverEl.classList.toggle('is-landscape', isLandscape);
+          if (coverEl.parentElement && coverEl.parentElement.classList.contains('sheet-wrap')) {
+            coverEl.parentElement.classList.toggle('is-landscape', isLandscape);
+          }
           let img = coverEl.querySelector('img.pdf-thumb');
           if (!img) {
             img = document.createElement('img');
@@ -340,7 +350,7 @@
             img.alt = '';
             coverEl.appendChild(img);
           }
-          img.src = dataUrl;
+          img.src = res.dataUrl;
         });
       }
 
@@ -1278,6 +1288,11 @@
         if (!currentPdfDoc) return;
         const page = await currentPdfDoc.getPage(pageNum);
         const viewport = page.getViewport({ scale: 1.6 });
+        const isLandscape = viewport.width > viewport.height;
+        container.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
+        if (container.parentElement && container.parentElement.classList.contains('sheet-wrap')) {
+          container.parentElement.classList.toggle('is-landscape', isLandscape);
+        }
         const canvas = document.createElement('canvas');
         canvas.width = viewport.width;
         canvas.height = viewport.height;

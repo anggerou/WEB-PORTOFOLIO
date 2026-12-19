@@ -1454,6 +1454,10 @@ body.dragging .theme-knob {
   flex: none;
 }
 
+.card-stage .cover.is-landscape {
+  width: min(74%, 400px);
+}
+
 .card-stage .cover.back {
   width: min(46%, 250px);
   margin-right: -12%;
@@ -1508,8 +1512,16 @@ html:has(dialog[open]) {
   width: min(100%, 340px, 46dvh);
 }
 
+.sheet-wrap.is-landscape > * {
+  width: min(100%, 520px, 64dvh);
+}
+
 .sheet-wrap.spread > * {
   width: min(50%, 360px, 44dvh);
+}
+
+.sheet-wrap.spread.is-landscape > * {
+  width: min(50%, 500px, 60dvh);
 }
 
 .page {
