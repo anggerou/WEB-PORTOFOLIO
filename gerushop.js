@@ -307,20 +307,62 @@
     var start = (state.page - 1) * state.pp;
     var slice = list.slice(start, start + state.pp);
     grid.innerHTML = '';
+    function esc(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
     slice.forEach(function (p) {
       var el = document.createElement('article');
+      var soldText = (p.sold >= 100 ? Math.floor(p.sold / 10) * 10 + '+' : p.sold) + ' terjual';
+      var safeName = esc(p.name);
       el.className = 'product';
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', p.name + ' - ' + rp(p.price));
       el.innerHTML =
-        '<div class="p-img"><span class="badge">' + p.disc + '%</span><div class="p-slider"><img loading="lazy" alt="" src="' + art(p, 0) + '"><img loading="lazy" alt="" src="' + art(p, 1) + '"></div></div>' +
-        '<div class="p-body"><h3 class="p-name" style="font-weight:500;margin:0">' + p.name + '</h3>' +
-        '<div><span class="p-price">' + rp(p.price) + '</span><span class="p-old">' + rp(p.old) + '</span></div>' +
-        '<div class="p-meta"><span class="star">★</span> ' + p.rate.toFixed(1) + ' • ' + (p.sold >= 100 ? Math.floor(p.sold / 10) * 10 + '+' : p.sold) + ' terjual</div>' +
-        '<button class="add">+ Keranjang</button></div>';
-      el.querySelector('.add').onclick = function (e) {
+        '<div class="p-img">' +
+          '<span class="badge">-' + p.disc + '%</span>' +
+          '<div class="p-slider">' +
+            '<img loading="lazy" alt="' + safeName + '" src="' + art(p, 0) + '">' +
+            '<img loading="lazy" alt="' + safeName + ' tampilan 2" src="' + art(p, 1) + '">' +
+          '</div>' +
+          '<div class="p-dots" aria-hidden="true"><span></span><span></span></div>' +
+        '</div>' +
+        '<div class="p-body">' +
+          '<span class="p-cat">' + esc(p.cat) + '</span>' +
+          '<h3 class="p-name">' + safeName + '</h3>' +
+          '<div class="p-price-row">' +
+            '<span class="p-price">' + rp(p.price) + '</span>' +
+            '<span class="p-old">' + rp(p.old) + '</span>' +
+          '</div>' +
+          '<div class="p-meta">' +
+            '<span><span class="star">★</span> ' + p.rate.toFixed(1) + '</span>' +
+            '<span class="dot" aria-hidden="true">•</span>' +
+            '<span>' + soldText + '</span>' +
+          '</div>' +
+          '<button type="button" class="add">+ Keranjang</button>' +
+        '</div>';
+      var addBtn = el.querySelector('.add');
+      var btnTimer;
+      addBtn.onclick = function (e) {
         e.stopPropagation();
-        cart++; document.getElementById('cartCount').textContent = cart; toast('Ditambahkan ke keranjang');
+        cart++;
+        document.getElementById('cartCount').textContent = cart;
+        toast('Ditambahkan ke keranjang');
+        addBtn.classList.add('added');
+        addBtn.textContent = '✓ Ditambahkan';
+        clearTimeout(btnTimer);
+        btnTimer = setTimeout(function () {
+          addBtn.classList.remove('added');
+          addBtn.textContent = '+ Keranjang';
+        }, 900);
       };
       el.onclick = function () { openProductModal(p); };
+      el.onkeydown = function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === el) {
+          e.preventDefault();
+          openProductModal(p);
+        }
+      };
       grid.appendChild(el);
     });
     empty.classList.toggle('hidden', list.length > 0);
@@ -379,7 +421,7 @@
     activeProduct = p;
     var img0 = art(p, 0);
     var img1 = art(p, 1);
-    document.getElementById('pmDisc').textContent = p.disc + '%';
+    document.getElementById('pmDisc').textContent = '-' + p.disc + '%';
     document.getElementById('pmCat').textContent = p.cat;
     document.getElementById('pmTitle').textContent = p.name;
     document.getElementById('pmMeta').innerHTML = '<span class="star">★</span> ' + p.rate.toFixed(1) + ' • ' + (p.sold >= 100 ? Math.floor(p.sold / 10) * 10 + '+' : p.sold) + ' terjual • Stok tersedia';
